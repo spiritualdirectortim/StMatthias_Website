@@ -1495,6 +1495,8 @@ img.person-photo { height: auto; }
 .give-card-body > p:not(.eyebrow) { margin-top: .5rem; font-size: var(--body-md); line-height: 1.6; color: var(--on-surface-variant); }
 .give-card .btn { align-self: flex-start; min-height: 2.75rem; margin-top: auto; white-space: normal; text-align: center; }
 .give-card-body > p:last-of-type { margin-bottom: 1.1rem; }
+.give-all { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem var(--gutter); margin-top: var(--s-2xl); padding-top: var(--s-lg); border-top: 1px solid var(--warm-border); }
+.give-all p { flex: 1 1 24rem; max-width: 40rem; font-size: var(--body-md); line-height: 1.6; color: var(--on-surface-variant); }
 @media (hover: hover) and (pointer: fine) {
   .give-feature:hover, .give-card:hover { border-color: var(--outline-variant); box-shadow: var(--shadow-float); }
 }

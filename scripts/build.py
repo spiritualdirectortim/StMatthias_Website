@@ -679,6 +679,15 @@ def render_support_options(giving, parish):
                 ]
                 n += 1
             out += ["      </ul>", "    </div>"]
+        home = giving["provider"].get("homeUrl")
+        if home:
+            # Same tab, like give_link: Back returns to the parish site.
+            out += [
+                '    <div class="give-all">',
+                "      <p>Looking for something else, like a gift of stock or crypto, or a preschool payment? Every St. Matthias giving option is on one %s page.</p>" % provider,
+                '      <a class="btn btn-secondary" href="%s">See all giving options</a>' % e(home),
+                "    </div>",
+            ]
         out += ["  </div>", "</section>"]
     return "\n".join(out)
 
