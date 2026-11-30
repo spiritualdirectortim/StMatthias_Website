@@ -169,14 +169,17 @@
   if (heroNext) heroNext.addEventListener("click", function () { moveCarousel(1); });
 
   function flightStartRects(viewportWidth, viewportHeight) {
-    var width = Math.min(240, Math.max(136, viewportWidth * .17));
+    // Mirrors the .mi-* positions in css/site.css (photos in the side margins).
+    var width = Math.min(240, Math.max(120, viewportWidth * .14));
     var height = width * .75;
+    // CSS `right:` is measured from the content edge, which excludes a classic scrollbar.
+    var rightEdge = document.documentElement.clientWidth || viewportWidth;
     return [
-      { x: viewportWidth * .03 + 20, y: viewportHeight * .15 - 20, w: width, h: height, r: -5 },
-      { x: (viewportWidth - width) / 2, y: viewportHeight * .035, w: width, h: height, r: 1 },
-      { x: viewportWidth - width - viewportWidth * .02, y: viewportHeight * .91 - height, w: width, h: height, r: -4 },
-      { x: viewportWidth * .10 - 40, y: viewportHeight * .82 - height + 20, w: width, h: height, r: 3 },
-      { x: viewportWidth - width - Math.max(0, viewportWidth * .05 - 20), y: viewportHeight * .12, w: width, h: height, r: 4 }
+      { x: viewportWidth * .04, y: viewportHeight * .13, w: width, h: height, r: -5 },
+      { x: viewportWidth * .055, y: viewportHeight * .43, w: width, h: height, r: 3 },
+      { x: rightEdge - width - viewportWidth * .06, y: viewportHeight * .58, w: width, h: height, r: -4 },
+      { x: viewportWidth * .03, y: viewportHeight * .73, w: width, h: height, r: -3 },
+      { x: rightEdge - width - viewportWidth * .04, y: viewportHeight * .22, w: width, h: height, r: 4 }
     ];
   }
 

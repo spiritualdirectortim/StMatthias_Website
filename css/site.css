@@ -787,7 +787,7 @@ html[data-direction="hub"] .overline::before { width: .5rem; height: .5rem; bord
 .mission-copy h2 {
   width: min(14.5em, 78vw);
   margin-inline: auto;
-  font-size: clamp(2.2rem, 3.8vw, 4.3rem);
+  font-size: clamp(2.1rem, 3.3vw, 4rem);
   line-height: 1.02;
   letter-spacing: -.03em;
 }
@@ -798,7 +798,7 @@ html[data-direction="hub"] .overline::before { width: .5rem; height: .5rem; bord
 .mission-image {
   position: absolute;
   z-index: 1;
-  width: clamp(8.5rem, 17vw, 15rem);
+  width: clamp(7.5rem, 14vw, 15rem);
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--r-xl);
@@ -807,11 +807,13 @@ html[data-direction="hub"] .overline::before { width: .5rem; height: .5rem; bord
   transform: rotate(var(--tilt));
   will-change: transform;
 }
-.mi-1 { left: calc(3vw + 20px); top: calc(15vh - 20px); --tilt: -5deg; }
-.mi-2 { right: max(0px, calc(5vw - 20px)); top: 12vh; --tilt: 4deg; }
-.mi-3 { left: calc(10vw - 40px); bottom: calc(18vh - 20px); --tilt: 3deg; }
-.mi-4 { right: 2vw; bottom: 9vh; --tilt: -4deg; }
-.mi-5 { left: 50%; top: 3vh; --tilt: 1deg; translate: -50% 0; }
+/* The photos sit in the side margins, clear of the centered text column (25vw-75vw)
+   and below the header. js/motion.js flightStartRects() mirrors these positions. */
+.mi-1 { left: 4vw; top: 13vh; --tilt: -5deg; }
+.mi-5 { left: 5.5vw; top: 43vh; --tilt: 3deg; }
+.mi-3 { left: 3vw; top: 73vh; --tilt: -3deg; }
+.mi-2 { right: 4vw; top: 22vh; --tilt: 4deg; }
+.mi-4 { right: 6vw; top: 58vh; --tilt: -4deg; }
 .mission-hint { position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; color: rgba(250,248,245,.45); font-size: var(--label-sm); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: calc(1 - var(--p) * 2); }
 
 .ministry-flight {
@@ -835,6 +837,10 @@ html[data-direction="hub"] .overline::before { width: .5rem; height: .5rem; bord
 }
 @media (min-width: 768px) {
   .js .mission-images { visibility: visible; }
+  /* Keep the mission text inside the center half so no photo sits under it. */
+  .mission-copy h2 { width: min(14.5em, 50vw); }
+  .mission-copy > .mission-support { max-width: min(43rem, 50vw); }
+  .mission-links { max-width: 50vw; justify-self: center; }
 }
 
 .sunday {
@@ -1189,6 +1195,15 @@ img.page-hero-media, img.give-hero-media, img.section-media,
 img.event-item-media, img.give-feature-media, img.give-card-media { width: 100%; height: auto; }
 /* Portrait hero photos crop to 16:9 on phones; faces sit in the upper third, so crop from there. */
 img.page-hero-media, img.give-hero-media { object-position: 50% 30%; }
+/* Per-photo crops where the faces sit high in the frame and a centred crop cuts off heads. */
+img[data-image-slot="event-rosary-for-peace"] { object-position: 50% 0%; }
+img[data-image-slot="support-mass-stipend"] { object-position: 50% 10%; }
+img[data-image-slot="support-regular-collection"] { object-position: 50% 0%; }
+/* The people in these stand right of centre (the hero framing), so the Events page's tall crop
+   slides right to put them in the middle. */
+img[data-image-slot="event-christmas-eve-masses"],
+img[data-image-slot="event-mary-mother-of-god"],
+img[data-image-slot="event-ash-wednesday"] { object-position: 95% 50%; }
 .ph-1 { --ph: var(--terracotta); }
 .ph-2 { --ph: var(--sage); }
 .ph-3 { --ph: var(--secondary); }

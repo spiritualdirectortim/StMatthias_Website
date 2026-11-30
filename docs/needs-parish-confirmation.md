@@ -158,7 +158,7 @@ Technical note: the homepage flight animation pairs mission tile *n* with Upcomi
 Other image questions:
 - These files are no longer used by any page and can be archived: `images/Congregation*.png`, `images/generated/*`, `images/church-interior.jpg`, `images/placeholders/*.svg`, and `videos/*`. `Congregation-v3.png` is an AI-generated scene with likenesses of real parishioners; it must not be presented as documentary photography.
 - Photo releases: anyone recognizable, especially children, needs consent on file.
-- Logo: approve `images/LogoFinal.png` (shown in the header, footer, and favicon as the 256 px copy `images/logo-icon.png`, and used as the homepage share image). `NewLogo*.png` are earlier drafts and can be archived.
+- Logo: approve `images/StMatthiasNewLogo.png` (the red-door mosaic church with the green planter, replaced 2026-11-29; shown in the header, footer, and favicon as the 256 px copy `images/logo-icon.png`, and used as the homepage share image). `NewLogo*.png` are earlier drafts and can be archived.
 
 ---
 
