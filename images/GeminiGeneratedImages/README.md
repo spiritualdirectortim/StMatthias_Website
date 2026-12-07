@@ -85,9 +85,16 @@ swapped the people. `support-mass-stipend` was left as it is, at the parish's re
   needed a second "one change only" pass in three images.
 - Melanie Dresbach, the music director, is in every music image: at the piano in
   `images/generated/ministry-worship-final.webp` and leading the carolers in `hero-caroling-v2`.
-- Choir rehearsal, `images/generated/ministry-worship-final.webp` (2026-12-06; full-size original
-  `images/generated/ministry-worship-v5-portraits.jpg`): Melanie at the piano and two singers, Shine and
-  1000079748. The third singer (Sharon McQueen) was removed because her portrait is no longer in `Portraits/`.
+- Choir rehearsal, `images/generated/ministry-worship-final.webp` (redone 2026-12-07 at the parish's request
+  for more singers; full-size original `images/generated/ministry-worship-v6-five-singers.jpg`, previous
+  version `ministry-worship-v5-portraits.jpg`): Melanie at the piano and five singers behind it, left to right
+  1000080435, Shine, 1000079747, 1000079748 and Sharon McQueen (1000080429, her portrait added back to
+  `Portraits/` on 2026-12-07, shown about 15 years younger). All five were named by the parish as the choir.
+  The parish then asked for 1000080435 (far left, olive jacket) to look more like her photo. The fix was to
+  keep her face full and round rather than slimmed: wide round face, full soft cheeks, small narrow eyes that
+  crinkle into crescents, short broad nose, rosy cheeks, smooth forehead, center-parted brown hair close
+  along her cheeks. It took two "one change only" passes, because turning her toward her music narrowed her
+  face again.
 - Communion to the homebound, `images/generated/ministry-care-final.webp` (2026-12-06; full-size original
   `images/generated/ministry-care-v5-portraits.jpg`): 1000079758 brings Communion to 1000079757.
 - Lisa Bamford, the parish secretary, is behind the desk in `support-mass-stipend`; the couple there is fictional.
@@ -161,7 +168,7 @@ swapped the people. `support-mass-stipend` was left as it is, at the parish's re
 | `formation-becoming-catholic` | 1000079937, Jeri | ChatGPT |
 | `ministry-welcome` | 1000079748, 1000079927 (greeter), Allen, Bob & Lynda (1000080385) | ChatGPT, 2026-12-06 |
 | `ministry-service` | 1000079751, 1000079930 | ChatGPT |
-| `images/generated/ministry-worship-final.webp` | Melanie Dresbach, Shine, 1000079748 | ChatGPT, 2026-12-06; Shine's face redone for accuracy 2026-12-07 (GPT-6 Pro; original `images/generated/ministry-worship-v5-portraits.jpg` replaced) |
+| `images/generated/ministry-worship-final.webp` | Melanie Dresbach (piano); singers 1000080435, Shine, 1000079747, 1000079748, Sharon McQueen (1000080429) | ChatGPT GPT-6 Extra High, 2026-12-07 (five singers at the parish's request; original `images/generated/ministry-worship-v6-five-singers.jpg`) |
 | `images/generated/ministry-care-final.webp` | 1000079758, 1000079757 | ChatGPT, 2026-12-06 |
 | `images/generated/ministry-parish-support-final.webp` | 1000079747, 1000079935, 1000079925, the pair in 1000079754 | Gemini |
 | `images/generated/about-church-exterior-welcome-final.webp` | Deacon Rich Foley, Fr. Roy, Fr. Al at the doors; the arriving families are small, distant figures, mostly seen from behind | Gemini |
