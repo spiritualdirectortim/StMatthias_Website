@@ -94,7 +94,8 @@ swapped the people. `support-mass-stipend` was left as it is, at the parish's re
   keep her face full and round rather than slimmed: wide round face, full soft cheeks, small narrow eyes that
   crinkle into crescents, short broad nose, rosy cheeks, smooth forehead, center-parted brown hair close
   along her cheeks. It took two "one change only" passes, because turning her toward her music narrowed her
-  face again.
+  face again. After that the parish found her head too big for her body, so it was made about 15% smaller
+  with her face kept the same. Her head is now about the size of Shine's, next to her.
 - Communion to the homebound, `images/generated/ministry-care-final.webp` (2026-12-06; full-size original
   `images/generated/ministry-care-v5-portraits.jpg`): 1000079758 brings Communion to 1000079757.
 - Lisa Bamford, the parish secretary, is behind the desk in `support-mass-stipend`; the couple there is fictional.
