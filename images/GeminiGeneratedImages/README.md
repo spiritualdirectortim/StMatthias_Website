@@ -44,78 +44,113 @@ Not generated on purpose: the `staff-*` portraits. Those are real photos in `ima
 
 Generated but not wired in: `about-mission.jpg` / `web/about-mission-1200.webp` (parishioners over coffee under oak trees after Mass), made for the About Us mission section. Unused: the parish chose its own image for that slot, `images/generated/about-church-exterior-welcome-final.webp` (families arriving at the church with the priests greeting them at the door).
 
-## Parishioner likenesses (regenerated 2026-11-29)
+## Parishioner likenesses (first cast 2026-11-29, recast 2026-12-06)
 
 Every image in the tables above was regenerated with the same scene, but the people now resemble
 real parishioners from `Portraits/`. The site's `web/*.webp` files were replaced in place (same names
 and sizes), so no HTML changed. The generic originals above are kept; the new full-size originals are in
 `Parishioner-Likeness/<slot>.jpg`, with `Parishioner-Likeness/contact-sheet.jpg` showing all 50.
 
-How they were cast:
-- Every adult portrait is used at least once. Younger adults and teens appear about three times each, seniors once.
-- Couples and people photographed together appear together (directory couples stay couples; the casual pair photos stay pairs).
-- No child's face from the blue-background directory photos was used; children in scenes are not based on anyone.
-- The patient in Anointing of the Sick, the person at the door in St. Vincent de Paul, and background crowds are not based on portraits.
-- Every priest is Fr. Roy Remo or Fr. Alner (Al) Nambatac, from `images/staff/` (recast 2026-11-29; the parish asked that no other priests appear). Fr. Roy: the left priest at the church doors (`images/generated/about-church-exterior-welcome-final.webp`, full-size original `about-church-exterior-welcome-v4.jpg`), `sacrament-holy-orders`, `support-st-patricks-seminary`. Fr. Al: the right priest at the church doors (with glasses), `sacrament-baptism`, `sacrament-anointing`. No other site image shows a priest; `sacrament-reconciliation` shows only a stole on a chair.
-- Deacons (2026-11-29): Deacon Rich Foley (from `images/staff/staff-deacon-rich-foley.jpg`) greets families with Fr. Roy and Fr. Al at the church doors (full-size original `images/generated/about-church-exterior-welcome-v5.jpg`) and stands behind the parents in `sacraments-hero`. Deacon David Rolandelli is not used yet: his photo was not saved to disk.
-- Melanie Dresbach, the music director, is in every music image (2026-11-29): at the piano in `images/generated/ministry-worship-final.webp` and leading the carolers in `hero-caroling-v2`, which also feeds the Events-page caroling card. Her likeness comes from her directory photo (short copper-brown hair), not the older staff headshot.
-- Choir rehearsal, `ministry-worship` (redone 2026-11-29 at the parish's request; full-size original `images/generated/ministry-worship-v4-choir.jpg`, Gemini, 2400 px): Melanie Dresbach (`Portraits/Mel.jpg`) at the piano, and exactly three singers. Left to right they are Shine Valderrama (`Portraits/Shine.jpg`), 1000079748 (the bearded man in the gingham shirt), and Sharon McQueen (1000079957). The parish said there is no Black man in the choir, so the fourth singer of `ministry-worship-v3-melanie.jpg` was removed.
-- Grounds work day, `ministry-parish-support` (redone 2026-11-29 with younger parishioners; full-size original `images/generated/ministry-parish-support-v3-portraits.jpg`, Gemini, 2400 px, from the scene in `ministry-parish-support-v2.png`): left to right, 1000079747 (young woman, kneeling with a plant), 1000079935 (teen boy, behind her), 1000079925 (teen girl, plaid shirt), and the pair from 1000079754 kept together: the young man with the potted plant and the woman in the coral cardigan painting the planter, the one middle-aged adult.
-- Lisa Bamford, the parish secretary, is in `support-mass-stipend` (2026-11-29): seated behind the parish office desk, receiving the couple's Mass intention, since Mass requests are her job. Her likeness comes from her staff headshot (`Portraits/Lisa-bamford-headshot-2-150x150.jpg`, the same photo as `images/staff/staff-lisa-bamford.jpg`). The couple was left unchanged.
-- On 2026-11-29 the couples in portraits 1000079949 and 1000079950 withdrew permission. Their portraits were removed from `Portraits/`, and the three images they were in (`mission-faith-formation`, `faith-formation-hero`, `support-mass-stipend`) were remade from the generic originals: the first two with other directory couples, and `support-mass-stipend` with a fictional couple who are not from the parish. Their likenesses are no longer in any site file or in `Parishioner-Likeness/`.
-- Morgen Smith (1000079966) appears only beside his wife Mary. Her likeness was redone on 2026-11-29 from close, adults-only crops of her directory photo, because the first pass did not look enough like her.
-- Made with Gemini (Nano Banana Pro). Gemini hit its daily limit after 37, so the rest were made with ChatGPT (marked below).
-  Homepage heroes and `hero-remembrance-v3` are full size (2752 px); the other Gemini images are 1376 or 1200 px, ChatGPT ones 1452 px.
+### What changed on 2026-12-06
+
+The parish replaced most of `Portraits/`. The old directory photos 1000079943–1000079976 were removed,
+and new ones were added: 1000080331–1000080391 (including directory couples Allen, Boram, Dwyer, Kaz and
+Warnock, and 1000080387, Deacon Rich's directory photo), `DeaconDavidandMildred.jpg`, `DeaconRich.jpg`,
+`Taris.jpg` (a child, the same photo as 1000080354), and the parish's own photos of Tim, Shine, Mel, Lisa,
+Jeri, Brady, Colton, Fr. Roy and Fr. Al. Every site image was checked against the new folder. The 28 images
+that showed someone no longer in `Portraits/` were recast with ChatGPT (GPT-6.2, High effort; the
+"6.1 Sol" model the parish asked for is not offered in the account). Each edit kept the scene and only
+swapped the people. `support-mass-stipend` was left as it is, at the parish's request.
+
+### How they are cast
+
+- Everyone in focus comes from `Portraits/`. Background crowds are soft and out of focus so no face there is
+  recognizable. Babies and small children are not based on anyone; Taris (`Taris.jpg`) is the one child cast.
+- No child's face from the blue-background directory photos is used.
+- Every portrait is used at least once before anyone repeats, and repeats lean young.
+- Couples and people photographed together stay together (directory couples stay couples; family pairs
+  stay family). Unrelated people are not paired as spouses. Tim and Shine are always together, trim and athletic.
+- Every priest is Fr. Roy Remo or Fr. Alner (Al) Nambatac. Fr. Roy: the left priest at the church doors
+  (`images/generated/about-church-exterior-welcome-final.webp`), `sacrament-holy-orders`,
+  `support-st-patricks-seminary`. Fr. Al: the right priest at the church doors (with glasses),
+  `sacrament-baptism`, `sacrament-anointing`. `sacrament-reconciliation` shows only a stole on a chair.
+- Deacons: Deacon Rich Foley greets families at the church doors and stands behind the parents in
+  `sacraments-hero`. Deacon David Rolandelli and his wife Mildred are the couple in `mission-worship` and the
+  couple reading the picture book in `formation-children-families`.
+- Melanie Dresbach, the music director, is in every music image: at the piano in
+  `images/generated/ministry-worship-final.webp` and leading the carolers in `hero-caroling-v2`.
+- Choir rehearsal, `images/generated/ministry-worship-final.webp` (2026-12-06; full-size original
+  `images/generated/ministry-worship-v5-portraits.jpg`): Melanie at the piano and two singers, Shine and
+  1000079748. The third singer (Sharon McQueen) was removed because her portrait is no longer in `Portraits/`.
+- Communion to the homebound, `images/generated/ministry-care-final.webp` (2026-12-06; full-size original
+  `images/generated/ministry-care-v5-portraits.jpg`): 1000079758 brings Communion to 1000079757.
+- Lisa Bamford, the parish secretary, is behind the desk in `support-mass-stipend`; the couple there is fictional.
+- On 2026-11-29 the couples in portraits 1000079949 and 1000079950 withdrew permission; their likenesses are in no site file.
+- Later on 2026-12-06 the parish asked for six touch-ups: the Allens replaced the young man and his
+  mother in `event-mary-mother-of-god`; Taris became the boy in `event-preschool-dine-out-night`; the girl in
+  `faith-formation-hero` got her legs back; 1000079925's misaligned eyes were fixed in `formation-youth`;
+  1000080358 was made about 20 years younger in `mission-faith-formation`; and an older father replaced the
+  young man holding the newborn in `support-annual-appeal`. Then `support-regular-collection` was made from
+  scratch to show how the parish really takes up the collection (see below), and 1000080363 was made about
+  20 years younger in `support-st-patricks-seminary`.
+- The collection at St. Matthias: an usher stands in the aisle and holds a long-handled basket out into the
+  pew, and people drop their envelopes in. Parishioners never pass the basket down the pew.
+- Homepage heroes are 1672 px wide from ChatGPT, so the 2400 px hero webps are upscaled. Other ChatGPT
+  originals are about 1450 px; the Gemini ones are 1200 to 2752 px.
 
 | Slot | Portrait files used | Made with |
 |---|---|---|
-| `hero-remembrance-v3` | 1000079946 | Gemini |
-| `hero-caroling-v2` | 1000079754, 1000079930, Melanie Dresbach (added 2026-11-29, full size 2752 px) | Gemini |
-| `hero-christmas-eve` | 1000079757, 1000079966 (Mary Smith's likeness redone 2026-11-29, full size 2752 px) | Gemini |
-| `hero-fallback-mass` | 1000079748, 1000079925, the outdoor portrait, the blonde head-and-shoulders portrait | Gemini |
-| `support-the-parish` | 1000079967 | Gemini |
-| `mission-worship` | 1000079944 | Gemini |
-| `mission-faith-formation` | 1000079975 (recast 2026-11-29, full size 2400 px) | Gemini |
+| `hero-remembrance-v3` | Dwyer, Loren & Evie (1000080388) | ChatGPT, 2026-12-06 |
+| `hero-caroling-v2` | 1000079754, 1000079930, Melanie Dresbach (`Mel.jpg`) | Gemini |
+| `hero-christmas-eve` | 1000079757; Boram, Dan & Ann (1000080386); 1000080353 at the right edge | ChatGPT, 2026-12-06 |
+| `hero-fallback-mass` | 1000079748, 1000079925, Colton (the outdoor portrait), Jeri | Gemini |
+| `support-the-parish` | Kaz, Joseph & Kathleen (1000080389) | ChatGPT, 2026-12-06 |
+| `mission-worship` | Deacon David & Mildred Rolandelli (`DeaconDavidandMildred.jpg`) | ChatGPT, 2026-12-06 |
+| `mission-faith-formation` | 1000080362, 1000080358 (shown about 20 years younger, at the parish's request), Taris | ChatGPT, 2026-12-06 |
 | `mission-service` | 1000079751, 1000079935, 1000079937 | Gemini |
-| `mission-welcome` | 1000079750, 1000079976 | Gemini |
+| `mission-welcome` | 1000079750, 1000080359 (greeter), 1000080357 and 1000080360 (arriving) | ChatGPT, 2026-12-06 |
 | `mission-community` | 1000079752, 1000079755, 1000079756 | Gemini |
 | `event-welcome-weekend` | 1000079928, 1000079929, 1000079931, 1000079938 | Gemini |
-| `event-rosary-for-peace` | 1000079951 | Gemini |
+| `event-rosary-for-peace` | 1000080364, 1000080331 (both shown about 20 years younger, at the parish's request) | ChatGPT, 2026-12-06 |
 | `event-svdp-winter-drive` | 1000079754 | Gemini |
-| `event-preschool-dine-out-night` | 1000079959 | Gemini |
-| `event-thanksgiving-mass` | 1000079943 | Gemini |
-| `event-immaculate-conception` | 1000079945 | Gemini |
-| `event-mary-mother-of-god` | 1000079961 | Gemini |
+| `event-preschool-dine-out-night` | 1000080355 (dad), Taris (the boy beside him), 1000080361 (grandpa) | ChatGPT, 2026-12-06 |
+| `event-thanksgiving-mass` | 1000079752 (mother and teen son) | ChatGPT, 2026-12-06 |
+| `event-immaculate-conception` | 1000080391 (flowers), 1000080334 (pew) | ChatGPT, 2026-12-06 |
+| `event-mary-mother-of-god` | Allen, Bob & Lynda (1000080385), as grandparents with the newborn | ChatGPT, 2026-12-06 |
 | `event-ash-wednesday` | 1000079930 | Gemini |
-| `support-regular-collection` | 1000079965 | Gemini |
+| `support-regular-collection` | 1000080334 (the usher, shown about 20 years younger and slimmer, at the parish's request), the Schorr family, Bill, Mary and Tim (1000079965), in the pew; a new scene, set in a church modeled on St. Matthias | ChatGPT, GPT-6 Pro (for a more natural, less AI look), 2026-12-06; the usher's big grin was then softened to a slight smile with GPT-6.2 |
 | `support-roofing-fund` | 1000079752, 1000079755 | Gemini |
-| `support-annual-appeal` | 1000079975 | Gemini |
+| `support-annual-appeal` | 1000079928 (the father with the newborn; earlier 1000080360, then 1000079931, before the parish chose 1000079928) | ChatGPT, 2026-12-06 |
 | `support-building-fund` | 1000079747, 1000079748, 1000079759 | Gemini |
-| `support-st-vincent-de-paul` | 1000079751, 1000079925 | Gemini |
+| `support-st-vincent-de-paul` | 1000079751, 1000079925, 1000080334 (at the door) | ChatGPT, 2026-12-06 |
 | `support-faith-formation` | 1000079924 | Gemini |
-| `support-mass-stipend` | the couple: none, a fictional older Latino couple deliberately unlike anyone in `Portraits/`; behind the desk: Lisa Bamford, the parish secretary, from `Lisa-bamford-headshot-2-150x150.jpg` (added 2026-11-29, full size 2400 px) | Gemini |
-| `support-flower-offering` | 1000079954 | Gemini |
-| `support-holy-days` | 1000079953 | Gemini |
-| `support-world-mission-sunday` | 1000079936, the school portrait, the outdoor portrait | Gemini |
-| `support-st-patricks-seminary` | 1000079934, 1000079935 | Gemini |
+| `support-mass-stipend` | the couple: fictional, not from the parish; behind the desk: Lisa Bamford. Left as is | Gemini |
+| `support-flower-offering` | 1000080331, 1000080357 | ChatGPT, 2026-12-06 |
+| `support-holy-days` | 1000079930 (daughter and mother) | ChatGPT, 2026-12-06 |
+| `support-world-mission-sunday` | 1000079936, Brady (school portrait), Colton | Gemini |
+| `support-st-patricks-seminary` | Fr. Roy, 1000079935, 1000080363 (shown about 20 years younger, at the parish's request), 1000079929 | ChatGPT, 2026-12-06 |
 | `support-human-development` | 1000079748, 1000079929, 1000079937 | ChatGPT |
-| `about-hero` | 1000079968: Tim & Shine Valderrama (top couple of 1000079968, plus their own photos), always together, trim and athletic; remade 2026-11-29 with ChatGPT GPT-5.6 Sol, High effort (1086 px) | ChatGPT |
-| `sacraments-hero` | 1000079966 (Mary Smith's likeness redone 2026-11-29, full size 1792 px), the blonde head-and-shoulders portrait, Deacon Rich Foley (staff photo) as the deacon behind them | Gemini |
-| `faith-formation-hero` | 1000079966 (recast and Mary Smith's likeness redone 2026-11-29, full size 1792 px) | Gemini |
-| `ministries-hero` | 1000079936, the outdoor portrait | Gemini |
-| `events-hero` | 1000079751, 1000079924, 1000079934, 1000079956 | Gemini |
-| `support-hero` | 1000079976 | Gemini |
-| `sacrament-baptism` | 1000079961, the blonde head-and-shoulders portrait | Gemini |
+| `about-hero` | Tim & Shine Valderrama (`Tim.jpg`, `Shine.jpg`) | ChatGPT |
+| `sacraments-hero` | Tim & Shine (the parents), Deacon Rich Foley, Jeri | ChatGPT, 2026-12-06 |
+| `faith-formation-hero` | 1000080359 (mother; the father was removed; the girl's missing legs were added) | ChatGPT, 2026-12-06 |
+| `ministries-hero` | 1000079936, Colton | Gemini |
+| `events-hero` | 1000079751, 1000079924, 1000080360 (with the plate), 1000080353, 1000079756 (foreground) | ChatGPT, 2026-12-06 |
+| `support-hero` | 1000080355 and Taris (the mother was removed) | ChatGPT, 2026-12-06 |
+| `sacrament-baptism` | Jeri, Fr. Al, Mary Schorr and her son Tim (1000079965) | ChatGPT, 2026-12-06 |
 | `sacrament-reconciliation` | 1000079928 | ChatGPT |
-| `sacrament-eucharist` | 1000079975 | ChatGPT |
-| `sacrament-confirmation` | the school portrait (Brady) with his father, the outdoor portrait, about a head taller (2026-11-29, Gemini, full size 2400 px) | ChatGPT, then Gemini |
-| `sacrament-marriage` | 1000079968: Tim & Shine Valderrama (top couple of 1000079968, plus their own photos), always together, trim and athletic; remade 2026-11-29 with ChatGPT GPT-5.6 Sol, High effort (1448 px) | ChatGPT |
-| `sacrament-anointing` | 1000079929 | ChatGPT |
-| `sacrament-holy-orders` | Tim & Shine Valderrama (top couple of 1000079968), from their own photos `Portraits/Tim.jpg` and `Portraits/Shine.jpg`, faces turned toward the camera, trim and athletic; Fr. Roy kept from his staff photo. Replaced later on 2026-11-29 by the parish's own pick, `Parishioner-Likeness/sacrament-holy-orders.png` (1448 px): Tim and Shine shaking hands with Fr. Roy, in a clerical suit, outside the church doors. That PNG is now the full-size original; the earlier `.jpg` is gone | ChatGPT |
-| `events-weekend-mass` | 1000079754, 1000079758, 1000079925, 1000079927, 1000079939; same people, moved on 2026-11-29 into the real St. Matthias interior (curved wooden pews, cream walls, tall stained glass, bronze Stations), using `images/church-interior.jpg` as the reference, then redone so every pew in the background faces the front (1447 px) | ChatGPT |
-| `formation-children-families` | 1000079747, 1000079759, 1000079938, 1000079959 | ChatGPT |
-| `formation-youth` | 1000079747, 1000079755, 1000079925, 1000079935, the school portrait | ChatGPT |
-| `formation-adults` | 1000079926, 1000079932, 1000079957, 1000079960, 1000079968 | ChatGPT |
-| `formation-becoming-catholic` | 1000079937, the blonde head-and-shoulders portrait | ChatGPT |
-| `ministry-welcome` | 1000079748, 1000079947, 1000079955 | ChatGPT |
+| `sacrament-eucharist` | Boram, Dan & Ann (1000080386), as grandparents | ChatGPT, 2026-12-06 |
+| `sacrament-confirmation` | Brady (school portrait) with his father Colton | Gemini |
+| `sacrament-marriage` | Tim & Shine Valderrama | ChatGPT |
+| `sacrament-anointing` | 1000079929, Fr. Al, 1000079939 (the patient) | ChatGPT, 2026-12-06 |
+| `sacrament-holy-orders` | Tim & Shine with Fr. Roy (`sacrament-holy-orders.png`, the parish's pick) | ChatGPT |
+| `events-weekend-mass` | 1000079754, 1000079758, 1000079925, 1000079927, 1000079939 | ChatGPT |
+| `formation-children-families` | 1000079747, 1000079759, 1000079938, Deacon David & Mildred | ChatGPT, 2026-12-06; later that day 1000079747's eyes were fixed, and with GPT-6 Pro the Rolandellis were made closer to their directory photo and 1000079938 got her missing leg back |
+| `formation-youth` | 1000079747, 1000079755, 1000079925, 1000079935, Brady | ChatGPT; 1000079925's eyes fixed 2026-12-06 |
+| `formation-adults` | 1000079926, 1000079932, Warnock, Pat & Liz (1000080390), 1000080362, 1000080391 | ChatGPT, 2026-12-06 |
+| `formation-becoming-catholic` | 1000079937, Jeri | ChatGPT |
+| `ministry-welcome` | 1000079748, 1000079927 (greeter), Allen, Bob & Lynda (1000080385) | ChatGPT, 2026-12-06 |
 | `ministry-service` | 1000079751, 1000079930 | ChatGPT |
+| `images/generated/ministry-worship-final.webp` | Melanie Dresbach, Shine, 1000079748 | ChatGPT, 2026-12-06 |
+| `images/generated/ministry-care-final.webp` | 1000079758, 1000079757 | ChatGPT, 2026-12-06 |
+| `images/generated/ministry-parish-support-final.webp` | 1000079747, 1000079935, 1000079925, the pair in 1000079754 | Gemini |
+| `images/generated/about-church-exterior-welcome-final.webp` | Deacon Rich Foley, Fr. Roy, Fr. Al at the doors; the arriving families are small, distant figures, mostly seen from behind | Gemini |
