@@ -78,27 +78,15 @@
     revealTargets.forEach(function (target) { target.classList.add("is-in"); });
   }
 
-  var hero = document.querySelector("[data-scroll-scene]");
-  var scenes = hero ? Array.prototype.slice.call(hero.querySelectorAll("[data-scene]")) : [];
-  var sceneCurrent = hero ? hero.querySelector("[data-scene-current]") : null;
-  var heroPrev = hero ? hero.querySelector("[data-hero-prev]") : null;
-  var heroNext = hero ? hero.querySelector("[data-hero-next]") : null;
-  var carouselIndex = 0;
-  var carouselTimer = 0;
-  var carouselInterval = 5000;
-  var openingCarouselInterval = 15000;
-  var heroCrossfadeDuration = 1200;
-  var heroLeavingTimers = [];
-  var syncHeroToScroll = true;
   var scrubs = Array.prototype.slice.call(document.querySelectorAll("[data-scrub]"));
   var missionSection = document.querySelector(".mission-scroll");
   var missionImages = missionSection ? Array.prototype.slice.call(missionSection.querySelectorAll(".mission-image")) : [];
   var sundaySection = document.querySelector(".sunday");
-  var ministrySection = document.querySelector(".ministry-scroll");
-  var ministrySticky = ministrySection ? ministrySection.querySelector(".ministry-sticky") : null;
   var flightLayer = document.querySelector("[data-ministry-flight]");
   var flightImages = flightLayer ? Array.prototype.slice.call(flightLayer.querySelectorAll("[data-flight-image]")) : [];
-  var ministryTargets = ministrySection ? Array.prototype.slice.call(ministrySection.querySelectorAll(".ministry-card .card-media")) : [];
+  // The mission photos land in a row above "Join us Sunday" (see .sunday-photos in css/season.css).
+  var flightTargets = Array.prototype.slice.call(document.querySelectorAll("[data-flight-targets] img"));
+  var flightTilts = [-4, 2.5, -1, 3, -3];
   var ticking = false;
 
   function progressFor(el, viewportHeight) {
@@ -121,53 +109,6 @@
     return amount * amount * (3 - 2 * amount);
   }
 
-  function renderHeroScene() {
-    if (!hero || !scenes.length) return;
-    carouselIndex = (carouselIndex + scenes.length) % scenes.length;
-    scenes.forEach(function (scene, index) {
-      var isActive = index === carouselIndex;
-      var wasActive = scene.classList.contains("is-active");
-      window.clearTimeout(heroLeavingTimers[index]);
-      if (isActive) {
-        scene.classList.remove("is-leaving");
-      } else if (wasActive) {
-        scene.classList.add("is-leaving");
-        heroLeavingTimers[index] = window.setTimeout(function () {
-          if (!scene.classList.contains("is-active")) scene.classList.remove("is-leaving");
-        }, heroCrossfadeDuration);
-      }
-      scene.classList.toggle("is-active", isActive);
-      scene.setAttribute("aria-hidden", String(!isActive));
-    });
-    hero.style.setProperty("--hero-p", ((carouselIndex + 1) / scenes.length).toFixed(4));
-    if (sceneCurrent) sceneCurrent.textContent = String(carouselIndex + 1).padStart(2, "0");
-  }
-
-  function scheduleCarousel() {
-    window.clearTimeout(carouselTimer);
-    if (!hero || scenes.length < 2 || reduce.matches) return;
-    var sceneInterval = carouselIndex === 0 ? openingCarouselInterval : carouselInterval;
-    carouselTimer = window.setTimeout(function () {
-      var rect = hero.getBoundingClientRect();
-      var isVisible = rect.top < window.innerHeight && rect.bottom > 0;
-      if (!document.hidden && isVisible && !hero.contains(document.activeElement)) {
-        carouselIndex += 1;
-        renderHeroScene();
-      }
-      scheduleCarousel();
-    }, sceneInterval);
-  }
-
-  function moveCarousel(direction) {
-    carouselIndex += direction;
-    syncHeroToScroll = false;
-    renderHeroScene();
-    scheduleCarousel();
-  }
-
-  if (heroPrev) heroPrev.addEventListener("click", function () { moveCarousel(-1); });
-  if (heroNext) heroNext.addEventListener("click", function () { moveCarousel(1); });
-
   function flightStartRects(viewportWidth, viewportHeight) {
     // Mirrors the .mi-* positions in css/site.css (photos in the side margins).
     var width = Math.min(240, Math.max(120, viewportWidth * .14));
@@ -183,41 +124,25 @@
     ];
   }
 
-  function flightWaypoints(viewportWidth, viewportHeight, starts) {
-    var sideWidth = Math.min(viewportWidth * .29, starts[0].w * 1.55);
-    var sideHeight = sideWidth * .66;
-    var smallWidth = starts[0].w * .92;
-    var smallHeight = smallWidth * .75;
-    return [
-      { x: -sideWidth * .20, y: viewportHeight * .50, w: sideWidth, h: sideHeight, r: 2 },
-      { x: (viewportWidth - smallWidth) / 2, y: viewportHeight * .08, w: smallWidth, h: smallHeight, r: 1 },
-      { x: viewportWidth - sideWidth * .80, y: viewportHeight * .47, w: sideWidth, h: sideHeight, r: -2 },
-      { x: viewportWidth * .08, y: viewportHeight * .66, w: smallWidth, h: smallHeight, r: -3 },
-      { x: viewportWidth - smallWidth - viewportWidth * .08, y: viewportHeight * .66, w: smallWidth, h: smallHeight, r: 3 }
-    ];
-  }
-
   function updateMinistryFlight(viewportWidth, viewportHeight) {
-    if (!flightLayer || !missionSection || !sundaySection || !ministrySection || !ministrySticky || !ministryTargets.length) {
+    if (!flightLayer || !missionSection || !sundaySection || !flightTargets.length) {
       if (flightLayer) flightLayer.style.visibility = "hidden";
       return;
     }
 
     var scrollY = window.scrollY || window.pageYOffset;
     var missionRect = missionSection.getBoundingClientRect();
-    var ministryRect = ministrySection.getBoundingClientRect();
     var missionTop = scrollY + missionRect.top;
-    var ministryTop = scrollY + ministryRect.top;
     var missionTravel = Math.max(1, missionRect.height - viewportHeight);
+    var rowTop = scrollY + flightTargets[0].parentNode.getBoundingClientRect().top;
+    // The flight starts when the mission stage lets go and ends as the photo row settles
+    // about a third of the way down the screen.
     var motionStart = missionTop + missionTravel;
-    var motionEnd = ministryTop - viewportHeight * .32;
-    var raw = clamp01((scrollY - motionStart) / Math.max(1, motionEnd - motionStart));
-    var isInJourney = scrollY >= motionStart && scrollY < ministryTop + viewportHeight * .08;
+    var motionEnd = Math.max(motionStart + viewportHeight * .4, rowTop - viewportHeight * .3);
+    var raw = clamp01((scrollY - motionStart) / (motionEnd - motionStart));
+    var isInJourney = scrollY >= motionStart && scrollY < motionEnd;
     var starts = flightStartRects(viewportWidth, viewportHeight);
-    var waypoints = flightWaypoints(viewportWidth, viewportHeight, starts);
-    var firstLeg = ease(raw / .70);
-    var secondLeg = ease((raw - .70) / .30);
-    var crossfade = ease((raw - .975) / .025);
+    var crossfade = ease((raw - .94) / .06);
 
     flightLayer.style.visibility = isInJourney ? "visible" : "hidden";
     missionImages.forEach(function (image) {
@@ -225,46 +150,42 @@
     });
 
     flightImages.forEach(function (image, index) {
-      // Fewer upcoming events than flight tiles: the extra tiles stay put on the mission stage.
-      if (index >= ministryTargets.length) {
+      var targetEl = flightTargets[index];
+      if (!targetEl) {
         image.style.display = "none";
         return;
       }
       image.style.display = "";
       var start = starts[index];
-      var waypoint = waypoints[index];
-      var targetRect = ministryTargets[index].getBoundingClientRect();
+      // The landing photo is tilted, so take its size from layout and its centre from the box.
+      var box = targetEl.getBoundingClientRect();
+      var width = targetEl.offsetWidth;
+      var height = targetEl.offsetHeight;
       var target = {
-        x: targetRect.left,
-        y: Math.min(targetRect.top, viewportHeight - Math.min(targetRect.height, waypoint.h) * .45),
-        w: targetRect.width,
-        h: targetRect.height,
-        r: 0
+        x: box.left + box.width / 2 - width / 2,
+        y: box.top + box.height / 2 - height / 2,
+        w: width,
+        h: height,
+        r: flightTilts[index] || 0
       };
-      var from = raw < .70 ? start : waypoint;
-      var to = raw < .70 ? waypoint : target;
-      var amount = raw < .70 ? firstLeg : secondLeg;
-      var x = lerp(from.x, to.x, amount);
-      var y = lerp(from.y, to.y, amount);
-      var width = lerp(from.w, to.w, amount);
-      var height = lerp(from.h, to.h, amount);
-      var rotation = lerp(from.r, to.r, amount);
-      var opacity = 1 - crossfade;
+      // Photos leave one after another and swell a little mid-flight, as if lifted off the page.
+      var amount = ease((raw - index * .035) / (1 - 4 * .035));
+      var lift = 1 + .1 * Math.sin(Math.PI * amount);
+      var w = lerp(start.w, target.w, amount) * lift;
+      var h = lerp(start.h, target.h, amount) * lift;
+      var x = lerp(start.x + start.w / 2, target.x + target.w / 2, amount) - w / 2;
+      var y = lerp(start.y + start.h / 2, target.y + target.h / 2, amount) - h / 2;
 
       image.style.left = x + "px";
       image.style.top = y + "px";
-      image.style.width = width + "px";
-      image.style.height = height + "px";
-      image.style.opacity = String(opacity);
+      image.style.width = w + "px";
+      image.style.height = h + "px";
+      image.style.opacity = String(1 - crossfade);
       image.style.filter = "none";
-      image.style.transform = "rotate(" + rotation + "deg)";
-      image.style.borderRadius = lerp(24, 16, raw) + "px";
-      ministryTargets[index].style.opacity = String(crossfade);
+      image.style.transform = "rotate(" + lerp(start.r, target.r, amount) + "deg)";
+      image.style.borderRadius = lerp(24, 20, raw) + "px";
+      targetEl.style.opacity = isInJourney ? String(crossfade) : (scrollY < motionStart ? "0" : "1");
     });
-
-    if (!isInJourney && scrollY >= ministryTop) {
-      ministryTargets.forEach(function (target) { target.style.opacity = "1"; });
-    }
   }
 
   function animateEvents(el, p) {
@@ -417,7 +338,6 @@
     var viewportHeight = window.innerHeight;
 
     if (!desktop.matches || reduce.matches) {
-      renderHeroScene();
       scrubs.forEach(function (el) { el.style.setProperty("--p", 1); });
       missionWords.forEach(function (word) {
         word.style.removeProperty("--word-light");
@@ -425,21 +345,11 @@
       });
       if (flightLayer) flightLayer.style.visibility = "hidden";
       missionImages.forEach(function (image) { image.style.visibility = "visible"; });
-      document.querySelectorAll(".mission-image, .flight-image, .ministry-card .card-media, .ministry-card > div, .event-poster").forEach(function (el) {
+      document.querySelectorAll(".mission-image, .flight-image, .sunday-photo, .event-poster").forEach(function (el) {
         el.style.opacity = "";
         el.style.transform = "";
       });
       return;
-    }
-
-    if (hero) {
-      var heroRect = hero.getBoundingClientRect();
-      if (syncHeroToScroll && heroRect.height > viewportHeight) {
-        var heroProgress = progressFor(hero, viewportHeight);
-        carouselIndex = Math.min(scenes.length - 1, Math.floor(heroProgress * scenes.length));
-      }
-      renderHeroScene();
-      syncHeroToScroll = false;
     }
 
     scrubs.forEach(function (el) {
@@ -453,10 +363,6 @@
           word.style.setProperty("--word-light", (.18 + .82 * wordProgress).toFixed(3));
           word.classList.toggle("is-lit", wordProgress >= 1);
         });
-      }
-      if (el.classList.contains("ministry-scroll")) {
-        p = entryProgress(el, viewportHeight);
-        el.style.setProperty("--p", p.toFixed(4));
       }
       if (el.classList.contains("events-scroll")) {
         p = eventTriggerProgress(el, viewportHeight);
@@ -475,19 +381,13 @@
     }
   }
 
-  window.addEventListener("scroll", function () {
-    syncHeroToScroll = true;
-    scheduleCarousel();
-    requestUpdate();
-  }, { passive: true });
+  window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate);
   window.addEventListener("load", requestUpdate);
   window.addEventListener("pageshow", requestUpdate);
   if (desktop.addEventListener) desktop.addEventListener("change", requestUpdate);
   if (reduce.addEventListener) reduce.addEventListener("change", requestUpdate);
-  document.addEventListener("visibilitychange", scheduleCarousel);
   initGivingCarousel();
   update();
-  scheduleCarousel();
   window.setTimeout(requestUpdate, 160);
 })();

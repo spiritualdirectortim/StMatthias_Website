@@ -1,11 +1,27 @@
 {
   "_readme": [
-    "The one source for every event on the site: the homepage hero (featured: true), the homepage 'Upcoming at St. Matthias' cards (everything else), and the /events/ page.",
+    "The one source for every event on the site: the homepage (the hero carousel shows the closest upcoming events, the 'Everything ahead' rail shows the rest in date order) and the /events/ page.",
     "Only public events confirmed on the parish calendar or by the parish office belong here. No bulletins, internal meetings, or special-collection reminders.",
     "Dated events use 'sessions' (ISO 8601 with the Pacific offset: -08:00 in winter, -07:00 in summer). An event disappears from the site after its last session ends.",
     "Recurring events use 'recurrence' and 'time' instead of 'sessions'.",
     "Set 'status' to 'development' only for placeholder events while designing; development events are never published (the build refuses them).",
-    "After editing, run: python3 scripts/build.py"
+    "After editing, run: python3 scripts/build.py",
+    "Seasonal events: set 'season' to an id from 'seasons'. On /events/ they form that season's day-by-day timeline. A season with 'grouping': 'advent' is split into the weeks of Advent and the Christmas season. The section disappears once all its events have ended.",
+    "Pictures: an event with a photo at images/GeminiGeneratedImages/web/event-<id>-960.webp shows it. Without one it shows a drawing instead; choose it with 'art': candle, lantern, rosary, star, parol, or church (the parish logo). 'tone' (violet, rose, gold, night, navy) overrides the background colour chosen from the date.",
+    "'mass': true marks an event whose sessions are Masses. The homepage 'Next Mass' bar counts down to these as well as the weekend Masses in data/site.json.",
+    "'homepage': false keeps an event off the homepage entirely.",
+    "Optional display overrides: 'dateLabel' and 'timeLabel' replace the generated date or time text; 'dateBadge' [top, middle, bottom] replaces the date tile; 'listDates': true lists each remaining session date, and each date disappears after it ends.",
+    "'simbangGabi' is the deanery's nine-night Simbang Gabi schedule, shown in its own section on /events/. A night with 'highlight' (a short tag) is emphasized there, and is also shown on the homepage (its own Simbang Gabi section, the hero, and the rail). Each night disappears after it ends. 'home': true marks the night at our own church, which also joins the Next Mass bar. 'season' places the highlighted nights in that season's timeline."
+  ],
+  "seasons": [
+    {
+      "id": "advent-christmas",
+      "overline": "Advent & Christmas",
+      "title": "Make room for Christmas.",
+      "intro": "Four weeks to prepare, then the feast itself. Here is everything still ahead this season, from Advent reconciliation to the Epiphany in January.",
+      "photo": "event-christmas-eve-masses",
+      "grouping": "advent"
+    }
   ],
   "events": [
     {
@@ -31,7 +47,8 @@
         "url": "https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/live",
         "external": true
       },
-      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04; ritual details from Deacon Rich Foley, email 2026-11-05"
+      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04; ritual details from Deacon Rich Foley, email 2026-11-05",
+      "mass": true
     },
     {
       "id": "caroling-cookies-cocoa",
@@ -47,7 +64,8 @@
       ],
       "location": "Fr. Lacey Hall",
       "description": "Dress warmly and bring a bell. Our young adults lead the carols, then everyone warms up with cookies and cocoa. Song sheets provided, because nobody knows the second verse. Families from the preschool are joining us too.",
-      "source": "Parish calendar (date); start time, place, and details from Melanie Dresbach and Deacon Rich Foley, emails 2026-10-22 and 2026-11-04"
+      "source": "Parish calendar (date); start time, place, and details from Melanie Dresbach and Deacon Rich Foley, emails 2026-10-22 and 2026-11-04; on the St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30",
+      "season": "advent-christmas"
     },
     {
       "id": "christmas-eve-masses",
@@ -67,7 +85,9 @@
       ],
       "location": "St. Matthias Church",
       "description": "Welcome the birth of Jesus Christ at an afternoon or evening Mass. Visiting family and friends are welcome too.",
-      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04"
+      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04; on the St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30",
+      "season": "advent-christmas",
+      "mass": true
     },
     {
       "id": "svdp-winter-drive",
@@ -124,7 +144,12 @@
       "time": "After both weekend Masses",
       "location": "St. Matthias Church and Fr. Lacey Hall",
       "description": "New to St. Matthias? Receive a special blessing at Mass, then stay: appetizers and a movie about a saint after Saturday Mass, donuts and coffee in Fr. Lacey Hall after Sunday Mass.",
-      "source": "Parish homepage, checked 2026-11-04"
+      "source": "Parish homepage, checked 2026-11-04",
+      "dateBadge": [
+        "Monthly",
+        "2nd",
+        "weekend"
+      ]
     },
     {
       "id": "rosary-for-peace",
@@ -136,7 +161,12 @@
       "time": "10:00 a.m.",
       "location": "St. Matthias Church",
       "description": "Pray the Rosary together in the church for peace in our world. Never prayed it before? Just follow along.",
-      "source": "Parish calendar and Prayer and Worship page, checked 2026-11-04"
+      "source": "Parish calendar and Prayer and Worship page, checked 2026-11-04",
+      "dateBadge": [
+        "Every",
+        "Thu",
+        "10 a.m."
+      ]
     },
     {
       "id": "thanksgiving-mass",
@@ -152,7 +182,8 @@
       ],
       "location": "St. Matthias Church",
       "description": "Begin Thanksgiving Day by giving thanks to God together at Mass.",
-      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04"
+      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04",
+      "mass": true
     },
     {
       "id": "immaculate-conception",
@@ -168,7 +199,9 @@
       ],
       "location": "St. Matthias Church",
       "description": "An evening Mass honoring the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation.",
-      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04"
+      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04; on the St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30",
+      "season": "advent-christmas",
+      "mass": true
     },
     {
       "id": "mary-mother-of-god",
@@ -184,7 +217,9 @@
       ],
       "location": "St. Matthias Church",
       "description": "Begin the new year at Mass on the Solemnity of Mary, the Holy Mother of God.",
-      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04"
+      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04; on the St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30",
+      "season": "advent-christmas",
+      "mass": true
     },
     {
       "id": "ash-wednesday",
@@ -204,7 +239,250 @@
       ],
       "location": "St. Matthias Church",
       "description": "Begin the season of Lent with Mass and the blessing and distribution of ashes.",
-      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04"
+      "source": "Parish calendar (public Google Calendar feed), checked 2026-11-04",
+      "mass": true
+    },
+    {
+      "id": "leave-the-light-on",
+      "title": "Leave the Light On",
+      "category": "Reconciliation",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "dateLabel": "Wednesdays in Advent",
+      "dateBadge": [
+        "Every",
+        "Wed",
+        "in Advent"
+      ],
+      "listDates": true,
+      "timeLabel": "5:30–6:00 p.m., after the 5:00 p.m. Mass",
+      "sessions": [
+        {
+          "start": "2026-12-09T17:30:00-08:00",
+          "end": "2026-12-09T18:00:00-08:00",
+          "showEnd": true
+        },
+        {
+          "start": "2026-12-16T17:30:00-08:00",
+          "end": "2026-12-16T18:00:00-08:00",
+          "showEnd": true
+        },
+        {
+          "start": "2026-12-23T17:30:00-08:00",
+          "end": "2026-12-23T18:00:00-08:00",
+          "showEnd": true
+        }
+      ],
+      "location": "St. Charles Church, San Carlos",
+      "description": "The Sacrament of Reconciliation, offered every Wednesday of Advent.",
+      "action": {
+        "label": "About Reconciliation",
+        "url": "/sacraments/#reconciliation"
+      },
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30 (“Wednesdays of Advent”)"
+    },
+    {
+      "id": "advent-evening-of-reflection",
+      "title": "Advent Evening of Reflection and Reconciliation",
+      "category": "Advent",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "sessions": [
+        {
+          "start": "2026-12-07T19:00:00-08:00",
+          "end": "2026-12-07T21:00:00-08:00"
+        }
+      ],
+      "location": "St. Charles Church, San Carlos",
+      "description": "An evening to slow down, reflect, and receive the Sacrament of Reconciliation before Christmas.",
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30"
+    },
+    {
+      "id": "taize-sung-rosary",
+      "title": "Taizé Sung Rosary",
+      "category": "Prayer",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "sessions": [
+        {
+          "start": "2026-12-08T11:00:00-08:00",
+          "end": "2026-12-08T12:00:00-08:00"
+        }
+      ],
+      "location": "St. Matthias Parish",
+      "description": "The Rosary, sung in the quiet, repeated chant of Taizé, on the Solemnity of the Immaculate Conception.",
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30; no place given (Melanie Dresbach’s Nov 4 proposal said the hall), so the building is not named"
+    },
+    {
+      "id": "ocia-rite-of-acceptance",
+      "title": "Rite of Acceptance",
+      "category": "Becoming Catholic",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "timeLabel": "At the 9:45 a.m. Mass",
+      "sessions": [
+        {
+          "start": "2026-12-13T09:45:00-08:00",
+          "end": "2026-12-13T10:45:00-08:00"
+        }
+      ],
+      "location": "St. Matthias Church",
+      "description": "Adults preparing to become Catholic through the Order of Christian Initiation of Adults (OCIA) are welcomed at Mass. Come pray with them.",
+      "action": {
+        "label": "About becoming Catholic",
+        "url": "/faith-formation/#becoming-catholic"
+      },
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30. The flyer’s Bethlehem Angels (Dec 13, 9:45 Mass) is left off: cancelled, per Tim Valderrama 2026-12-06"
+    },
+    {
+      "id": "reconciliation-fr-al",
+      "title": "Sacrament of Reconciliation with Fr. Al",
+      "category": "Reconciliation",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "sessions": [
+        {
+          "start": "2026-12-19T16:00:00-08:00",
+          "end": "2026-12-19T16:30:00-08:00",
+          "showEnd": true
+        }
+      ],
+      "location": "St. Matthias Church",
+      "description": "Confession with Fr. Al the weekend before Christmas, ahead of the Saturday 5:00 p.m. Mass.",
+      "action": {
+        "label": "About Reconciliation",
+        "url": "/sacraments/#reconciliation"
+      },
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30; location inferred"
+    },
+    {
+      "id": "christmas-day-mass",
+      "title": "Christmas Day Mass",
+      "category": "Christmas",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "sessions": [
+        {
+          "start": "2026-12-25T10:00:00-08:00",
+          "end": "2026-12-25T11:00:00-08:00"
+        }
+      ],
+      "location": "St. Matthias Church",
+      "description": "Celebrate the birth of Jesus Christ on Christmas morning.",
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30; location inferred",
+      "mass": true
+    },
+    {
+      "id": "holy-family",
+      "title": "Feast of the Holy Family",
+      "category": "Christmas",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "timeLabel": "At the weekend Masses",
+      "sessions": [
+        {
+          "start": "2026-12-26T17:00:00-08:00",
+          "end": "2026-12-26T18:00:00-08:00"
+        },
+        {
+          "start": "2026-12-27T09:45:00-08:00",
+          "end": "2026-12-27T10:45:00-08:00"
+        }
+      ],
+      "location": "St. Matthias Church",
+      "description": "The Sunday after Christmas honors Jesus, Mary, and Joseph. Bring the whole family.",
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30; weekend Mass times assumed for hiding only, not shown"
+    },
+    {
+      "id": "epiphany",
+      "title": "Epiphany of the Lord",
+      "category": "Christmas",
+      "featured": false,
+      "status": "verified",
+      "season": "advent-christmas",
+      "timeLabel": "At the weekend Masses",
+      "sessions": [
+        {
+          "start": "2027-01-02T17:00:00-08:00",
+          "end": "2027-01-02T18:00:00-08:00"
+        },
+        {
+          "start": "2027-01-03T09:45:00-08:00",
+          "end": "2027-01-03T10:45:00-08:00"
+        }
+      ],
+      "location": "St. Matthias Church",
+      "description": "The Magi find the newborn King, and Christ is revealed to all the nations.",
+      "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30; weekend Mass times assumed for hiding only, not shown"
     }
-  ]
+  ],
+  "simbangGabi": {
+    "overline": "Simbang Gabi · December 15–23",
+    "season": "advent-christmas",
+    "title": "Nine nights of Mass before Christmas.",
+    "intro": "Simbang Gabi, Filipino for “night Mass,” is a Christmas novena: Mass on each of the nine evenings before Christmas Eve. Parishes across the South San Mateo Deanery take turns hosting, and everyone is welcome every night.",
+    "note": "Weekday collections benefit Street Life Ministries.",
+    "greeting": "Maligayang Pasko!",
+    "source": "South San Mateo Deanery Simbang Gabi 2026 flyer, 2026-11-30",
+    "nights": [
+      {
+        "start": "2026-12-15T19:00:00-08:00",
+        "church": "St. Denis Church",
+        "city": "Menlo Park",
+        "note": "No reception"
+      },
+      {
+        "start": "2026-12-16T17:00:00-08:00",
+        "church": "St. Charles Church",
+        "city": "San Carlos",
+        "highlight": "Our sister parish"
+      },
+      {
+        "start": "2026-12-17T19:00:00-08:00",
+        "church": "St. Matthias Church",
+        "city": "Redwood City",
+        "highlight": "Our parish",
+        "mapUrl": "https://www.google.com/maps/dir/?api=1&destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062",
+        "home": true
+      },
+      {
+        "start": "2026-12-18T19:00:00-08:00",
+        "church": "St. Raymond Church",
+        "city": "Menlo Park"
+      },
+      {
+        "start": "2026-12-19T17:00:00-08:00",
+        "church": "St. Pius Church",
+        "city": "Redwood City"
+      },
+      {
+        "start": "2026-12-20T17:00:00-08:00",
+        "church": "Our Lady of Mount Carmel Church",
+        "city": "Redwood City"
+      },
+      {
+        "start": "2026-12-21T19:00:00-08:00",
+        "church": "Church of the Nativity",
+        "city": "Menlo Park"
+      },
+      {
+        "start": "2026-12-22T19:00:00-08:00",
+        "church": "Our Lady of Mount Carmel Church",
+        "city": "Redwood City"
+      },
+      {
+        "start": "2026-12-23T18:00:00-08:00",
+        "church": "St. Francis of Assisi Church",
+        "city": "East Palo Alto",
+        "note": "Bilingual"
+      }
+    ]
+  }
 }

@@ -1468,6 +1468,123 @@ img.person-photo { height: auto; }
   .event-item-media { aspect-ratio: auto; min-height: 100%; }
 }
 
+/* Events page: a season's schedule (date tile + details), read like the parish flyer. */
+.season .section-intro h2 { color: var(--navy); }
+.season-media { aspect-ratio: 16 / 9; }
+@media (min-width: 1024px) { .section-intro .season-media { aspect-ratio: 16 / 10; } }
+.season-list { border-top: 1px solid var(--warm-border); }
+.season-item {
+  display: grid; grid-template-columns: 4.25rem 1fr; gap: 0 1.1rem;
+  padding: 1.35rem .5rem 1.45rem; border-bottom: 1px solid var(--warm-border);
+  scroll-margin-top: calc(var(--header-h) + 1rem);
+  transition: background var(--dur-fast);
+}
+.season-item:target { background: var(--terracotta-soft); box-shadow: inset 3px 0 0 var(--terracotta); }
+.season-date {
+  display: flex; flex-direction: column; align-items: center; align-self: start;
+  padding: .6rem .25rem .55rem; text-align: center; line-height: 1;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--r-lg);
+}
+.season-date span { font-size: var(--label-sm); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sage-moss); }
+.season-date span:last-child { color: var(--terracotta-deep); }
+.season-date strong { margin: .3rem 0 .35rem; font-family: var(--font-display); font-size: 2rem; font-weight: 500; letter-spacing: -.02em; color: var(--navy); }
+.season-date.is-range strong { font-size: 1.35rem; margin-block: .45rem .5rem; }
+.season-date.is-word strong { font-size: 1.5rem; font-style: italic; font-weight: 400; margin-block: .4rem .45rem; }
+.season-date.is-word span:last-child { font-size: .625rem; letter-spacing: .06em; }
+.season-body h3 { margin-top: .25rem; font-size: var(--headline-sm); line-height: 1.3; color: var(--navy); }
+.season-when { margin-top: .4rem; font-size: 1rem; font-weight: 600; color: var(--on-surface); }
+.season-where { margin-top: .1rem; font-size: 1rem; color: var(--on-surface-variant); }
+.season-desc { margin-top: .55rem; max-width: 36rem; font-size: 1rem; line-height: 1.6; color: var(--on-surface-variant); }
+.session-dates { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .65rem; }
+.session-dates li { padding: .3rem .7rem; border-radius: var(--r-full); background: var(--sage-wash); color: var(--sage-moss); font-size: var(--body-sm); font-weight: 700; }
+.season-body .event-action { margin-top: .7rem; font-size: var(--body-md); }
+@media (min-width: 768px) {
+  .season-item { grid-template-columns: 5rem 1fr; gap: 0 1.5rem; padding-inline: .75rem; }
+  .season-body h3 { font-size: 1.375rem; }
+}
+
+/* Events page: Simbang Gabi, nine nights on a dark band; our own nights are the light tiles. */
+.sg {
+  position: relative; isolation: isolate; overflow: clip;
+  padding-block: var(--section-pad); background: var(--navy-deep); color: var(--stone-parchment);
+  scroll-margin-top: var(--header-h);
+}
+.sg::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(circle at 12% 0%, rgba(168, 83, 59, .3), transparent 50%),
+              radial-gradient(circle at 95% 100%, rgba(90, 115, 96, .22), transparent 45%);
+}
+.sg .overline { color: rgba(250, 248, 245, .78); }
+.sg-head { display: grid; gap: var(--s-md) calc(var(--gutter) * 2); align-items: end; }
+.sg-head h2 { max-width: 14em; color: var(--stone-parchment); }
+.sg-head .copy { margin-top: 0; max-width: 34rem; color: rgba(250, 248, 245, .84); }
+@media (min-width: 1024px) { .sg-head { grid-template-columns: 6fr 5fr; } }
+
+.sg-grid { display: grid; gap: .75rem; margin-top: var(--s-xl); }
+@media (min-width: 640px) { .sg-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+@media (min-width: 1024px) { .sg-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.sg-night {
+  position: relative; display: grid; grid-template-columns: 4.75rem 1fr; gap: .2rem 1rem; align-content: start;
+  padding: 1.05rem 1.1rem 1.15rem;
+  border: 1px solid rgba(250, 248, 245, .16); border-radius: var(--r-xl);
+  background: rgba(250, 248, 245, .04);
+}
+.sg-when { display: flex; flex-direction: column; gap: .2rem; line-height: 1.1; }
+.sg-dow { font-size: var(--label-sm); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #EAC7BC; }
+.sg-date { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -.01em; }
+.sg-time { font-size: var(--body-md); font-weight: 600; color: rgba(250, 248, 245, .78); }
+.sg-place { min-width: 0; }
+.sg-church { font-size: 1.2rem; line-height: 1.25; color: var(--stone-parchment); padding-right: 3.5rem; }
+.sg-city { margin-top: .2rem; font-size: 1rem; color: rgba(250, 248, 245, .76); }
+.sg-note { font-family: var(--font-display); font-style: italic; }
+.sg-note::before { content: "\00a0\00b7\00a0"; font-family: var(--font-body); font-style: normal; }
+.sg-map {
+  display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .1rem;
+  font-size: var(--body-md); font-weight: 600; color: #EAC7BC;
+  text-decoration: underline; text-decoration-color: rgba(234, 199, 188, .5); text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-fast), color var(--dur-fast);
+}
+.sg-map:hover { color: #fff; text-decoration-color: currentColor; }
+.sg-count {
+  position: absolute; top: 1.05rem; right: 1.1rem;
+  font-size: var(--label-sm); font-weight: 700; letter-spacing: .09em; text-transform: uppercase;
+  color: rgba(250, 248, 245, .62);
+}
+
+.sg-night.is-highlight {
+  background: var(--stone-parchment); color: var(--charcoal-ink); border-color: transparent;
+  box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .6);
+}
+.is-highlight .sg-dow { color: var(--terracotta-deep); }
+.is-highlight .sg-date { color: var(--navy); }
+.is-highlight .sg-time, .is-highlight .sg-city { color: var(--on-surface-variant); }
+.is-highlight .sg-church { color: var(--navy); }
+.is-highlight .sg-map { color: var(--terracotta-deep); text-decoration-color: rgba(139, 62, 40, .45); }
+.is-highlight .sg-map:hover { color: var(--navy); text-decoration-color: currentColor; }
+.is-highlight .sg-count { color: var(--sage-moss); }
+.sg-tag {
+  display: inline-flex; align-items: center; gap: .35rem; margin-bottom: .45rem; padding: .25rem .6rem .25rem .5rem;
+  border-radius: var(--r-full); background: var(--terracotta); color: #fff;
+  font-size: var(--label-sm); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3;
+}
+.sg-star { flex: none; width: .75rem; height: .75rem; }
+
+@media (min-width: 640px) {
+  .sg-night { grid-template-columns: 1fr; gap: .9rem; padding: 1.3rem 1.4rem 1.2rem; }
+  .sg-when { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; padding-right: 3.75rem; }
+  .sg-date { font-size: 1.75rem; }
+  .sg-count { top: 1.4rem; right: 1.4rem; }
+  .sg-church { padding-right: 0; font-size: 1.3rem; }
+}
+
+.sg-foot {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem;
+  margin-top: var(--s-xl); padding-top: 1.25rem; border-top: 1px solid rgba(250, 248, 245, .16);
+}
+.sg-note-line { font-size: var(--body-md); font-weight: 600; letter-spacing: .02em; color: rgba(250, 248, 245, .82); }
+.sg-greeting { font-family: var(--font-display); font-size: var(--headline-md); font-style: italic; color: #EAC7BC; }
+
 /* ----- Support Us page ----- */
 .give-hero-grid { display: grid; gap: var(--s-xl) calc(var(--gutter) * 2); align-items: end; }
 .give-hero-media { aspect-ratio: 16 / 9; border-radius: var(--r-xl); box-shadow: 0 24px 60px -24px rgba(0, 0, 0, .55); }

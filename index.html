@@ -7,15 +7,17 @@
   <meta name="description" content="St. Matthias is a Roman Catholic community in Redwood City responding to the call of Jesus through worship and sacraments, faith formation, service, and social opportunities. Mass Saturday 5:00 p.m. and Sunday 9:45 a.m.">
   <meta property="og:title" content="St. Matthias Catholic Church, Redwood City">
   <meta property="og:description" content="A Roman Catholic community in the Emerald Hills of Redwood City. Mass Saturday 5:00 p.m. and Sunday 9:45 a.m.">
-  <meta property="og:image" content="/images/StMatthiasNewLogo.png">
+  <meta property="og:image" content="/images/logo/st-matthias-logo-512.png">
   <meta name="theme-color" content="#1F3044">
-  <link rel="icon" href="/images/logo-icon.png" type="image/png">
+  <link rel="icon" href="/images/logo/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/season.css">
 
   <script type="application/ld+json">
   {
@@ -49,7 +51,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="St. Matthias Parish home" data-load style="--d:0ms">
-      <img class="brand-mark" src="/images/logo-icon.png" width="256" height="256" alt="">
+      <img class="brand-mark" src="/images/logo/st-matthias-logo-128.webp" srcset="/images/logo/st-matthias-logo-128.webp 1x, /images/logo/st-matthias-logo-256.webp 2x" width="128" height="128" alt="">
       <span class="brand-text"><span class="brand-name">St. Matthias Parish</span><span class="brand-tag">Responding to the Call of Jesus</span></span>
     </a>
     <nav class="nav-primary" aria-label="Primary" data-load style="--d:120ms">
@@ -73,7 +75,7 @@
   <div class="drawer-scrim"></div>
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer-top">
-      <a class="drawer-title" href="/">St. Matthias Parish</a>
+      <a class="drawer-title" href="/"><img src="/images/logo/st-matthias-logo-128.webp" width="128" height="128" alt="" loading="lazy">St. Matthias Parish</a>
       <button class="drawer-close" type="button" aria-label="Close menu">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -101,82 +103,463 @@
   <main id="main">
     <h1 class="visually-hidden">St. Matthias Catholic Church, a Roman Catholic parish in Emerald Hills, Redwood City</h1>
 
-    <!-- 1. Hero carousel: featured upcoming events from data/events.json -->
-    <section class="scroll-hero" data-scroll-scene aria-label="Featured upcoming events">
-      <div class="scroll-hero-sticky">
+    <!-- 1. Next Mass bar + hero carousel of the closest upcoming events (data/site.json, data/events.json) -->
 <!-- build:home-hero -->
-<article class="hero-scene is-active" data-scene data-hero-motion="pan" data-event-end="2026-11-08T10:45:00-08:00" aria-labelledby="hero-event-masses-of-remembrance">
-  <img class="hero-scene-media media-ph ph-navy" data-image-slot="featured-event-1" src="/images/GeminiGeneratedImages/web/hero-masses-of-remembrance-2400.webp" srcset="/images/GeminiGeneratedImages/web/hero-masses-of-remembrance-1200.webp 1200w, /images/GeminiGeneratedImages/web/hero-masses-of-remembrance-2400.webp 2400w" sizes="100vw" width="2400" height="1340" alt="" decoding="async" fetchpriority="high">
-  <div class="hero-scene-shade"></div>
-  <div class="container hero-scene-copy">
-    <p class="overline" data-load style="--d:200ms">Worship</p>
-    <h2 class="display" id="hero-event-masses-of-remembrance" data-split style="--d:320ms">Masses of Remembrance</h2>
-    <p class="hero-event-meta" data-load style="--d:760ms"><strong><time datetime="2026-11-07T17:00:00-08:00">November 7–8</time></strong><span>Saturday 5:00 p.m. · Sunday 9:45 a.m.</span><span>St. Matthias Church</span></p>
-    <p class="lede" data-load style="--d:900ms">Bring a photo of someone you love for the ofrenda at the back of the church. At each Mass we read aloud the names of those who died this past year, light a candle for each, and send families home with a daffodil bulb to plant.</p>
-    <div class="btn-row" data-load style="--d:1050ms"><a class="btn btn-primary" href="/events/#masses-of-remembrance">View Event<span class="visually-hidden">: Masses of Remembrance</span></a></div>
+<section class="stage on-dark" data-stage aria-roledescription="carousel" aria-label="Coming up next at St. Matthias">
+  <canvas class="sky" data-sky aria-hidden="true"></canvas>
+<div class="massbar" data-massbar data-length="60" data-weekly="[{&quot;d&quot;:6,&quot;h&quot;:17,&quot;m&quot;:0,&quot;day&quot;:&quot;Saturday&quot;,&quot;time&quot;:&quot;5:00 p.m.&quot;,&quot;live&quot;:false},{&quot;d&quot;:0,&quot;h&quot;:9,&quot;m&quot;:45,&quot;day&quot;:&quot;Sunday&quot;,&quot;time&quot;:&quot;9:45 a.m.&quot;,&quot;live&quot;:true}]" data-special="[{&quot;s&quot;:&quot;2026-12-08T19:00:00-08:00&quot;,&quot;e&quot;:&quot;2026-12-08T20:00:00-08:00&quot;,&quot;n&quot;:&quot;Solemnity of the Immaculate Conception&quot;},{&quot;s&quot;:&quot;2026-12-17T19:00:00-08:00&quot;,&quot;e&quot;:&quot;2026-12-17T20:30:00-08:00&quot;,&quot;n&quot;:&quot;Simbang Gabi&quot;},{&quot;s&quot;:&quot;2026-12-24T16:00:00-08:00&quot;,&quot;e&quot;:&quot;2026-12-24T17:00:00-08:00&quot;,&quot;n&quot;:&quot;Christmas Eve Masses&quot;},{&quot;s&quot;:&quot;2026-12-24T21:00:00-08:00&quot;,&quot;e&quot;:&quot;2026-12-24T22:00:00-08:00&quot;,&quot;n&quot;:&quot;Christmas Eve Masses&quot;},{&quot;s&quot;:&quot;2026-12-25T10:00:00-08:00&quot;,&quot;e&quot;:&quot;2026-12-25T11:00:00-08:00&quot;,&quot;n&quot;:&quot;Christmas Day Mass&quot;},{&quot;s&quot;:&quot;2027-01-01T10:00:00-08:00&quot;,&quot;e&quot;:&quot;2027-01-01T11:00:00-08:00&quot;,&quot;n&quot;:&quot;Solemnity of Mary, Mother of God&quot;},{&quot;s&quot;:&quot;2027-02-10T12:00:00-08:00&quot;,&quot;e&quot;:&quot;2027-02-10T13:00:00-08:00&quot;,&quot;n&quot;:&quot;Ash Wednesday Masses&quot;},{&quot;s&quot;:&quot;2027-02-10T19:00:00-08:00&quot;,&quot;e&quot;:&quot;2027-02-10T20:00:00-08:00&quot;,&quot;n&quot;:&quot;Ash Wednesday Masses&quot;}]" data-live-url="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/live" data-latest-url="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/streams" data-channel="UCRRy371aMVoldjaDoj8droA">
+  <div class="container massbar-inner">
+    <div class="massbar-next">
+      <span class="massbar-dot" aria-hidden="true"></span>
+      <p class="massbar-text"><span class="massbar-label" data-mass-label>Mass this weekend</span><strong class="massbar-when" data-mass-when>Saturday 5:00 p.m. &middot; Sunday 9:45 a.m.</strong><span class="massbar-name" data-mass-name hidden></span></p>
+    </div>
+    <p class="massbar-count" data-mass-count hidden aria-hidden="true"><span><b data-u="d">0</b><i>days</i></span><span><b data-u="h">00</b><i>hrs</i></span><span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>sec</i></span></p>
+    <ul class="massbar-week" aria-label="Weekend Mass times"><li><span>Sat</span><strong>5:00 p.m.</strong></li><li><span>Sun</span><strong>9:45 a.m.</strong><em>streamed live</em></li></ul>
+    <div class="massbar-actions">
+      <a class="massbar-watch" href="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/streams" target="_blank" rel="noopener" data-watch="latest"><svg class="ico-play" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6.5 4.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L7.7 3.5a.8.8 0 0 0-1.2.7Z" fill="currentColor"/></svg><span data-watch-label>Watch the latest Mass</span><span class="visually-hidden" data-watch-newtab> (opens YouTube in a new tab)</span></a>
+      <a class="massbar-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062" target="_blank" rel="noopener">Directions<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </div>
+</div>
+  <div class="stage-slides" data-stage-slides>
+<article class="stage-slide is-active" data-slide data-id="advent-evening-of-reflection" data-tone="violet" data-tab="Mon, Dec 7" data-event-end="2026-12-07T21:00:00-08:00" data-sessions="2026-12-07T19:00:00-08:00/2026-12-07T21:00:00-08:00" aria-roledescription="slide" aria-labelledby="stage-advent-evening-of-reflection">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-advent-evening-of-reflection-960.webp" width="960" height="540" alt="" decoding="async" fetchpriority="high"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Advent</span></p>
+      <h2 class="stage-title" id="stage-advent-evening-of-reflection">Advent Evening of Reflection and Reconciliation</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-07T19:00:00-08:00">Monday, December 7</time></strong><span>7:00 p.m.</span><span>St. Charles Church, San Carlos</span></p>
+      <p class="stage-desc">An evening to slow down, reflect, and receive the Sacrament of Reconciliation before Christmas.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#advent-evening-of-reflection">Event details<span class="visually-hidden">: Advent Evening of Reflection and Reconciliation</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-advent-evening-of-reflection" src="/images/GeminiGeneratedImages/web/event-advent-evening-of-reflection-960.webp" width="960" height="540" alt="" decoding="async" fetchpriority="high">
+        <p class="date-tile" aria-hidden="true"><span>Mon</span><strong>7</strong><span>Dec</span></p>
+      </div>
+    </div>
   </div>
 </article>
-<article class="hero-scene" data-scene data-hero-motion="zoom" data-event-end="2026-12-12T17:00:00-08:00" aria-hidden="true" aria-labelledby="hero-event-caroling-cookies-cocoa">
-  <img class="hero-scene-media media-ph ph-moss" data-image-slot="featured-event-2" src="/images/GeminiGeneratedImages/web/hero-caroling-cookies-cocoa-2400.webp" srcset="/images/GeminiGeneratedImages/web/hero-caroling-cookies-cocoa-1200.webp 1200w, /images/GeminiGeneratedImages/web/hero-caroling-cookies-cocoa-2400.webp 2400w" sizes="100vw" width="2400" height="1340" alt="" decoding="async" loading="lazy">
-  <div class="hero-scene-shade"></div>
-  <div class="container hero-scene-copy">
-    <p class="overline">Parish life</p>
-    <h2 class="display" id="hero-event-caroling-cookies-cocoa">Caroling, Cookies &amp; Cocoa</h2>
-    <p class="hero-event-meta"><strong><time datetime="2026-12-12T14:00:00-08:00">Saturday, December 12</time></strong><span>2:00 p.m.</span><span>Fr. Lacey Hall</span></p>
-    <p class="lede">Dress warmly and bring a bell. Our young adults lead the carols, then everyone warms up with cookies and cocoa. Song sheets provided, because nobody knows the second verse. Families from the preschool are joining us too.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="/events/#caroling-cookies-cocoa">View Event<span class="visually-hidden">: Caroling, Cookies &amp; Cocoa</span></a></div>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="taize-sung-rosary" data-tone="violet" data-tab="Tue, Dec 8" data-event-end="2026-12-08T12:00:00-08:00" data-sessions="2026-12-08T11:00:00-08:00/2026-12-08T12:00:00-08:00" aria-roledescription="slide" aria-labelledby="stage-taize-sung-rosary">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-taize-sung-rosary-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Prayer</span></p>
+      <h2 class="stage-title" id="stage-taize-sung-rosary">Taizé Sung Rosary</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-08T11:00:00-08:00">Tuesday, December 8</time></strong><span>11:00 a.m.</span><span>St. Matthias Parish</span></p>
+      <p class="stage-desc">The Rosary, sung in the quiet, repeated chant of Taizé, on the Solemnity of the Immaculate Conception.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#taize-sung-rosary">Event details<span class="visually-hidden">: Taizé Sung Rosary</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-taize-sung-rosary" src="/images/GeminiGeneratedImages/web/event-taize-sung-rosary-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile" aria-hidden="true"><span>Tue</span><strong>8</strong><span>Dec</span></p>
+      </div>
+    </div>
   </div>
 </article>
-<article class="hero-scene" data-scene data-hero-motion="zoom" data-event-end="2026-12-24T22:00:00-08:00" aria-hidden="true" aria-labelledby="hero-event-christmas-eve-masses">
-  <img class="hero-scene-media media-ph ph-clay" data-image-slot="featured-event-3" src="/images/GeminiGeneratedImages/web/hero-christmas-eve-masses-2400.webp" srcset="/images/GeminiGeneratedImages/web/hero-christmas-eve-masses-1200.webp 1200w, /images/GeminiGeneratedImages/web/hero-christmas-eve-masses-2400.webp 2400w" sizes="100vw" width="2400" height="1340" alt="" decoding="async" loading="lazy">
-  <div class="hero-scene-shade"></div>
-  <div class="container hero-scene-copy">
-    <p class="overline">Christmas</p>
-    <h2 class="display" id="hero-event-christmas-eve-masses">Christmas Eve Masses</h2>
-    <p class="hero-event-meta"><strong><time datetime="2026-12-24T16:00:00-08:00">Thursday, December 24</time></strong><span>4:00 p.m. and 9:00 p.m.</span><span>St. Matthias Church</span></p>
-    <p class="lede">Welcome the birth of Jesus Christ at an afternoon or evening Mass. Visiting family and friends are welcome too.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="/events/#christmas-eve-masses">View Event<span class="visually-hidden">: Christmas Eve Masses</span></a></div>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="immaculate-conception" data-tone="violet" data-tab="Tue, Dec 8" data-event-end="2026-12-08T20:00:00-08:00" data-sessions="2026-12-08T19:00:00-08:00/2026-12-08T20:00:00-08:00" aria-roledescription="slide" aria-labelledby="stage-immaculate-conception">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-immaculate-conception-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Holy day</span></p>
+      <h2 class="stage-title" id="stage-immaculate-conception">Solemnity of the Immaculate Conception</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-08T19:00:00-08:00">Tuesday, December 8</time></strong><span>7:00 p.m.</span><span>St. Matthias Church</span></p>
+      <p class="stage-desc">An evening Mass honoring the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#immaculate-conception">Event details<span class="visually-hidden">: Solemnity of the Immaculate Conception</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-immaculate-conception" src="/images/GeminiGeneratedImages/web/event-immaculate-conception-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile" aria-hidden="true"><span>Tue</span><strong>8</strong><span>Dec</span></p>
+      </div>
+    </div>
   </div>
 </article>
-<article class="hero-scene" data-scene-fallback hidden aria-labelledby="hero-fallback-title">
-  <img class="hero-scene-media media-ph ph-navy" data-image-slot="featured-event-fallback" src="/images/GeminiGeneratedImages/web/hero-weekend-mass-2400.webp" srcset="/images/GeminiGeneratedImages/web/hero-weekend-mass-1200.webp 1200w, /images/GeminiGeneratedImages/web/hero-weekend-mass-2400.webp 2400w" sizes="100vw" width="2400" height="1340" alt="" decoding="async" loading="lazy">
-  <div class="hero-scene-shade"></div>
-  <div class="container hero-scene-copy">
-    <p class="overline">Join us this weekend</p>
-    <h2 class="display" id="hero-fallback-title">Mass at St. Matthias</h2>
-    <p class="hero-event-meta"><strong>Saturday 5:00 p.m.</strong><span>Sunday 9:45 a.m.</span><span>St. Matthias Church</span></p>
-    <div class="btn-row"><a class="btn btn-primary" href="/events/">See Upcoming Events</a></div>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="leave-the-light-on" data-tone="violet" data-tab="Wednesdays in Advent" data-event-end="2026-12-23T18:00:00-08:00" data-sessions="2026-12-09T17:30:00-08:00/2026-12-09T18:00:00-08:00 2026-12-16T17:30:00-08:00/2026-12-16T18:00:00-08:00 2026-12-23T17:30:00-08:00/2026-12-23T18:00:00-08:00" aria-roledescription="slide" aria-labelledby="stage-leave-the-light-on">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-leave-the-light-on-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Reconciliation</span></p>
+      <h2 class="stage-title" id="stage-leave-the-light-on">Leave the Light On</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-09T17:30:00-08:00">Wednesdays in Advent</time></strong><span>5:30–6:00 p.m., after the 5:00 p.m. Mass</span><span>St. Charles Church, San Carlos</span></p>
+      <p class="stage-desc">The Sacrament of Reconciliation, offered every Wednesday of Advent.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#leave-the-light-on">Event details<span class="visually-hidden">: Leave the Light On</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-leave-the-light-on" src="/images/GeminiGeneratedImages/web/event-leave-the-light-on-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile is-word" aria-hidden="true"><span>Every</span><strong>Wed</strong><span>in Advent</span></p>
+      </div>
+    </div>
   </div>
 </article>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="caroling-cookies-cocoa" data-tone="violet" data-tab="Sat, Dec 12" data-event-end="2026-12-12T17:00:00-08:00" data-sessions="2026-12-12T14:00:00-08:00/2026-12-12T17:00:00-08:00" aria-roledescription="slide" aria-labelledby="stage-caroling-cookies-cocoa">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-caroling-cookies-cocoa-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Parish life</span></p>
+      <h2 class="stage-title" id="stage-caroling-cookies-cocoa">Caroling, Cookies &amp; Cocoa</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-12T14:00:00-08:00">Saturday, December 12</time></strong><span>2:00 p.m.</span><span>Fr. Lacey Hall</span></p>
+      <p class="stage-desc">Dress warmly and bring a bell. Our young adults lead the carols, then everyone warms up with cookies and cocoa. Song sheets provided, because nobody knows the second verse. Families from the preschool are joining us too.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#caroling-cookies-cocoa">Event details<span class="visually-hidden">: Caroling, Cookies &amp; Cocoa</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-caroling-cookies-cocoa" src="/images/GeminiGeneratedImages/web/event-caroling-cookies-cocoa-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile" aria-hidden="true"><span>Sat</span><strong>12</strong><span>Dec</span></p>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="ocia-rite-of-acceptance" data-tone="rose" data-tab="Sun, Dec 13" data-event-end="2026-12-13T10:45:00-08:00" data-sessions="2026-12-13T09:45:00-08:00/2026-12-13T10:45:00-08:00" hidden aria-roledescription="slide" aria-labelledby="stage-ocia-rite-of-acceptance">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-ocia-rite-of-acceptance-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Becoming Catholic</span></p>
+      <h2 class="stage-title" id="stage-ocia-rite-of-acceptance">Rite of Acceptance</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-13T09:45:00-08:00">Sunday, December 13</time></strong><span>At the 9:45 a.m. Mass</span><span>St. Matthias Church</span></p>
+      <p class="stage-desc">Adults preparing to become Catholic through the Order of Christian Initiation of Adults (OCIA) are welcomed at Mass. Come pray with them.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#ocia-rite-of-acceptance">Event details<span class="visually-hidden">: Rite of Acceptance</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-ocia-rite-of-acceptance" src="/images/GeminiGeneratedImages/web/event-ocia-rite-of-acceptance-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile" aria-hidden="true"><span>Sun</span><strong>13</strong><span>Dec</span></p>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="simbang-gabi-st-charles" data-tone="night" data-tab="Wed, Dec 16" data-event-end="2026-12-16T18:30:00-08:00" data-sessions="2026-12-16T17:00:00-08:00/2026-12-16T18:30:00-08:00" hidden aria-roledescription="slide" aria-labelledby="stage-simbang-gabi-st-charles">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-charles-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Simbang Gabi · Our sister parish</span></p>
+      <h2 class="stage-title" id="stage-simbang-gabi-st-charles">Simbang Gabi at St. Charles</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-16T17:00:00-08:00">Wednesday, December 16</time></strong><span>5:00 p.m.</span><span>St. Charles Church, San Carlos</span></p>
+      <p class="stage-desc">Night two of Simbang Gabi, the nine-night Christmas novena of evening Masses shared by the parishes of the South San Mateo Deanery. Everyone is welcome.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#simbang-gabi">Event details<span class="visually-hidden">: Simbang Gabi at St. Charles</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-simbang-gabi-st-charles" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-charles-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile" aria-hidden="true"><span>Wed</span><strong>16</strong><span>Dec</span></p>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="simbang-gabi-st-matthias" data-tone="night" data-tab="Thu, Dec 17" data-event-end="2026-12-17T20:30:00-08:00" data-sessions="2026-12-17T19:00:00-08:00/2026-12-17T20:30:00-08:00" hidden aria-roledescription="slide" aria-labelledby="stage-simbang-gabi-st-matthias">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-matthias-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Simbang Gabi · Our parish</span></p>
+      <h2 class="stage-title" id="stage-simbang-gabi-st-matthias">Simbang Gabi at St. Matthias</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-17T19:00:00-08:00">Thursday, December 17</time></strong><span>7:00 p.m.</span><span>St. Matthias Church, Redwood City</span></p>
+      <p class="stage-desc">Night three of Simbang Gabi, the nine-night Christmas novena of evening Masses shared by the parishes of the South San Mateo Deanery. Everyone is welcome.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#simbang-gabi">Event details<span class="visually-hidden">: Simbang Gabi at St. Matthias</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-simbang-gabi-st-matthias" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-matthias-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile" aria-hidden="true"><span>Thu</span><strong>17</strong><span>Dec</span></p>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="stage-slide" aria-hidden="true" data-slide data-id="reconciliation-fr-al" data-tone="violet" data-tab="Sat, Dec 19" data-event-end="2026-12-19T16:30:00-08:00" data-sessions="2026-12-19T16:00:00-08:00/2026-12-19T16:30:00-08:00" hidden aria-roledescription="slide" aria-labelledby="stage-reconciliation-fr-al">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/event-reconciliation-fr-al-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">Reconciliation</span></p>
+      <h2 class="stage-title" id="stage-reconciliation-fr-al">Sacrament of Reconciliation with Fr. Al</h2>
+      <p class="stage-meta"><strong><time datetime="2026-12-19T16:00:00-08:00">Saturday, December 19</time></strong><span>4:00–4:30 p.m.</span><span>St. Matthias Church</span></p>
+      <p class="stage-desc">Confession with Fr. Al the weekend before Christmas, ahead of the Saturday 5:00 p.m. Mass.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#reconciliation-fr-al">Event details<span class="visually-hidden">: Sacrament of Reconciliation with Fr. Al</span></a></div>
+    </div>
+    <div class="stage-card" data-tilt>
+      <div class="stage-card-inner">
+        <img class="stage-media media-ph" data-image-slot="event-reconciliation-fr-al" src="/images/GeminiGeneratedImages/web/event-reconciliation-fr-al-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
+        <p class="date-tile" aria-hidden="true"><span>Sat</span><strong>19</strong><span>Dec</span></p>
+      </div>
+    </div>
+  </div>
+</article>
+<article class="stage-slide" data-slide-fallback data-tone="navy" hidden aria-labelledby="stage-fallback">
+  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/images/GeminiGeneratedImages/web/hero-weekend-mass-1200.webp" width="1200" height="670" alt="" decoding="async" loading="lazy"></div>
+  <div class="container stage-grid">
+    <div class="stage-copy">
+      <p class="stage-kicker"><span class="stage-cat">Join us this weekend</span></p>
+      <h2 class="stage-title" id="stage-fallback">Mass at St. Matthias</h2>
+      <p class="stage-meta"><strong><span>Saturday 5:00 p.m.</span><span>Sunday 9:45 a.m.</span></strong><span>St. Matthias Church</span></p>
+      <p class="stage-desc">New events are added regularly. Until then, come pray with us this weekend.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/">See the calendar</a></div>
+    </div>
+    <div class="stage-card" data-tilt><div class="stage-card-inner"><img class="stage-media media-ph" data-image-slot="featured-event-fallback" src="/images/GeminiGeneratedImages/web/events-weekend-mass-1200.webp" width="1200" height="900" alt="" decoding="async" loading="lazy"></div></div>
+  </div>
+</article>
+  </div>
+  <div class="container stage-chrome" data-stage-chrome hidden>
+    <div class="stage-tabs" data-stage-tabs role="group" aria-label="Choose an event"></div>
+    <div class="stage-ctrl">
+      <button class="stage-btn" type="button" data-stage-prev aria-label="Previous event"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <button class="stage-btn" type="button" data-stage-pause aria-pressed="false" aria-label="Pause the slideshow"><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg><svg class="ico-resume" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5z"/></svg></button>
+      <button class="stage-btn" type="button" data-stage-next aria-label="Next event"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <p class="visually-hidden" data-stage-status aria-live="polite"></p>
+  <a class="stage-scroll" href="#upcoming" aria-hidden="true" tabindex="-1"><span>Scroll</span></a>
+</section>
 <!-- /build:home-hero -->
 
-        <button class="hero-arrow hero-arrow-prev" type="button" data-hero-prev aria-label="Show previous featured event">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
-        </button>
-        <button class="hero-arrow hero-arrow-next" type="button" data-hero-next aria-label="Show next featured event">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
-        </button>
-
-        <div class="container hero-chrome" aria-hidden="true">
-          <span class="scroll-cue">Scroll to explore</span>
-          <div class="scene-count"><span data-scene-current>01</span><i></i><!-- build:home-hero-count -->
-<span data-scene-total>03</span>
-<!-- /build:home-hero-count --></div>
-        </div>
-        <div class="scene-progress" aria-hidden="true"><span></span></div>
+    <!-- 2. The rest of the events, in date order -->
+<!-- build:home-rail -->
+<section class="rail" id="upcoming" data-rail aria-labelledby="rail-title">
+  <div class="rail-sticky">
+    <div class="container rail-head">
+      <div data-fx="rise">
+        <p class="overline">After that</p>
+        <h2 class="h-xl" id="rail-title">Everything ahead, <em>in order.</em></h2>
       </div>
+      <div class="rail-tools">
+        <a class="link-arrow" href="/events/">Open the full calendar</a>
+        <button class="rail-btn" type="button" data-rail-prev aria-label="Earlier events"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"/></svg></button>
+        <button class="rail-btn" type="button" data-rail-next aria-label="Later events"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="rail-viewport" data-rail-viewport>
+      <ol class="rail-track" data-rail-track data-sort-upcoming>
+<li class="rail-card" data-id="advent-evening-of-reflection" data-tone="violet" data-month="December" data-event-end="2026-12-07T21:00:00-08:00" data-sessions="2026-12-07T19:00:00-08:00/2026-12-07T21:00:00-08:00">
+  <a class="rail-link" href="/events/#advent-evening-of-reflection">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-advent-evening-of-reflection" src="/images/GeminiGeneratedImages/web/event-advent-evening-of-reflection-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Mon</span><strong>7</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Advent</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Advent Evening of Reflection and Reconciliation</span>
+      <span class="rail-when"><time datetime="2026-12-07T19:00:00-08:00">Monday, December 7</time> &middot; 7:00 p.m.</span>
+      <span class="rail-where">St. Charles Church, San Carlos</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="taize-sung-rosary" data-tone="violet" data-month="December" data-event-end="2026-12-08T12:00:00-08:00" data-sessions="2026-12-08T11:00:00-08:00/2026-12-08T12:00:00-08:00">
+  <a class="rail-link" href="/events/#taize-sung-rosary">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-taize-sung-rosary" src="/images/GeminiGeneratedImages/web/event-taize-sung-rosary-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Tue</span><strong>8</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Prayer</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Taizé Sung Rosary</span>
+      <span class="rail-when"><time datetime="2026-12-08T11:00:00-08:00">Tuesday, December 8</time> &middot; 11:00 a.m.</span>
+      <span class="rail-where">St. Matthias Parish</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="immaculate-conception" data-tone="violet" data-month="December" data-event-end="2026-12-08T20:00:00-08:00" data-sessions="2026-12-08T19:00:00-08:00/2026-12-08T20:00:00-08:00">
+  <a class="rail-link" href="/events/#immaculate-conception">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-immaculate-conception" src="/images/GeminiGeneratedImages/web/event-immaculate-conception-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Tue</span><strong>8</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Holy day</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Solemnity of the Immaculate Conception</span>
+      <span class="rail-when"><time datetime="2026-12-08T19:00:00-08:00">Tuesday, December 8</time> &middot; 7:00 p.m.</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="leave-the-light-on" data-tone="violet" data-month="December" data-event-end="2026-12-23T18:00:00-08:00" data-sessions="2026-12-09T17:30:00-08:00/2026-12-09T18:00:00-08:00 2026-12-16T17:30:00-08:00/2026-12-16T18:00:00-08:00 2026-12-23T17:30:00-08:00/2026-12-23T18:00:00-08:00">
+  <a class="rail-link" href="/events/#leave-the-light-on">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-leave-the-light-on" src="/images/GeminiGeneratedImages/web/event-leave-the-light-on-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile is-word" aria-hidden="true"><span>Every</span><strong>Wed</strong><span>in Advent</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Reconciliation</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Leave the Light On</span>
+      <span class="rail-when"><time datetime="2026-12-09T17:30:00-08:00">Wednesdays in Advent</time> &middot; 5:30–6:00 p.m., after the 5:00 p.m. Mass</span>
+      <span class="rail-where">St. Charles Church, San Carlos</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="caroling-cookies-cocoa" data-tone="violet" data-month="December" data-event-end="2026-12-12T17:00:00-08:00" data-sessions="2026-12-12T14:00:00-08:00/2026-12-12T17:00:00-08:00">
+  <a class="rail-link" href="/events/#caroling-cookies-cocoa">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-caroling-cookies-cocoa" src="/images/GeminiGeneratedImages/web/event-caroling-cookies-cocoa-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Sat</span><strong>12</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Parish life</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Caroling, Cookies &amp; Cocoa</span>
+      <span class="rail-when"><time datetime="2026-12-12T14:00:00-08:00">Saturday, December 12</time> &middot; 2:00 p.m.</span>
+      <span class="rail-where">Fr. Lacey Hall</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="ocia-rite-of-acceptance" data-tone="rose" data-month="December" data-event-end="2026-12-13T10:45:00-08:00" data-sessions="2026-12-13T09:45:00-08:00/2026-12-13T10:45:00-08:00">
+  <a class="rail-link" href="/events/#ocia-rite-of-acceptance">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-ocia-rite-of-acceptance" src="/images/GeminiGeneratedImages/web/event-ocia-rite-of-acceptance-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Sun</span><strong>13</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Becoming Catholic</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Rite of Acceptance</span>
+      <span class="rail-when"><time datetime="2026-12-13T09:45:00-08:00">Sunday, December 13</time> &middot; At the 9:45 a.m. Mass</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="simbang-gabi-st-charles" data-tone="night" data-month="December" data-event-end="2026-12-16T18:30:00-08:00" data-sessions="2026-12-16T17:00:00-08:00/2026-12-16T18:30:00-08:00">
+  <a class="rail-link" href="/events/#simbang-gabi">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-simbang-gabi-st-charles" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-charles-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Wed</span><strong>16</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Simbang Gabi · Our sister parish</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Simbang Gabi at St. Charles</span>
+      <span class="rail-when"><time datetime="2026-12-16T17:00:00-08:00">Wednesday, December 16</time> &middot; 5:00 p.m.</span>
+      <span class="rail-where">St. Charles Church, San Carlos</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="simbang-gabi-st-matthias" data-tone="night" data-month="December" data-event-end="2026-12-17T20:30:00-08:00" data-sessions="2026-12-17T19:00:00-08:00/2026-12-17T20:30:00-08:00">
+  <a class="rail-link" href="/events/#simbang-gabi">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-simbang-gabi-st-matthias" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-matthias-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Thu</span><strong>17</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Simbang Gabi · Our parish</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Simbang Gabi at St. Matthias</span>
+      <span class="rail-when"><time datetime="2026-12-17T19:00:00-08:00">Thursday, December 17</time> &middot; 7:00 p.m.</span>
+      <span class="rail-where">St. Matthias Church, Redwood City</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="reconciliation-fr-al" data-tone="violet" data-month="December" data-event-end="2026-12-19T16:30:00-08:00" data-sessions="2026-12-19T16:00:00-08:00/2026-12-19T16:30:00-08:00">
+  <a class="rail-link" href="/events/#reconciliation-fr-al">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-reconciliation-fr-al" src="/images/GeminiGeneratedImages/web/event-reconciliation-fr-al-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Sat</span><strong>19</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Reconciliation</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Sacrament of Reconciliation with Fr. Al</span>
+      <span class="rail-when"><time datetime="2026-12-19T16:00:00-08:00">Saturday, December 19</time> &middot; 4:00–4:30 p.m.</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="christmas-eve-masses" data-tone="gold" data-month="December" data-event-end="2026-12-24T22:00:00-08:00" data-sessions="2026-12-24T16:00:00-08:00/2026-12-24T17:00:00-08:00 2026-12-24T21:00:00-08:00/2026-12-24T22:00:00-08:00">
+  <a class="rail-link" href="/events/#christmas-eve-masses">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-christmas-eve-masses" src="/images/GeminiGeneratedImages/web/event-christmas-eve-masses-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Thu</span><strong>24</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Christmas Eve Masses</span>
+      <span class="rail-when"><time datetime="2026-12-24T16:00:00-08:00">Thursday, December 24</time> &middot; 4:00 p.m. and 9:00 p.m.</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="christmas-day-mass" data-tone="gold" data-month="December" data-event-end="2026-12-25T11:00:00-08:00" data-sessions="2026-12-25T10:00:00-08:00/2026-12-25T11:00:00-08:00">
+  <a class="rail-link" href="/events/#christmas-day-mass">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-christmas-day-mass" src="/images/GeminiGeneratedImages/web/event-christmas-day-mass-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Fri</span><strong>25</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Christmas Day Mass</span>
+      <span class="rail-when"><time datetime="2026-12-25T10:00:00-08:00">Friday, December 25</time> &middot; 10:00 a.m.</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="holy-family" data-tone="gold" data-month="December" data-event-end="2026-12-27T10:45:00-08:00" data-sessions="2026-12-26T17:00:00-08:00/2026-12-26T18:00:00-08:00 2026-12-27T09:45:00-08:00/2026-12-27T10:45:00-08:00">
+  <a class="rail-link" href="/events/#holy-family">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-holy-family" src="/images/GeminiGeneratedImages/web/event-holy-family-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile is-range" aria-hidden="true"><span>Sat–Sun</span><strong>26–27</strong><span>Dec</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Feast of the Holy Family</span>
+      <span class="rail-when"><time datetime="2026-12-26T17:00:00-08:00">December 26–27</time> &middot; At the weekend Masses</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="mary-mother-of-god" data-tone="gold" data-month="January" data-event-end="2027-01-01T11:00:00-08:00" data-sessions="2027-01-01T10:00:00-08:00/2027-01-01T11:00:00-08:00">
+  <a class="rail-link" href="/events/#mary-mother-of-god">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-mary-mother-of-god" src="/images/GeminiGeneratedImages/web/event-mary-mother-of-god-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Fri</span><strong>1</strong><span>Jan</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">New Year’s Day</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Solemnity of Mary, Mother of God</span>
+      <span class="rail-when"><time datetime="2027-01-01T10:00:00-08:00">Friday, January 1, 2027</time> &middot; 10:00 a.m.</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="epiphany" data-tone="gold" data-month="January" data-event-end="2027-01-03T10:45:00-08:00" data-sessions="2027-01-02T17:00:00-08:00/2027-01-02T18:00:00-08:00 2027-01-03T09:45:00-08:00/2027-01-03T10:45:00-08:00">
+  <a class="rail-link" href="/events/#epiphany">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-epiphany" src="/images/GeminiGeneratedImages/web/event-epiphany-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile is-range" aria-hidden="true"><span>Sat–Sun</span><strong>2–3</strong><span>Jan</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Epiphany of the Lord</span>
+      <span class="rail-when"><time datetime="2027-01-02T17:00:00-08:00">January 2–3, 2027</time> &middot; At the weekend Masses</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="ash-wednesday" data-tone="navy" data-month="February" data-event-end="2027-02-10T20:00:00-08:00" data-sessions="2027-02-10T12:00:00-08:00/2027-02-10T13:00:00-08:00 2027-02-10T19:00:00-08:00/2027-02-10T20:00:00-08:00">
+  <a class="rail-link" href="/events/#ash-wednesday">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-ash-wednesday" src="/images/GeminiGeneratedImages/web/event-ash-wednesday-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile" aria-hidden="true"><span>Wed</span><strong>10</strong><span>Feb</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Lent</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Ash Wednesday Masses</span>
+      <span class="rail-when"><time datetime="2027-02-10T12:00:00-08:00">Wednesday, February 10, 2027</time> &middot; noon and 7:00 p.m.</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="welcome-weekend" data-tone="navy" data-month="Every week and every month">
+  <a class="rail-link" href="/events/#welcome-weekend">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-welcome-weekend" src="/images/GeminiGeneratedImages/web/event-welcome-weekend-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile is-word" aria-hidden="true"><span>Monthly</span><strong>2nd</strong><span>weekend</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Welcome</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Welcome Weekend</span>
+      <span class="rail-when">Second full weekend of each month &middot; After both weekend Masses</span>
+      <span class="rail-where">St. Matthias Church and Fr. Lacey Hall</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card" data-id="rosary-for-peace" data-tone="navy" data-month="Every week and every month">
+  <a class="rail-link" href="/events/#rosary-for-peace">
+    <span class="rail-media-wrap"><img class="rail-media media-ph" data-image-slot="event-rosary-for-peace" src="/images/GeminiGeneratedImages/web/event-rosary-for-peace-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><span class="date-tile is-word" aria-hidden="true"><span>Every</span><strong>Thu</strong><span>10 a.m.</span></span></span>
+    <span class="rail-body">
+      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Prayer</span></span>
+      <span class="rail-title" role="heading" aria-level="3">Rosary for Peace</span>
+      <span class="rail-when">Thursdays &middot; 10:00 a.m.</span>
+      <span class="rail-where">St. Matthias Church</span>
+    </span>
+  </a>
+</li>
+<li class="rail-card rail-more">
+  <a class="rail-link" href="/events/"><span class="rail-more-inner"><span class="rail-more-mark" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"/></svg></span><span class="rail-title">See the whole calendar</span><span class="rail-when">Every date, with details and directions.</span></span></a>
+</li>
+      </ol>
+    </div>
+    <div class="container"><div class="rail-progress" aria-hidden="true"><span data-rail-progress></span></div></div>
+  </div>
+</section>
+<!-- /build:home-rail -->
 
-      <aside class="hero-support" aria-labelledby="support-card-title">
-        <div class="support-card">
-          <img class="support-card-media media-ph ph-sage" data-image-slot="support-the-parish" src="/images/GeminiGeneratedImages/web/support-the-parish-800.webp" width="800" height="450" alt="" decoding="async">
-          <div class="support-card-body">
-            <h2 id="support-card-title">Support St. Matthias</h2>
-            <p>Your gift sustains worship, faith formation, parish life, and care for our neighbors.</p>
-            <a class="btn btn-primary btn-sm" href="/support-us/#regular-collection">Support Us</a>
-          </div>
-        </div>
-      </aside>
-    </section>
+    <!-- 3. Simbang Gabi at St. Matthias and St. Charles -->
+<!-- build:home-simbang -->
+<section class="sgh on-dark" id="simbang-gabi" aria-labelledby="sgh-title" data-event-section>
+  <canvas class="sky" data-sky aria-hidden="true"></canvas>
+  <ol class="lanterns" aria-hidden="true"><li class="" style="--i:0"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="is-ours" style="--i:1"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="is-ours" style="--i:2"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:3"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:4"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:5"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:6"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:7"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:8"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li></ol>
+  <div class="container sgh-grid">
+    <div class="sgh-intro" data-fx="rise">
+      <p class="overline">Simbang Gabi · December 15–23</p>
+      <h2 class="sgh-title" id="sgh-title">Simbang Gabi, <em>close to home.</em></h2>
+      <p class="copy">Simbang Gabi, Filipino for “night Mass,” is a Christmas novena: Mass on each of the nine evenings before Christmas Eve. Parishes across the South San Mateo Deanery take turns hosting, and everyone is welcome every night.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/events/#simbang-gabi">See all nine nights</a></div>
+      <p class="sg-greeting" lang="fil">Maligayang Pasko!</p>
+    </div>
+    <div class="sgh-photos" data-fx="zoom" aria-hidden="true"><img class="sgh-photo media-ph" data-image-slot="event-simbang-gabi-st-charles" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-charles-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"><img class="sgh-photo media-ph" data-image-slot="event-simbang-gabi-st-matthias" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-matthias-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+    <ol class="sgh-nights" data-section-list data-fx-stagger>
+<li class="sgh-night" data-event-end="2026-12-16T18:30:00-08:00" data-sessions="2026-12-16T17:00:00-08:00/2026-12-16T18:30:00-08:00">
+  <p class="sg-tag"><svg class="sg-star" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 0 9.3 4.9 13.7 2.3 11.1 6.7 16 8 11.1 9.3 13.7 13.7 9.3 11.1 8 16 6.7 11.1 2.3 13.7 4.9 9.3 0 8 4.9 6.7 2.3 2.3 6.7 4.9Z" fill="currentColor"/></svg>Our sister parish</p>
+  <p class="sgh-date"><span>Wednesday</span><time datetime="2026-12-16T17:00:00-08:00">December 16</time></p>
+  <p class="sgh-time">5:00 p.m. <span class="chip-rel" data-rel hidden></span></p>
+  <h3 class="sgh-church">St. Charles Church</h3>
+  <p class="sgh-city">San Carlos &middot; Night 2 of 9</p>
+  <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Charles+Church%2C+San+Carlos%2C+CA" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> to St. Charles Church, San Carlos (opens in a new tab)</span></a>
+</li>
+<li class="sgh-night is-home" data-event-end="2026-12-17T20:30:00-08:00" data-sessions="2026-12-17T19:00:00-08:00/2026-12-17T20:30:00-08:00">
+  <p class="sg-tag"><svg class="sg-star" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 0 9.3 4.9 13.7 2.3 11.1 6.7 16 8 11.1 9.3 13.7 13.7 9.3 11.1 8 16 6.7 11.1 2.3 13.7 4.9 9.3 0 8 4.9 6.7 2.3 2.3 6.7 4.9Z" fill="currentColor"/></svg>Our parish</p>
+  <p class="sgh-date"><span>Thursday</span><time datetime="2026-12-17T19:00:00-08:00">December 17</time></p>
+  <p class="sgh-time">7:00 p.m. <span class="chip-rel" data-rel hidden></span></p>
+  <h3 class="sgh-church">St. Matthias Church</h3>
+  <p class="sgh-city">Redwood City &middot; Night 3 of 9</p>
+  <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> to St. Matthias Church, Redwood City (opens in a new tab)</span></a>
+</li>
+    </ol>
+  </div>
+</section>
+<!-- /build:home-simbang -->
 
     <div class="ministry-flight" data-ministry-flight aria-hidden="true">
       <img class="flight-image fi-1 media-ph ph-1" data-flight-image src="/images/GeminiGeneratedImages/web/mission-worship-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async">
@@ -186,7 +569,7 @@
       <img class="flight-image fi-5 media-ph ph-5" data-flight-image src="/images/GeminiGeneratedImages/web/mission-community-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async">
     </div>
 
-    <!-- 2. A life shared in Christ: the parish mission -->
+    <!-- 4. A life shared in Christ: the parish mission -->
     <section class="mission-scroll on-dark" id="mission" data-scrub data-word-light aria-labelledby="mission-title">
       <div class="mission-sticky">
         <div class="mission-images" aria-hidden="true">
@@ -210,8 +593,15 @@
       </div>
     </section>
 
-    <!-- 3. Join us this Sunday / Watch online -->
+    <!-- 5. Join us this Sunday / Watch online -->
     <section class="sunday section" id="join-us" aria-labelledby="sunday-title">
+      <div class="sunday-photos" data-flight-targets aria-hidden="true">
+        <img class="sunday-photo sp-1 media-ph ph-1" src="/images/GeminiGeneratedImages/web/mission-worship-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async">
+        <img class="sunday-photo sp-2 media-ph ph-2" src="/images/GeminiGeneratedImages/web/mission-faith-formation-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async">
+        <img class="sunday-photo sp-3 media-ph ph-3" src="/images/GeminiGeneratedImages/web/mission-service-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async">
+        <img class="sunday-photo sp-4 media-ph ph-4" src="/images/GeminiGeneratedImages/web/mission-welcome-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async">
+        <img class="sunday-photo sp-5 media-ph ph-5" src="/images/GeminiGeneratedImages/web/mission-community-900.webp" width="900" height="675" alt="" loading="lazy" decoding="async">
+      </div>
       <div class="container sunday-inner" data-reveal>
         <p class="overline">You are welcome here</p>
         <h2 class="sunday-title" id="sunday-title">Join us <em>this Sunday.</em></h2>
@@ -223,102 +613,14 @@
         </div>
         <p class="sunday-address">St. Matthias Church, 1685 Cordilleras Road, Redwood City, CA 94062 &middot; <a href="https://www.google.com/maps/dir/?api=1&amp;destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> (opens in a new tab)</span></a></p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/live" target="_blank" rel="noopener">Watch Mass Online<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+          <a class="btn btn-primary" href="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/streams" target="_blank" rel="noopener" data-watch="latest">Watch Mass Online<span class="visually-hidden" data-watch-newtab> (opens YouTube in a new tab)</span></a>
           <a class="btn btn-secondary" href="https://stmatthias.flocknote.com/" target="_blank" rel="noopener">Register with the Parish<span class="visually-hidden"> (opens in a new tab)</span></a>
         </div>
         <p class="sunday-faq"><a class="link-arrow" href="/about-us/#faq">New here? Read our FAQ</a></p>
       </div>
     </section>
 
-    <!-- 4. Upcoming at St. Matthias: next events from data/events.json -->
-    <section class="ministry-scroll section-alt" id="upcoming" data-scrub aria-labelledby="upcoming-title">
-      <div class="ministry-sticky">
-        <div class="container ministry-heading">
-          <p class="overline">Upcoming at St. Matthias</p>
-          <h2 class="h-xl" id="upcoming-title">Come together in faith and community.</h2>
-          <a class="link-arrow" href="/events/">See all events</a>
-        </div>
-<!-- build:home-upcoming -->
-<div class="container ministry-grid" data-upcoming data-count="5">
-<article class="ministry-card">
-  <img class="card-media media-ph" data-image-slot="event-welcome-weekend" src="/images/GeminiGeneratedImages/web/event-welcome-weekend-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>Welcome</span>
-    <h3><a class="card-link" href="/events/#welcome-weekend">Welcome Weekend</a></h3>
-    <p class="card-when">Second full weekend of each month &middot; After both weekend Masses</p>
-    <p class="card-desc">New to St. Matthias? Receive a special blessing at Mass, then stay: appetizers and a movie about a saint after Saturday Mass, donuts and coffee in Fr. Lacey Hall after Sunday Mass.</p>
-  </div>
-</article>
-<article class="ministry-card">
-  <img class="card-media media-ph" data-image-slot="event-rosary-for-peace" src="/images/GeminiGeneratedImages/web/event-rosary-for-peace-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>Prayer</span>
-    <h3><a class="card-link" href="/events/#rosary-for-peace">Rosary for Peace</a></h3>
-    <p class="card-when">Thursdays &middot; 10:00 a.m.</p>
-    <p class="card-desc">Pray the Rosary together in the church for peace in our world. Never prayed it before? Just follow along.</p>
-  </div>
-</article>
-<article class="ministry-card" data-event-end="2026-11-22T10:45:00-08:00">
-  <img class="card-media media-ph" data-image-slot="event-svdp-winter-drive" src="/images/GeminiGeneratedImages/web/event-svdp-winter-drive-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>Serve</span>
-    <h3><a class="card-link" href="/events/#svdp-winter-drive">St. Vincent de Paul Winter Drive</a></h3>
-    <p class="card-when"><time datetime="2026-11-14T17:00:00-08:00">November 14–22</time> &middot; Saturday 5:00 p.m. · Sunday 9:45 a.m.</p>
-    <p class="card-desc">Socks and coats top the list. Bring men’s and women’s winter wear to Mass either weekend: new thick socks and thermals, or gently used coats, sweaters, hats, scarves, mittens, blankets, and sleeping bags. St. Vincent de Paul gets it all to day laborers and unhoused neighbors. No children’s items, please.</p>
-  </div>
-</article>
-<article class="ministry-card" data-event-end="2026-11-17T20:00:00-08:00">
-  <img class="card-media media-ph" data-image-slot="event-preschool-dine-out-night" src="/images/GeminiGeneratedImages/web/event-preschool-dine-out-night-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>Preschool</span>
-    <h3><a class="card-link" href="/events/#preschool-dine-out-night">Little Turkeys Dine Out Night</a></h3>
-    <p class="card-when"><time datetime="2026-11-17T16:00:00-08:00">Tuesday, November 17</time> &middot; 4:00–8:00 p.m.</p>
-    <p class="card-desc">Skip the dishes Tuesday night. Dinner at McDonald’s on Chestnut Street becomes a fundraiser for St. Matthias Preschool, and the proceeds buy new trikes and bikes for the playground.</p>
-  </div>
-</article>
-<article class="ministry-card" data-event-end="2026-11-26T11:00:00-08:00">
-  <img class="card-media media-ph" data-image-slot="event-thanksgiving-mass" src="/images/GeminiGeneratedImages/web/event-thanksgiving-mass-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>Worship</span>
-    <h3><a class="card-link" href="/events/#thanksgiving-mass">Thanksgiving Day Mass</a></h3>
-    <p class="card-when"><time datetime="2026-11-26T10:00:00-08:00">Thursday, November 26</time> &middot; 10:00 a.m.</p>
-    <p class="card-desc">Begin Thanksgiving Day by giving thanks to God together at Mass.</p>
-  </div>
-</article>
-<article class="ministry-card" data-event-end="2026-12-08T20:00:00-08:00" hidden>
-  <img class="card-media media-ph" data-image-slot="event-immaculate-conception" src="/images/GeminiGeneratedImages/web/event-immaculate-conception-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>Holy day</span>
-    <h3><a class="card-link" href="/events/#immaculate-conception">Solemnity of the Immaculate Conception</a></h3>
-    <p class="card-when"><time datetime="2026-12-08T19:00:00-08:00">Tuesday, December 8</time> &middot; 7:00 p.m.</p>
-    <p class="card-desc">An evening Mass honoring the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation.</p>
-  </div>
-</article>
-<article class="ministry-card" data-event-end="2027-01-01T11:00:00-08:00" hidden>
-  <img class="card-media media-ph" data-image-slot="event-mary-mother-of-god" src="/images/GeminiGeneratedImages/web/event-mary-mother-of-god-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>New Year’s Day</span>
-    <h3><a class="card-link" href="/events/#mary-mother-of-god">Solemnity of Mary, Mother of God</a></h3>
-    <p class="card-when"><time datetime="2027-01-01T10:00:00-08:00">Friday, January 1, 2027</time> &middot; 10:00 a.m.</p>
-    <p class="card-desc">Begin the new year at Mass on the Solemnity of Mary, the Holy Mother of God.</p>
-  </div>
-</article>
-<article class="ministry-card" data-event-end="2027-02-10T20:00:00-08:00" hidden>
-  <img class="card-media media-ph" data-image-slot="event-ash-wednesday" src="/images/GeminiGeneratedImages/web/event-ash-wednesday-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div>
-    <span>Lent</span>
-    <h3><a class="card-link" href="/events/#ash-wednesday">Ash Wednesday Masses</a></h3>
-    <p class="card-when"><time datetime="2027-02-10T12:00:00-08:00">Wednesday, February 10, 2027</time> &middot; noon and 7:00 p.m.</p>
-    <p class="card-desc">Begin the season of Lent with Mass and the blessing and distribution of ashes.</p>
-  </div>
-</article>
-</div>
-<p class="container upcoming-empty" data-upcoming-empty hidden>New events are added regularly. <a class="link" href="/events/">See all upcoming events</a> or call the parish office.</p>
-<!-- /build:home-upcoming -->
-      </div>
-    </section>
-
-    <!-- 5. Support St. Matthias: giving options from data/giving.json -->
+    <!-- 6. Support St. Matthias: giving options from data/giving.json -->
     <section class="events-scroll" id="support" data-scrub aria-labelledby="support-title">
       <div class="events-sticky">
         <div class="container events-intro">
@@ -451,7 +753,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="footer-badge" src="/images/logo-icon.png" width="256" height="256" alt="St. Matthias Parish logo" loading="lazy">
+        <img class="footer-badge" src="/images/logo/st-matthias-logo-256.webp" srcset="/images/logo/st-matthias-logo-256.webp 1x, /images/logo/st-matthias-logo-512.webp 2x" width="256" height="256" alt="St. Matthias Parish logo" loading="lazy">
         <div>
           <h2>Contact</h2>
           <strong>St. Matthias Catholic Church</strong>
@@ -490,6 +792,7 @@
 
   <script src="/js/events.js" defer></script>
   <script src="/js/nav.js" defer></script>
+  <script src="/js/season.js" defer></script>
   <script src="/js/motion.js" defer></script>
 </body>
 </html>

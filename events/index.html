@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Events | St. Matthias Catholic Church, Redwood City</title>
-  <meta name="description" content="Upcoming Masses, holy days, and parish gatherings at St. Matthias Catholic Church in Redwood City, plus regular gatherings like Welcome Weekend and the Rosary for Peace.">
+  <title>Advent, Christmas &amp; Parish Events | St. Matthias Catholic Church, Redwood City</title>
+  <meta name="description" content="Advent and Christmas at St. Matthias Catholic Church in Redwood City: the day-by-day schedule, Christmas Masses, and the Simbang Gabi novena, plus regular gatherings like Welcome Weekend and the Rosary for Peace.">
   <meta name="theme-color" content="#1F3044">
-  <link rel="icon" href="/images/logo-icon.png" type="image/png">
+  <link rel="icon" href="/images/logo/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/season.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +22,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="St. Matthias Parish home" data-load style="--d:0ms">
-      <img class="brand-mark" src="/images/logo-icon.png" width="256" height="256" alt="">
+      <img class="brand-mark" src="/images/logo/st-matthias-logo-128.webp" srcset="/images/logo/st-matthias-logo-128.webp 1x, /images/logo/st-matthias-logo-256.webp 2x" width="128" height="128" alt="">
       <span class="brand-text"><span class="brand-name">St. Matthias Parish</span><span class="brand-tag">Responding to the Call of Jesus</span></span>
     </a>
     <nav class="nav-primary" aria-label="Primary" data-load style="--d:120ms">
@@ -44,7 +46,7 @@
   <div class="drawer-scrim"></div>
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="drawer-top">
-      <a class="drawer-title" href="/">St. Matthias Parish</a>
+      <a class="drawer-title" href="/"><img src="/images/logo/st-matthias-logo-128.webp" width="128" height="128" alt="" loading="lazy">St. Matthias Parish</a>
       <button class="drawer-close" type="button" aria-label="Close menu">
         <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
@@ -70,129 +72,314 @@
 <!-- /build:header -->
 
   <main id="main">
-    <section class="page-hero" aria-labelledby="page-title">
-      <div class="container page-hero-grid">
-        <div class="page-hero-copy">
-          <p class="overline">Events</p>
-          <h1 id="page-title">Come for an event. <em>Leave knowing someone.</em></h1>
-          <p class="lede">Upcoming Masses, holy days, and parish gatherings at St. Matthias, plus the regular gatherings that happen every week and every month.</p>
-          <div class="btn-row">
-            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> (opens in a new tab)</span></a>
-          </div>
+<!-- build:events-hero -->
+    <section class="adv-hero on-dark" aria-labelledby="page-title">
+      <canvas class="sky" data-sky aria-hidden="true"></canvas>
+      <div class="container adv-hero-grid">
+        <div class="adv-hero-copy">
+          <p class="overline" data-fx="rise">Events &middot; Advent &amp; Christmas 2026</p>
+          <h1 id="page-title" data-fx="rise" style="--d:90ms">Make room <em>for Christmas.</em></h1>
+          <p class="lede" data-fx="rise" style="--d:180ms">Four weeks to prepare, then the feast itself. Here is everything still ahead this season, from Advent reconciliation to the Epiphany in January.</p>
+          <p class="adv-count" data-fx="rise" style="--d:270ms" data-countdown="2026-12-25T00:00:00-08:00"><span class="adv-count-static">Christmas Day is Friday, December 25.</span></p>
+          <div class="btn-row" data-fx="rise" style="--d:340ms"><a class="btn btn-primary" href="#advent-christmas">See the schedule</a><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> (opens in a new tab)</span></a></div>
+          <nav class="jump-links" aria-label="On this page" data-jump>
+            <a href="#advent-christmas">Advent &amp; Christmas</a>
+            <a href="#simbang-gabi">Simbang Gabi</a>
+            <a href="#looking-ahead">Looking ahead</a>
+            <a href="#regular-gatherings">Regular gatherings</a>
+          </nav>
         </div>
-        <img class="page-hero-media media-ph ph-moss" data-image-slot="events-hero" src="/images/GeminiGeneratedImages/web/events-hero-960.webp" width="960" height="1200" alt="" decoding="async" fetchpriority="high">
+        <div class="adv-visual has-photo" data-fx="zoom" style="--d:200ms">
+          <img class="adv-photo media-ph" data-image-slot="events-advent-christmas-hero" src="/images/GeminiGeneratedImages/web/events-advent-christmas-hero-1200.webp" width="1200" height="900" alt="" decoding="async" fetchpriority="high">
+          <figure class="wreath" data-wreath data-sundays="2026-11-29,2026-12-06,2026-12-13,2026-12-20" data-christmas="2026-12-24T16:00:00-08:00">
+            <svg class="wreath-svg" viewBox="0 0 360 290" role="img" aria-labelledby="wreath-label" focusable="false"><title id="wreath-label">An Advent wreath with four candles</title><g class="w-back"><path class="w-leaf g1" transform="translate(48.8 227.9) rotate(-7.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(67.1 229.1) rotate(-127.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(51.1 223.8) rotate(9.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(69.1 226.3) rotate(-110.6)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(54.9 219.9) rotate(21.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(72.4 223.5) rotate(-98.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(60.2 216) rotate(30.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(77 220.8) rotate(-89.9)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(66.9 212.4) rotate(36.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(82.7 218.3) rotate(-83.6)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(74.9 209) rotate(41.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(89.6 215.9) rotate(-78.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(84.2 205.9) rotate(45.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(97.6 213.7) rotate(-74.9)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(94.5 203) rotate(48.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(106.5 211.7) rotate(-71.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(105.9 200.5) rotate(51)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(116.3 210) rotate(-69)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(118.2 198.4) rotate(53.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(126.8 208.5) rotate(-66.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(131.1 196.7) rotate(55.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(138 207.3) rotate(-64.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(144.7 195.4) rotate(57.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(149.6 206.4) rotate(-62.6)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(158.6 194.5) rotate(59.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(161.6 205.8) rotate(-60.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(172.9 194.1) rotate(61.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(173.9 205.4) rotate(-58.9)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(187.1 194.1) rotate(62.9)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(186.1 205.4) rotate(-57.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(201.4 194.5) rotate(64.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(198.4 205.8) rotate(-55.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(215.3 195.4) rotate(66.6)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(210.4 206.4) rotate(-53.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(228.9 196.7) rotate(68.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(222 207.3) rotate(-51.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(241.8 198.4) rotate(70.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(233.2 208.5) rotate(-49.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(254.1 200.5) rotate(73)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(243.7 210) rotate(-47)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(265.5 203) rotate(75.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(253.5 211.7) rotate(-44.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(275.8 205.9) rotate(78.9)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(262.4 213.7) rotate(-41.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(285.1 209) rotate(82.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(270.4 215.9) rotate(-37.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(293.1 212.4) rotate(87.6)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(277.3 218.3) rotate(-32.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(299.8 216) rotate(93.9)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(283 220.8) rotate(-26.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(305.1 219.9) rotate(102.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(287.6 223.5) rotate(-17.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(308.9 223.8) rotate(114.6)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(290.9 226.3) rotate(-5.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(311.2 227.9) rotate(131.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(292.9 229.1) rotate(11.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/></g><g class="w-candle white" data-candle="5"><rect x="163" y="64" width="34" height="172" rx="3"/><path class="w-wick" d="M180 64v-9"/><g class="w-flame" transform="translate(180 56)"><circle class="w-halo" r="40" cy="-14"/><path d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/><path class="w-core" transform="scale(.5)" d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/></g></g><g class="w-candle violet is-lit" data-candle="1"><rect x="78" y="104" width="28" height="132" rx="3"/><path class="w-wick" d="M92 104v-9"/><g class="w-flame" transform="translate(92 96)"><circle class="w-halo" r="34" cy="-14"/><path d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/><path class="w-core" transform="scale(.5)" d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/></g></g><g class="w-candle violet is-lit" data-candle="2"><rect x="254" y="92" width="28" height="144" rx="3"/><path class="w-wick" d="M268 92v-9"/><g class="w-flame" transform="translate(268 84)"><circle class="w-halo" r="34" cy="-14"/><path d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/><path class="w-core" transform="scale(.5)" d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/></g></g><g class="w-candle rose" data-candle="3"><rect x="118" y="132" width="28" height="104" rx="3"/><path class="w-wick" d="M132 132v-9"/><g class="w-flame" transform="translate(132 124)"><circle class="w-halo" r="34" cy="-14"/><path d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/><path class="w-core" transform="scale(.5)" d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/></g></g><g class="w-candle violet" data-candle="4"><rect x="214" y="120" width="28" height="116" rx="3"/><path class="w-wick" d="M228 120v-9"/><g class="w-flame" transform="translate(228 112)"><circle class="w-halo" r="34" cy="-14"/><path d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/><path class="w-core" transform="scale(.5)" d="M0 -30c9 11 13 19 13 27a13 13 0 0 1-26 0c0-8 4-16 13-27z"/></g></g><g class="w-front"><path class="w-leaf g1" transform="translate(312 232) rotate(152)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(293.5 232) rotate(32)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(311.2 236.1) rotate(172.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(292.9 234.9) rotate(52.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(308.9 240.2) rotate(189.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(290.9 237.7) rotate(69.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(305.1 244.1) rotate(201.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(287.6 240.5) rotate(81.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(299.8 248) rotate(210.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(283 243.2) rotate(90.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(293.1 251.6) rotate(216.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(277.3 245.7) rotate(96.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(285.1 255) rotate(221.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(270.4 248.1) rotate(101.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(275.8 258.1) rotate(225.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(262.4 250.3) rotate(105.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(265.5 261) rotate(228.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(253.5 252.3) rotate(108.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(254.1 263.5) rotate(231)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(243.7 254) rotate(111)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(241.8 265.6) rotate(233.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(233.2 255.5) rotate(113.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(228.9 267.3) rotate(235.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(222 256.7) rotate(115.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(215.3 268.6) rotate(237.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(210.4 257.6) rotate(117.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(201.4 269.5) rotate(239.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(198.4 258.2) rotate(119.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(187.1 269.9) rotate(241.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(186.1 258.6) rotate(121.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(172.9 269.9) rotate(-117.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(173.9 258.6) rotate(-237.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(158.6 269.5) rotate(-115.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(161.6 258.2) rotate(-235.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(144.7 268.6) rotate(-113.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(149.6 257.6) rotate(-233.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(131.1 267.3) rotate(-111.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(138 256.7) rotate(-231.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(118.2 265.6) rotate(-109.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(126.8 255.5) rotate(-229.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(105.9 263.5) rotate(-107)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(116.3 254) rotate(-227)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(94.5 261) rotate(-104.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(106.5 252.3) rotate(-224.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(84.2 258.1) rotate(-101.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(97.6 250.3) rotate(-221.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(74.9 255) rotate(-97.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(89.6 248.1) rotate(-217.3)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(66.9 251.6) rotate(-92.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(82.7 245.7) rotate(-212.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(60.2 248) rotate(-86.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(77 243.2) rotate(-206.1)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(54.9 244.1) rotate(-77.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(72.4 240.5) rotate(-197.5)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(51.1 240.2) rotate(-65.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(69.1 237.7) rotate(-185.4)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g2" transform="translate(48.8 236.1) rotate(-48.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(67.1 234.9) rotate(-168.7)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g3" transform="translate(48 232) rotate(-28)" d="M0 0q7-11 0-25q-7 14 0 25z"/><path class="w-leaf g1" transform="translate(66.5 232) rotate(-148)" d="M0 0q7-11 0-25q-7 14 0 25z"/><circle class="w-berry" cx="296.8" cy="242.6" r="4.2"/><circle class="w-berry" cx="255.6" cy="258.9" r="4.2"/><circle class="w-berry" cx="167.2" cy="266" r="4.2"/><circle class="w-berry" cx="99.5" cy="257.8" r="4.2"/><circle class="w-berry" cx="62" cy="241.4" r="4.2"/><circle class="w-berry" cx="64.6" cy="220.3" r="4.2"/><circle class="w-berry" cx="295.4" cy="220.3" r="4.2"/></g></svg>
+            <figcaption><strong data-wreath-caption>Second Week of Advent</strong><span data-wreath-sub>The light grows each Sunday until Christmas.</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
+<!-- /build:events-hero -->
 
 <!-- build:events-list -->
-<section class="section" aria-labelledby="coming-up-title">
-<div class="container">
-<div class="section-head"><p class="overline">Coming up</p><h2 class="h-xl" id="coming-up-title">Mark your calendar.</h2></div>
-<div class="event-list" data-event-list>
-<article class="event-item" id="masses-of-remembrance" data-event-end="2026-11-08T10:45:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-masses-of-remembrance" src="/images/GeminiGeneratedImages/web/event-masses-of-remembrance-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">Worship</p>
-    <h3>Masses of Remembrance</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2026-11-07T17:00:00-08:00">November 7–8</time> &middot; Saturday 5:00 p.m. · Sunday 9:45 a.m.</dd></div>
-      <div><dt>Where</dt><dd>St. Matthias Church</dd></div>
-    </dl>
-    <p>Bring a photo of someone you love for the ofrenda at the back of the church. At each Mass we read aloud the names of those who died this past year, light a candle for each, and send families home with a daffodil bulb to plant.</p>
-    <p class="event-action"><a class="link-arrow" href="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/live" target="_blank" rel="noopener">Watch the livestream<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<section class="tl-sec" id="advent-christmas" aria-labelledby="advent-christmas-title" data-event-section>
+  <div class="container tl-head" data-fx="rise">
+    <p class="overline">Advent &amp; Christmas</p>
+    <h2 class="h-xl" id="advent-christmas-title">The season, <em>day by day.</em></h2>
+    <p class="copy">Four weeks to prepare, then the feast itself. Here is everything still ahead this season, from Advent reconciliation to the Epiphany in January.</p>
   </div>
-</article>
-<article class="event-item" id="svdp-winter-drive" data-event-end="2026-11-22T10:45:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-svdp-winter-drive" src="/images/GeminiGeneratedImages/web/event-svdp-winter-drive-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">Serve</p>
-    <h3>St. Vincent de Paul Winter Drive</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2026-11-14T17:00:00-08:00">November 14–22</time> &middot; Saturday 5:00 p.m. · Sunday 9:45 a.m.</dd></div>
-      <div><dt>Where</dt><dd>Drop-off in Fr. Lacey Hall at weekend Masses</dd></div>
-    </dl>
-    <p>Socks and coats top the list. Bring men’s and women’s winter wear to Mass either weekend: new thick socks and thermals, or gently used coats, sweaters, hats, scarves, mittens, blankets, and sleeping bags. St. Vincent de Paul gets it all to day laborers and unhoused neighbors. No children’s items, please.</p>
-
-  </div>
-</article>
-<article class="event-item" id="preschool-dine-out-night" data-event-end="2026-11-17T20:00:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-preschool-dine-out-night" src="/images/GeminiGeneratedImages/web/event-preschool-dine-out-night-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">Preschool</p>
-    <h3>Little Turkeys Dine Out Night</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2026-11-17T16:00:00-08:00">Tuesday, November 17</time> &middot; 4:00–8:00 p.m.</dd></div>
-      <div><dt>Where</dt><dd>McDonald’s, 185 Chestnut St., Redwood City</dd></div>
-    </dl>
-    <p>Skip the dishes Tuesday night. Dinner at McDonald’s on Chestnut Street becomes a fundraiser for St. Matthias Preschool, and the proceeds buy new trikes and bikes for the playground.</p>
-
-  </div>
-</article>
-<article class="event-item" id="thanksgiving-mass" data-event-end="2026-11-26T11:00:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-thanksgiving-mass" src="/images/GeminiGeneratedImages/web/event-thanksgiving-mass-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">Worship</p>
-    <h3>Thanksgiving Day Mass</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2026-11-26T10:00:00-08:00">Thursday, November 26</time> &middot; 10:00 a.m.</dd></div>
-      <div><dt>Where</dt><dd>St. Matthias Church</dd></div>
-    </dl>
-    <p>Begin Thanksgiving Day by giving thanks to God together at Mass.</p>
-
-  </div>
-</article>
-<article class="event-item" id="immaculate-conception" data-event-end="2026-12-08T20:00:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-immaculate-conception" src="/images/GeminiGeneratedImages/web/event-immaculate-conception-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">Holy day</p>
+  <nav class="dayribbon" data-dayribbon aria-label="Jump to a date">
+    <div class="container dayribbon-inner"><span class="dayribbon-label" aria-hidden="true">Jump to</span><ol><li data-event-end="2026-12-07T21:00:00-08:00" data-day="2026-12-07"><a href="#advent-evening-of-reflection" aria-label="Monday, December 7: Advent Evening of Reflection and Reconciliation"><span>Mon</span><strong>7</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-08T20:00:00-08:00" data-day="2026-12-08"><a href="#taize-sung-rosary" aria-label="Tuesday, December 8: Taizé Sung Rosary; Solemnity of the Immaculate Conception"><span>Tue</span><strong>8</strong><span>Dec</span><i data-n="2"></i></a></li><li data-event-end="2026-12-09T18:00:00-08:00" data-day="2026-12-09"><a href="#leave-the-light-on" aria-label="Wednesday, December 9: Leave the Light On"><span>Wed</span><strong>9</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-12T17:00:00-08:00" data-day="2026-12-12"><a href="#caroling-cookies-cocoa" aria-label="Saturday, December 12: Caroling, Cookies &amp; Cocoa"><span>Sat</span><strong>12</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-13T10:45:00-08:00" data-day="2026-12-13"><a href="#ocia-rite-of-acceptance" aria-label="Sunday, December 13: Rite of Acceptance"><span>Sun</span><strong>13</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-16T18:30:00-08:00" data-day="2026-12-16"><a href="#leave-the-light-on" aria-label="Wednesday, December 16: Leave the Light On; Simbang Gabi at St. Charles"><span>Wed</span><strong>16</strong><span>Dec</span><i data-n="2"></i></a></li><li data-event-end="2026-12-17T20:30:00-08:00" data-day="2026-12-17"><a href="#simbang-gabi-st-matthias" aria-label="Thursday, December 17: Simbang Gabi at St. Matthias"><span>Thu</span><strong>17</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-19T16:30:00-08:00" data-day="2026-12-19"><a href="#reconciliation-fr-al" aria-label="Saturday, December 19: Sacrament of Reconciliation with Fr. Al"><span>Sat</span><strong>19</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-23T18:00:00-08:00" data-day="2026-12-23"><a href="#leave-the-light-on" aria-label="Wednesday, December 23: Leave the Light On"><span>Wed</span><strong>23</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-24T22:00:00-08:00" data-day="2026-12-24"><a href="#christmas-eve-masses" aria-label="Thursday, December 24: Christmas Eve Masses"><span>Thu</span><strong>24</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-25T11:00:00-08:00" data-day="2026-12-25"><a href="#christmas-day-mass" aria-label="Friday, December 25: Christmas Day Mass"><span>Fri</span><strong>25</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-26T18:00:00-08:00" data-day="2026-12-26"><a href="#holy-family" aria-label="Saturday, December 26: Feast of the Holy Family"><span>Sat</span><strong>26</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2026-12-27T10:45:00-08:00" data-day="2026-12-27"><a href="#holy-family" aria-label="Sunday, December 27: Feast of the Holy Family"><span>Sun</span><strong>27</strong><span>Dec</span><i data-n="1"></i></a></li><li data-event-end="2027-01-01T11:00:00-08:00" data-day="2027-01-01"><a href="#mary-mother-of-god" aria-label="Friday, January 1: Solemnity of Mary, Mother of God"><span>Fri</span><strong>1</strong><span>Jan</span><i data-n="1"></i></a></li><li data-event-end="2027-01-02T18:00:00-08:00" data-day="2027-01-02"><a href="#epiphany" aria-label="Saturday, January 2: Epiphany of the Lord"><span>Sat</span><strong>2</strong><span>Jan</span><i data-n="1"></i></a></li><li data-event-end="2027-01-03T10:45:00-08:00" data-day="2027-01-03"><a href="#epiphany" aria-label="Sunday, January 3: Epiphany of the Lord"><span>Sun</span><strong>3</strong><span>Jan</span><i data-n="1"></i></a></li></ol></div>
+  </nav>
+  <div class="container">
+    <ol class="tl" data-section-list data-timeline>
+      <li class="tl-fill" data-tl-group aria-hidden="true"><span data-tl-fill></span></li>
+<li class="tl-group" data-tl-group><p><strong>Second Week of Advent</strong><span>December 6–12</span></p></li>
+<li class="tl-item" id="advent-evening-of-reflection" data-tone="violet" data-day="2026-12-07" data-event-end="2026-12-07T21:00:00-08:00" data-sessions="2026-12-07T19:00:00-08:00/2026-12-07T21:00:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Mon</span><strong>7</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Advent</span></p>
+    <h3>Advent Evening of Reflection and Reconciliation</h3>
+    <p class="season-when"><time datetime="2026-12-07T19:00:00-08:00">Monday, December 7</time> &middot; 7:00 p.m.</p>
+    <p class="season-where">St. Charles Church, San Carlos</p>
+    <p class="season-desc">An evening to slow down, reflect, and receive the Sacrament of Reconciliation before Christmas.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-advent-evening-of-reflection" src="/images/GeminiGeneratedImages/web/event-advent-evening-of-reflection-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="taize-sung-rosary" data-tone="violet" data-day="2026-12-08" data-event-end="2026-12-08T12:00:00-08:00" data-sessions="2026-12-08T11:00:00-08:00/2026-12-08T12:00:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Tue</span><strong>8</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Prayer</span></p>
+    <h3>Taizé Sung Rosary</h3>
+    <p class="season-when"><time datetime="2026-12-08T11:00:00-08:00">Tuesday, December 8</time> &middot; 11:00 a.m.</p>
+    <p class="season-where">St. Matthias Parish</p>
+    <p class="season-desc">The Rosary, sung in the quiet, repeated chant of Taizé, on the Solemnity of the Immaculate Conception.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-taize-sung-rosary" src="/images/GeminiGeneratedImages/web/event-taize-sung-rosary-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="immaculate-conception" data-tone="violet" data-day="2026-12-08" data-event-end="2026-12-08T20:00:00-08:00" data-sessions="2026-12-08T19:00:00-08:00/2026-12-08T20:00:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Tue</span><strong>8</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Holy day</span></p>
     <h3>Solemnity of the Immaculate Conception</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2026-12-08T19:00:00-08:00">Tuesday, December 8</time> &middot; 7:00 p.m.</dd></div>
-      <div><dt>Where</dt><dd>St. Matthias Church</dd></div>
-    </dl>
-    <p>An evening Mass honoring the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation.</p>
-
-  </div>
-</article>
-<article class="event-item" id="caroling-cookies-cocoa" data-event-end="2026-12-12T17:00:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-caroling-cookies-cocoa" src="/images/GeminiGeneratedImages/web/event-caroling-cookies-cocoa-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">Parish life</p>
+    <p class="season-when"><time datetime="2026-12-08T19:00:00-08:00">Tuesday, December 8</time> &middot; 7:00 p.m.</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">An evening Mass honoring the Immaculate Conception of the Blessed Virgin Mary, a holy day of obligation.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-immaculate-conception" src="/images/GeminiGeneratedImages/web/event-immaculate-conception-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="leave-the-light-on" data-tone="violet" data-day="2026-12-09" data-event-end="2026-12-23T18:00:00-08:00" data-sessions="2026-12-09T17:30:00-08:00/2026-12-09T18:00:00-08:00 2026-12-16T17:30:00-08:00/2026-12-16T18:00:00-08:00 2026-12-23T17:30:00-08:00/2026-12-23T18:00:00-08:00">
+  <div class="tl-node"><p class="date-tile is-word" aria-hidden="true"><span>Every</span><strong>Wed</strong><span>in Advent</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Reconciliation</span></p>
+    <h3>Leave the Light On</h3>
+    <p class="season-when">Wednesdays in Advent &middot; 5:30–6:00 p.m., after the 5:00 p.m. Mass</p>
+    <p class="season-where">St. Charles Church, San Carlos</p>
+      <ul class="session-dates" aria-label="Dates"><li data-event-end="2026-12-09T18:00:00-08:00"><time datetime="2026-12-09T17:30:00-08:00">Wed, Dec 9</time></li><li data-event-end="2026-12-16T18:00:00-08:00"><time datetime="2026-12-16T17:30:00-08:00">Wed, Dec 16</time></li><li data-event-end="2026-12-23T18:00:00-08:00"><time datetime="2026-12-23T17:30:00-08:00">Wed, Dec 23</time></li></ul>
+    <p class="season-desc">The Sacrament of Reconciliation, offered every Wednesday of Advent.</p>
+    <p class="event-action"><a class="link-arrow" href="/sacraments/#reconciliation">About Reconciliation</a></p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-leave-the-light-on" src="/images/GeminiGeneratedImages/web/event-leave-the-light-on-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="caroling-cookies-cocoa" data-tone="violet" data-day="2026-12-12" data-event-end="2026-12-12T17:00:00-08:00" data-sessions="2026-12-12T14:00:00-08:00/2026-12-12T17:00:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Sat</span><strong>12</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Parish life</span></p>
     <h3>Caroling, Cookies &amp; Cocoa</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2026-12-12T14:00:00-08:00">Saturday, December 12</time> &middot; 2:00 p.m.</dd></div>
-      <div><dt>Where</dt><dd>Fr. Lacey Hall</dd></div>
-    </dl>
-    <p>Dress warmly and bring a bell. Our young adults lead the carols, then everyone warms up with cookies and cocoa. Song sheets provided, because nobody knows the second verse. Families from the preschool are joining us too.</p>
-
-  </div>
-</article>
-<article class="event-item" id="christmas-eve-masses" data-event-end="2026-12-24T22:00:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-christmas-eve-masses" src="/images/GeminiGeneratedImages/web/event-christmas-eve-masses-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">Christmas</p>
+    <p class="season-when"><time datetime="2026-12-12T14:00:00-08:00">Saturday, December 12</time> &middot; 2:00 p.m.</p>
+    <p class="season-where">Fr. Lacey Hall</p>
+    <p class="season-desc">Dress warmly and bring a bell. Our young adults lead the carols, then everyone warms up with cookies and cocoa. Song sheets provided, because nobody knows the second verse. Families from the preschool are joining us too.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-caroling-cookies-cocoa" src="/images/GeminiGeneratedImages/web/event-caroling-cookies-cocoa-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-group" data-tl-group><p><strong>Third Week of Advent</strong><span>December 13–19</span></p></li>
+<li class="tl-item" id="ocia-rite-of-acceptance" data-tone="rose" data-day="2026-12-13" data-event-end="2026-12-13T10:45:00-08:00" data-sessions="2026-12-13T09:45:00-08:00/2026-12-13T10:45:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Sun</span><strong>13</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Becoming Catholic</span></p>
+    <h3>Rite of Acceptance</h3>
+    <p class="season-when"><time datetime="2026-12-13T09:45:00-08:00">Sunday, December 13</time> &middot; At the 9:45 a.m. Mass</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">Adults preparing to become Catholic through the Order of Christian Initiation of Adults (OCIA) are welcomed at Mass. Come pray with them.</p>
+    <p class="event-action"><a class="link-arrow" href="/faith-formation/#becoming-catholic">About becoming Catholic</a></p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-ocia-rite-of-acceptance" src="/images/GeminiGeneratedImages/web/event-ocia-rite-of-acceptance-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="simbang-gabi-st-charles" data-tone="night" data-day="2026-12-16" data-event-end="2026-12-16T18:30:00-08:00" data-sessions="2026-12-16T17:00:00-08:00/2026-12-16T18:30:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Wed</span><strong>16</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Simbang Gabi · Our sister parish</span></p>
+    <h3>Simbang Gabi at St. Charles</h3>
+    <p class="season-when"><time datetime="2026-12-16T17:00:00-08:00">Wednesday, December 16</time> &middot; 5:00 p.m.</p>
+    <p class="season-where">St. Charles Church, San Carlos</p>
+    <p class="season-desc">Night two of Simbang Gabi, the nine-night Christmas novena of evening Masses shared by the parishes of the South San Mateo Deanery. Everyone is welcome.</p>
+    <p class="event-action"><a class="link-arrow" href="/events/#simbang-gabi">See all nine nights</a></p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-simbang-gabi-st-charles" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-charles-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="simbang-gabi-st-matthias" data-tone="night" data-day="2026-12-17" data-event-end="2026-12-17T20:30:00-08:00" data-sessions="2026-12-17T19:00:00-08:00/2026-12-17T20:30:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Thu</span><strong>17</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Simbang Gabi · Our parish</span></p>
+    <h3>Simbang Gabi at St. Matthias</h3>
+    <p class="season-when"><time datetime="2026-12-17T19:00:00-08:00">Thursday, December 17</time> &middot; 7:00 p.m.</p>
+    <p class="season-where">St. Matthias Church, Redwood City</p>
+    <p class="season-desc">Night three of Simbang Gabi, the nine-night Christmas novena of evening Masses shared by the parishes of the South San Mateo Deanery. Everyone is welcome.</p>
+    <p class="event-action"><a class="link-arrow" href="/events/#simbang-gabi">See all nine nights</a></p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-simbang-gabi-st-matthias" src="/images/GeminiGeneratedImages/web/event-simbang-gabi-st-matthias-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="reconciliation-fr-al" data-tone="violet" data-day="2026-12-19" data-event-end="2026-12-19T16:30:00-08:00" data-sessions="2026-12-19T16:00:00-08:00/2026-12-19T16:30:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Sat</span><strong>19</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Reconciliation</span></p>
+    <h3>Sacrament of Reconciliation with Fr. Al</h3>
+    <p class="season-when"><time datetime="2026-12-19T16:00:00-08:00">Saturday, December 19</time> &middot; 4:00–4:30 p.m.</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">Confession with Fr. Al the weekend before Christmas, ahead of the Saturday 5:00 p.m. Mass.</p>
+    <p class="event-action"><a class="link-arrow" href="/sacraments/#reconciliation">About Reconciliation</a></p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-reconciliation-fr-al" src="/images/GeminiGeneratedImages/web/event-reconciliation-fr-al-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-group" data-tl-group><p><strong>The Christmas Season</strong><span>From Christmas Eve</span></p></li>
+<li class="tl-item" id="christmas-eve-masses" data-tone="gold" data-day="2026-12-24" data-event-end="2026-12-24T22:00:00-08:00" data-sessions="2026-12-24T16:00:00-08:00/2026-12-24T17:00:00-08:00 2026-12-24T21:00:00-08:00/2026-12-24T22:00:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Thu</span><strong>24</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></p>
     <h3>Christmas Eve Masses</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2026-12-24T16:00:00-08:00">Thursday, December 24</time> &middot; 4:00 p.m. and 9:00 p.m.</dd></div>
-      <div><dt>Where</dt><dd>St. Matthias Church</dd></div>
-    </dl>
-    <p>Welcome the birth of Jesus Christ at an afternoon or evening Mass. Visiting family and friends are welcome too.</p>
-
-  </div>
-</article>
-<article class="event-item" id="mary-mother-of-god" data-event-end="2027-01-01T11:00:00-08:00">
-  <img class="event-item-media media-ph" data-image-slot="event-mary-mother-of-god" src="/images/GeminiGeneratedImages/web/event-mary-mother-of-god-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
-  <div class="event-item-body">
-    <p class="eyebrow">New Year’s Day</p>
+    <p class="season-when"><time datetime="2026-12-24T16:00:00-08:00">Thursday, December 24</time> &middot; 4:00 p.m. and 9:00 p.m.</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">Welcome the birth of Jesus Christ at an afternoon or evening Mass. Visiting family and friends are welcome too.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-christmas-eve-masses" src="/images/GeminiGeneratedImages/web/event-christmas-eve-masses-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="christmas-day-mass" data-tone="gold" data-day="2026-12-25" data-event-end="2026-12-25T11:00:00-08:00" data-sessions="2026-12-25T10:00:00-08:00/2026-12-25T11:00:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Fri</span><strong>25</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></p>
+    <h3>Christmas Day Mass</h3>
+    <p class="season-when"><time datetime="2026-12-25T10:00:00-08:00">Friday, December 25</time> &middot; 10:00 a.m.</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">Celebrate the birth of Jesus Christ on Christmas morning.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-christmas-day-mass" src="/images/GeminiGeneratedImages/web/event-christmas-day-mass-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="holy-family" data-tone="gold" data-day="2026-12-26" data-event-end="2026-12-27T10:45:00-08:00" data-sessions="2026-12-26T17:00:00-08:00/2026-12-26T18:00:00-08:00 2026-12-27T09:45:00-08:00/2026-12-27T10:45:00-08:00">
+  <div class="tl-node"><p class="date-tile is-range" aria-hidden="true"><span>Sat–Sun</span><strong>26–27</strong><span>Dec</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></p>
+    <h3>Feast of the Holy Family</h3>
+    <p class="season-when"><time datetime="2026-12-26T17:00:00-08:00">December 26–27</time> &middot; At the weekend Masses</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">The Sunday after Christmas honors Jesus, Mary, and Joseph. Bring the whole family.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-holy-family" src="/images/GeminiGeneratedImages/web/event-holy-family-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="mary-mother-of-god" data-tone="gold" data-day="2027-01-01" data-event-end="2027-01-01T11:00:00-08:00" data-sessions="2027-01-01T10:00:00-08:00/2027-01-01T11:00:00-08:00">
+  <div class="tl-node"><p class="date-tile" aria-hidden="true"><span>Fri</span><strong>1</strong><span>Jan</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">New Year’s Day</span></p>
     <h3>Solemnity of Mary, Mother of God</h3>
-    <dl class="event-facts">
-      <div><dt>When</dt><dd><time datetime="2027-01-01T10:00:00-08:00">Friday, January 1, 2027</time> &middot; 10:00 a.m.</dd></div>
-      <div><dt>Where</dt><dd>St. Matthias Church</dd></div>
-    </dl>
-    <p>Begin the new year at Mass on the Solemnity of Mary, the Holy Mother of God.</p>
-
+    <p class="season-when"><time datetime="2027-01-01T10:00:00-08:00">Friday, January 1, 2027</time> &middot; 10:00 a.m.</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">Begin the new year at Mass on the Solemnity of Mary, the Holy Mother of God.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-mary-mother-of-god" src="/images/GeminiGeneratedImages/web/event-mary-mother-of-god-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+<li class="tl-item" id="epiphany" data-tone="gold" data-day="2027-01-02" data-event-end="2027-01-03T10:45:00-08:00" data-sessions="2027-01-02T17:00:00-08:00/2027-01-02T18:00:00-08:00 2027-01-03T09:45:00-08:00/2027-01-03T10:45:00-08:00">
+  <div class="tl-node"><p class="date-tile is-range" aria-hidden="true"><span>Sat–Sun</span><strong>2–3</strong><span>Jan</span></p></div>
+  <article class="tl-card">
+    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">Christmas</span></p>
+    <h3>Epiphany of the Lord</h3>
+    <p class="season-when"><time datetime="2027-01-02T17:00:00-08:00">January 2–3, 2027</time> &middot; At the weekend Masses</p>
+    <p class="season-where">St. Matthias Church</p>
+    <p class="season-desc">The Magi find the newborn King, and Christ is revealed to all the nations.</p>
+  </article>
+  <div class="tl-media"><img class="tl-pic media-ph" data-image-slot="event-epiphany" src="/images/GeminiGeneratedImages/web/event-epiphany-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy"></div>
+</li>
+    </ol>
   </div>
-</article>
+</section>
+<section class="sg on-dark" id="simbang-gabi" aria-labelledby="simbang-gabi-title" data-event-section>
+  <canvas class="sky" data-sky aria-hidden="true"></canvas>
+  <ol class="lanterns" aria-hidden="true"><li class="" style="--i:0"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="is-ours" style="--i:1"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="is-ours" style="--i:2"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:3"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:4"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:5"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:6"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:7"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li><li class="" style="--i:8"><svg class="mini-parol" viewBox="0 0 40 60" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="17"/><path class="a-glowfill" d="M20 7 L23.2 15.6 L32.4 16 L25.1 21.7 L27.6 30.5 L20 25.4 L12.4 30.5 L14.9 21.7 L7.6 16 L16.8 15.6Z"/><path d="M12 33v14M28 33v14M10 47l-2 9M12 47v9M14 47l2 9M26 47l-2 9M28 47v9M30 47l2 9"/></svg></li></ol>
+  <div class="container">
+    <div class="sg-head">
+      <div data-fx="rise"><p class="overline">Simbang Gabi · December 15–23</p><h2 class="h-xl" id="simbang-gabi-title">Nine nights of Mass before Christmas.</h2></div>
+      <p class="copy" data-fx="rise" style="--d:120ms">Simbang Gabi, Filipino for “night Mass,” is a Christmas novena: Mass on each of the nine evenings before Christmas Eve. Parishes across the South San Mateo Deanery take turns hosting, and everyone is welcome every night.</p>
+    </div>
+    <div class="sg-parol" data-parallax=".1" aria-hidden="true"><svg class="a-svg" viewBox="0 0 240 268" aria-hidden="true" focusable="false"><path class="a-soft" d="M120 40V4"/><circle cx="120" cy="112" r="78"/><circle class="a-led" style="--i:0" cx="120" cy="25" r="2.6"/><circle class="a-led" style="--i:1" cx="146.9" cy="29.3" r="2.6"/><circle class="a-led" style="--i:2" cx="171.1" cy="41.6" r="2.6"/><circle class="a-led" style="--i:3" cx="190.4" cy="60.9" r="2.6"/><circle class="a-led" style="--i:4" cx="202.7" cy="85.1" r="2.6"/><circle class="a-led" style="--i:5" cx="207" cy="112" r="2.6"/><circle class="a-led" style="--i:6" cx="202.7" cy="138.9" r="2.6"/><circle class="a-led" style="--i:7" cx="190.4" cy="163.1" r="2.6"/><circle class="a-led" style="--i:8" cx="171.1" cy="182.4" r="2.6"/><circle class="a-led" style="--i:9" cx="146.9" cy="194.7" r="2.6"/><circle class="a-led" style="--i:10" cx="120" cy="199" r="2.6"/><circle class="a-led" style="--i:11" cx="93.1" cy="194.7" r="2.6"/><circle class="a-led" style="--i:12" cx="68.9" cy="182.4" r="2.6"/><circle class="a-led" style="--i:13" cx="49.6" cy="163.1" r="2.6"/><circle class="a-led" style="--i:14" cx="37.3" cy="138.9" r="2.6"/><circle class="a-led" style="--i:15" cx="33" cy="112" r="2.6"/><circle class="a-led" style="--i:16" cx="37.3" cy="85.1" r="2.6"/><circle class="a-led" style="--i:17" cx="49.6" cy="60.9" r="2.6"/><circle class="a-led" style="--i:18" cx="68.9" cy="41.6" r="2.6"/><circle class="a-led" style="--i:19" cx="93.1" cy="29.3" r="2.6"/><path class="a-glowfill" d="M120 40 L137 88.5 L188.5 89.8 L147.6 121 L162.3 170.2 L120 141 L77.7 170.2 L92.4 121 L51.5 89.8 L103 88.5Z"/><path class="a-soft" d="M120 112L120 40M120 112L188.5 89.8M120 112L162.3 170.2M120 112L77.7 170.2M120 112L51.5 89.8M120 112L137 88.5M120 112L147.6 121M120 112L120 141M120 112L92.4 121M120 112L103 88.5"/><circle class="a-fill" cx="120" cy="112" r="5"/><g class="a-tassel t0" style="transform-origin:162.3px 170.2px"><path d="M162.3 176.2v26"/><circle class="a-fill" cx="162.3" cy="206.2" r="5"/><path d="M162.3 212.2v24M159.3 212.2l-5 22M165.3 212.2l5 22"/></g><g class="a-tassel t1" style="transform-origin:77.7px 170.2px"><path d="M77.7 176.2v26"/><circle class="a-fill" cx="77.7" cy="206.2" r="5"/><path d="M77.7 212.2v24M74.7 212.2l-5 22M80.7 212.2l5 22"/></g></svg></div>
+    <ol class="sg-grid" data-section-list data-fx-stagger>
+<li class="sg-night" data-event-end="2026-12-15T20:30:00-08:00" data-sessions="2026-12-15T19:00:00-08:00/2026-12-15T20:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Tue</span> <time class="sg-date" datetime="2026-12-15T19:00:00-08:00">Dec 15</time> <span class="sg-time">7:00 p.m.</span></p>
+  <div class="sg-place">
+    <h3 class="sg-church">St. Denis Church</h3>
+    <p class="sg-city">Menlo Park<span class="sg-note">No reception</span></p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Denis+Church%2C+Menlo+Park%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to St. Denis Church, Menlo Park (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 1</p>
+</li>
+<li class="sg-night is-highlight" data-event-end="2026-12-16T18:30:00-08:00" data-sessions="2026-12-16T17:00:00-08:00/2026-12-16T18:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Wed</span> <time class="sg-date" datetime="2026-12-16T17:00:00-08:00">Dec 16</time> <span class="sg-time">5:00 p.m.</span></p>
+  <div class="sg-place">
+    <p class="sg-tag"><svg class="sg-star" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 0 9.3 4.9 13.7 2.3 11.1 6.7 16 8 11.1 9.3 13.7 13.7 9.3 11.1 8 16 6.7 11.1 2.3 13.7 4.9 9.3 0 8 4.9 6.7 2.3 2.3 6.7 4.9Z" fill="currentColor"/></svg>Our sister parish</p>
+    <h3 class="sg-church">St. Charles Church</h3>
+    <p class="sg-city">San Carlos</p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Charles+Church%2C+San+Carlos%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to St. Charles Church, San Carlos (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 2</p>
+</li>
+<li class="sg-night is-highlight" data-event-end="2026-12-17T20:30:00-08:00" data-sessions="2026-12-17T19:00:00-08:00/2026-12-17T20:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Thu</span> <time class="sg-date" datetime="2026-12-17T19:00:00-08:00">Dec 17</time> <span class="sg-time">7:00 p.m.</span></p>
+  <div class="sg-place">
+    <p class="sg-tag"><svg class="sg-star" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M8 0 9.3 4.9 13.7 2.3 11.1 6.7 16 8 11.1 9.3 13.7 13.7 9.3 11.1 8 16 6.7 11.1 2.3 13.7 4.9 9.3 0 8 4.9 6.7 2.3 2.3 6.7 4.9Z" fill="currentColor"/></svg>Our parish</p>
+    <h3 class="sg-church">St. Matthias Church</h3>
+    <p class="sg-city">Redwood City</p>
+    <a class="sg-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to St. Matthias Church, Redwood City (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 3</p>
+</li>
+<li class="sg-night" data-event-end="2026-12-18T20:30:00-08:00" data-sessions="2026-12-18T19:00:00-08:00/2026-12-18T20:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Fri</span> <time class="sg-date" datetime="2026-12-18T19:00:00-08:00">Dec 18</time> <span class="sg-time">7:00 p.m.</span></p>
+  <div class="sg-place">
+    <h3 class="sg-church">St. Raymond Church</h3>
+    <p class="sg-city">Menlo Park</p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Raymond+Church%2C+Menlo+Park%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to St. Raymond Church, Menlo Park (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 4</p>
+</li>
+<li class="sg-night" data-event-end="2026-12-19T18:30:00-08:00" data-sessions="2026-12-19T17:00:00-08:00/2026-12-19T18:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Sat</span> <time class="sg-date" datetime="2026-12-19T17:00:00-08:00">Dec 19</time> <span class="sg-time">5:00 p.m.</span></p>
+  <div class="sg-place">
+    <h3 class="sg-church">St. Pius Church</h3>
+    <p class="sg-city">Redwood City</p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Pius+Church%2C+Redwood+City%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to St. Pius Church, Redwood City (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 5</p>
+</li>
+<li class="sg-night" data-event-end="2026-12-20T18:30:00-08:00" data-sessions="2026-12-20T17:00:00-08:00/2026-12-20T18:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Sun</span> <time class="sg-date" datetime="2026-12-20T17:00:00-08:00">Dec 20</time> <span class="sg-time">5:00 p.m.</span></p>
+  <div class="sg-place">
+    <h3 class="sg-church">Our Lady of Mount Carmel Church</h3>
+    <p class="sg-city">Redwood City</p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=Our+Lady+of+Mount+Carmel+Church%2C+Redwood+City%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to Our Lady of Mount Carmel Church, Redwood City (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 6</p>
+</li>
+<li class="sg-night" data-event-end="2026-12-21T20:30:00-08:00" data-sessions="2026-12-21T19:00:00-08:00/2026-12-21T20:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Mon</span> <time class="sg-date" datetime="2026-12-21T19:00:00-08:00">Dec 21</time> <span class="sg-time">7:00 p.m.</span></p>
+  <div class="sg-place">
+    <h3 class="sg-church">Church of the Nativity</h3>
+    <p class="sg-city">Menlo Park</p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=Church+of+the+Nativity%2C+Menlo+Park%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to Church of the Nativity, Menlo Park (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 7</p>
+</li>
+<li class="sg-night" data-event-end="2026-12-22T20:30:00-08:00" data-sessions="2026-12-22T19:00:00-08:00/2026-12-22T20:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Tue</span> <time class="sg-date" datetime="2026-12-22T19:00:00-08:00">Dec 22</time> <span class="sg-time">7:00 p.m.</span></p>
+  <div class="sg-place">
+    <h3 class="sg-church">Our Lady of Mount Carmel Church</h3>
+    <p class="sg-city">Redwood City</p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=Our+Lady+of+Mount+Carmel+Church%2C+Redwood+City%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to Our Lady of Mount Carmel Church, Redwood City (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 8</p>
+</li>
+<li class="sg-night" data-event-end="2026-12-23T19:30:00-08:00" data-sessions="2026-12-23T18:00:00-08:00/2026-12-23T19:30:00-08:00">
+  <p class="sg-when"><span class="sg-dow">Wed</span> <time class="sg-date" datetime="2026-12-23T18:00:00-08:00">Dec 23</time> <span class="sg-time">6:00 p.m.</span></p>
+  <div class="sg-place">
+    <h3 class="sg-church">St. Francis of Assisi Church</h3>
+    <p class="sg-city">East Palo Alto<span class="sg-note">Bilingual</span></p>
+    <a class="sg-map" href="https://www.google.com/maps/search/?api=1&amp;query=St.+Francis+of+Assisi+Church%2C+East+Palo+Alto%2C+CA" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to St. Francis of Assisi Church, East Palo Alto (opens in a new tab)</span></a>
+  </div>
+  <p class="sg-count">Night 9</p>
+</li>
+    </ol>
+    <div class="sg-foot"><p class="sg-note-line">Weekday collections benefit Street Life Ministries.</p><p class="sg-greeting" lang="fil">Maligayang Pasko!</p></div>
+  </div>
+</section>
+<section class="section" id="looking-ahead" aria-labelledby="coming-up-title" data-event-section data-events-fallback>
+<div class="container">
+<div class="section-head" data-fx="rise"><p class="overline">Looking ahead</p><h2 class="h-xl" id="coming-up-title">Mark your calendar.</h2></div>
+<div class="event-list" data-section-list data-fx-stagger>
 <article class="event-item" id="ash-wednesday" data-event-end="2027-02-10T20:00:00-08:00">
   <img class="event-item-media media-ph" data-image-slot="event-ash-wednesday" src="/images/GeminiGeneratedImages/web/event-ash-wednesday-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
   <div class="event-item-body">
@@ -210,10 +397,10 @@
 <p class="event-empty" data-events-empty hidden>New events are being scheduled. Call the parish office at <a href="tel:+16503669544">(650) 366-9544</a> or check back soon.</p>
 </div>
 </section>
-<section class="section section-alt" aria-labelledby="regular-title">
+<section class="section section-alt" id="regular-gatherings" aria-labelledby="regular-title">
 <div class="container">
-<div class="section-head"><p class="overline">Every week and every month</p><h2 class="h-xl" id="regular-title">Regular gatherings.</h2></div>
-<div class="event-list">
+<div class="section-head" data-fx="rise"><p class="overline">Every week and every month</p><h2 class="h-xl" id="regular-title">Regular gatherings.</h2></div>
+<div class="event-list" data-fx-stagger>
 <article class="event-item" id="welcome-weekend">
   <img class="event-item-media media-ph" data-image-slot="event-welcome-weekend" src="/images/GeminiGeneratedImages/web/event-welcome-weekend-960.webp" width="960" height="540" alt="" decoding="async" loading="lazy">
   <div class="event-item-body">
@@ -256,7 +443,7 @@
           <p>Mass is celebrated every Saturday at 5:00 p.m. and every Sunday at 9:45 a.m. at St. Matthias Church, 1685 Cordilleras Road, Redwood City. The Sunday Mass is also livestreamed.</p>
           <p>Questions about an event? Call the parish office at <a href="tel:+16503669544">(650) 366-9544</a> or email <a href="mailto:info@stmatthiasparish.org">info@stmatthiasparish.org</a>.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/live" target="_blank" rel="noopener">Watch Mass Online<span class="visually-hidden"> (opens YouTube in a new tab)</span></a>
+            <a class="btn btn-primary" href="https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/streams" target="_blank" rel="noopener" data-watch="latest" data-channel="UCRRy371aMVoldjaDoj8droA">Watch Mass Online<span class="visually-hidden" data-watch-newtab> (opens YouTube in a new tab)</span></a>
             <a class="btn btn-secondary" href="/about-us/#faq">New Here? FAQ</a>
           </div>
         </div>
@@ -269,7 +456,7 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img class="footer-badge" src="/images/logo-icon.png" width="256" height="256" alt="St. Matthias Parish logo" loading="lazy">
+        <img class="footer-badge" src="/images/logo/st-matthias-logo-256.webp" srcset="/images/logo/st-matthias-logo-256.webp 1x, /images/logo/st-matthias-logo-512.webp 2x" width="256" height="256" alt="St. Matthias Parish logo" loading="lazy">
         <div>
           <h2>Contact</h2>
           <strong>St. Matthias Catholic Church</strong>
@@ -308,5 +495,6 @@
 
   <script src="/js/events.js" defer></script>
   <script src="/js/nav.js" defer></script>
+  <script src="/js/season.js" defer></script>
 </body>
 </html>

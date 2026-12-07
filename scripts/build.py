@@ -23,9 +23,12 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
+from urllib.parse import quote_plus
 from pathlib import Path
+
+import art as artwork
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -41,13 +44,6 @@ PAGES = {
     "support-us/index.html": "support-us",
     "privacy/index.html": None,
 }
-
-HERO_LIMIT = 3          # slides shown in the homepage hero
-HERO_CANDIDATES = 5     # slides rendered so expired ones can be replaced at runtime
-UPCOMING_LIMIT = 5      # cards shown in "Upcoming at St. Matthias"
-UPCOMING_CANDIDATES = 10
-
-HERO_COLORS = ["ph-navy", "ph-moss", "ph-clay", "ph-navy", "ph-moss"]
 
 CHEVRON = (
     '<svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">'
@@ -66,6 +62,7 @@ def e(text):
 # Web-ready photos, named by image slot: <name>-<width>.webp (see that folder's README).
 # A slot with no matching file keeps its solid-colour placeholder.
 PHOTO_DIR = "images/GeminiGeneratedImages/web"
+FALLBACK_PHOTO = "events-weekend-mass-1200.webp"   # stands in for an event that has no photo yet
 PHOTO_SIZES = {          # file widths available per kind, and their height at the largest width
     "hero": ([1200, 2400], 1340),
     "event": ([960], 540),
@@ -97,6 +94,8 @@ def load(name):
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+MONTHS_ABBR = [m[:3] for m in MONTHS]
+DAYS_ABBR = [d[:3] for d in DAYS]
 
 
 def parse(ts):
@@ -156,6 +155,8 @@ def when(event, year):
             if label not in labels:
                 labels.append(label)
         time_label = " · ".join(labels)
+    date_label = event.get("dateLabel", date_label)
+    time_label = event.get("timeLabel", time_label)
     return date_label, time_label, first[0].isoformat(), end.isoformat()
 
 
@@ -276,7 +277,7 @@ def render_header(site, giving, current):
         '<header class="site-header">',
         '  <div class="container header-inner">',
         '    <a class="brand" href="/" aria-label="%s home" data-load style="--d:0ms">' % e(p["shortName"]),
-        '      <img class="brand-mark" src="/images/logo-icon.png" width="256" height="256" alt="">',
+        '      <img class="brand-mark" src="%s-128.webp" srcset="%s-128.webp 1x, %s-256.webp 2x" width="128" height="128" alt="">' % (LOGO, LOGO, LOGO),
         '      <span class="brand-text"><span class="brand-name">%s</span><span class="brand-tag">%s</span></span>'
         % (e(p["shortName"]), e(p["tagline"])),
         "    </a>",
@@ -295,7 +296,7 @@ def render_header(site, giving, current):
         '  <div class="drawer-scrim"></div>',
         '  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">',
         '    <div class="drawer-top">',
-        '      <a class="drawer-title" href="/">%s</a>' % e(p["shortName"]),
+        '      <a class="drawer-title" href="/"><img src="%s-128.webp" width="128" height="128" alt="" loading="lazy">%s</a>' % (LOGO, e(p["shortName"])),
         '      <button class="drawer-close" type="button" aria-label="Close menu">',
         '        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
         "      </button>",
@@ -351,7 +352,7 @@ def render_footer(site, year):
         '  <div class="container">',
         '    <div class="footer-grid">',
         '      <div class="footer-brand">',
-        '        <img class="footer-badge" src="/images/logo-icon.png" width="256" height="256" alt="St. Matthias Parish logo" loading="lazy">',
+        '        <img class="footer-badge" src="%s-256.webp" srcset="%s-256.webp 1x, %s-512.webp 2x" width="256" height="256" alt="St. Matthias Parish logo" loading="lazy">' % (LOGO, LOGO, LOGO),
         "        <div>",
         '          <h2>Contact</h2>',
         "          <strong>%s</strong>" % e(p["name"]),
@@ -391,90 +392,698 @@ def render_footer(site, year):
 
 # ---------------------------------------------------------------- events
 
-def render_hero(events, year):
-    featured = [ev for ev in events if ev.get("featured") and not ev.get("recurrence")][:HERO_CANDIDATES]
+STAGE_LIMIT = 5          # slides shown in the homepage hero carousel
+STAGE_CANDIDATES = 9     # slides rendered so expired ones can be replaced at runtime
+SIMBANG_LENGTH = timedelta(minutes=90)   # a night disappears this long after its Mass starts
+LOGO = "/images/logo/st-matthias-logo"
+
+STAR = ('<svg class="sg-star" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">'
+        '<path d="M8 0 9.3 4.9 13.7 2.3 11.1 6.7 16 8 11.1 9.3 13.7 13.7 9.3 11.1 8 16 6.7 11.1 2.3 13.7 '
+        '4.9 9.3 0 8 4.9 6.7 2.3 2.3 6.7 4.9Z" fill="currentColor"/></svg>')
+PLAY = ('<svg class="ico-play" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">'
+        '<path d="M6.5 4.2v11.6a.8.8 0 0 0 1.2.7l9.3-5.8a.8.8 0 0 0 0-1.4L7.7 3.5a.8.8 0 0 0-1.2.7Z" fill="currentColor"/></svg>')
+ARROW_L = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"/></svg>'
+ARROW_R = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"/></svg>'
+SKY = '<canvas class="sky" data-sky aria-hidden="true"></canvas>'
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def session_end(s):
+    return parse(s["end"]) if s.get("end") else parse(s["start"]) + timedelta(hours=1)
+
+
+def next_session(ev, now):
+    """(start, end) of the first session that has not ended (the last one if all have)."""
+    pairs = [(parse(s["start"]), session_end(s)) for s in ev["sessions"]]
+    for start, end in pairs:
+        if end >= now:
+            return start, end
+    return pairs[-1]
+
+
+def sessions_attr(ev, now):
+    """Remaining sessions for js/events.js: sorts the homepage and writes "Today", "Tomorrow"."""
+    if ev.get("recurrence"):
+        return ""
+    pairs = ["%s/%s" % (s["start"], session_end(s).isoformat()) for s in ev["sessions"] if session_end(s) >= now]
+    return ' data-sessions="%s"' % e(" ".join(pairs))
+
+
+def advent_sundays(year):
+    """The four Sundays of Advent in `year` (the last falls on or before December 24)."""
+    d = date(year, 12, 24)
+    while d.weekday() != 6:
+        d -= timedelta(days=1)
+    return [d - timedelta(weeks=3 - i) for i in range(4)]
+
+
+def advent_year(d):
+    return d.year if d.month >= 11 else d.year - 1
+
+
+def tone_of(ev, now):
+    """The colour mood of an event's card: Advent violet, rose for Gaudete Sunday, Christmas gold."""
+    if ev.get("tone"):
+        return ev["tone"]
+    if ev.get("recurrence"):
+        return "navy"
+    d = next_session(ev, now)[0].date()
+    if ev.get("season") == "advent-christmas":
+        year = advent_year(d)
+        if d >= date(year, 12, 24):
+            return "gold"
+        return "rose" if d == advent_sundays(year)[2] else "violet"
+    return "navy"
+
+
+def has_photo(ev):
+    return (ROOT / PHOTO_DIR / ("event-%s-960.webp" % ev["id"])).exists()
+
+
+MISSING_PHOTOS = []
+
+
+def media(ev, cls, eager=False):
+    """The event's photo. An event without one borrows the weekend Mass photo (never a drawing)
+    and is listed when the build finishes, so its own photo can be added."""
+    if has_photo(ev):
+        return photo(cls + " media-ph", "event-%s" % ev["id"], "event-%s" % ev["id"], "event", eager=eager)
+    if ev["id"] not in MISSING_PHOTOS:
+        MISSING_PHOTOS.append(ev["id"])
+    return ('<img class="%s media-ph" data-image-slot="event-%s" src="/%s/%s" width="1200" height="900" alt="" decoding="async"%s>'
+            % (cls, e(ev["id"]), PHOTO_DIR, FALLBACK_PHOTO, ' fetchpriority="high"' if eager else ' loading="lazy"'))
+
+
+def date_badge(ev):
+    """(top, middle, bottom, modifier) for a date tile."""
+    if ev.get("dateBadge"):
+        top, mid, bottom = ev["dateBadge"]
+        return top, mid, bottom, " is-word"
+    if ev.get("recurrence"):
+        return "Every", "week", "", " is-word"
+    a, b = parse(ev["sessions"][0]["start"]), parse(ev["sessions"][-1]["start"])
+    if a.date() == b.date():
+        return DAYS_ABBR[a.weekday()], str(a.day), MONTHS_ABBR[a.month - 1], ""
+    month = MONTHS_ABBR[a.month - 1] if a.month == b.month else "%s–%s" % (MONTHS_ABBR[a.month - 1], MONTHS_ABBR[b.month - 1])
+    return "%s–%s" % (DAYS_ABBR[a.weekday()], DAYS_ABBR[b.weekday()]), "%d–%d" % (a.day, b.day), month, " is-range"
+
+
+def date_tile(ev):
+    top, mid, bottom, mod = date_badge(ev)
+    return ('<p class="date-tile%s" aria-hidden="true"><span>%s</span><strong>%s</strong><span>%s</span></p>'
+            % (mod, e(top), e(mid), e(bottom)))
+
+
+def short_when(ev):
+    """A few words for a carousel tab: "Mon, Dec 7"."""
+    if ev.get("recurrence"):
+        return ev["recurrence"]
+    if ev.get("dateBadge"):
+        return ev.get("dateLabel", " ".join(ev["dateBadge"]))
+    a, b = parse(ev["sessions"][0]["start"]), parse(ev["sessions"][-1]["start"])
+    if a.date() == b.date():
+        return "%s, %s %d" % (DAYS_ABBR[a.weekday()], MONTHS_ABBR[a.month - 1], a.day)
+    if a.month == b.month:
+        return "%s %d–%d" % (MONTHS_ABBR[a.month - 1], a.day, b.day)
+    return "%s %d – %s %d" % (MONTHS_ABBR[a.month - 1], a.day, MONTHS_ABBR[b.month - 1], b.day)
+
+
+def event_actions(ev):
+    out = ""
+    for key in ("action", "registration"):
+        if ev.get(key):
+            a = ev[key]
+            out += '<p class="event-action">%s</p>' % ext_link(a["label"], a["url"], cls="link-arrow")
+    return out
+
+
+def simbang_entries(sg, now):
+    """The highlighted Simbang Gabi nights (ours and our sister parish's) as event-like entries,
+    so they take their place in date order on the homepage and in the season's timeline."""
     out = []
-    for i, ev in enumerate(featured):
+    if not sg:
+        return out
+    total = len(sg["nights"])
+    for n, night in enumerate(sg["nights"], start=1):
+        if not night.get("highlight"):
+            continue
+        start = parse(night["start"])
+        end = start + SIMBANG_LENGTH
+        if end < now:
+            continue
+        short = re.sub(r"\s+Church$", "", night["church"])
+        out.append({
+            "id": "simbang-gabi-" + slug(short),
+            "title": "Simbang Gabi at %s" % short,
+            "category": "Simbang Gabi · %s" % night["highlight"],
+            "sessions": [{"start": night["start"], "end": end.isoformat()}],
+            "location": "%s, %s" % (night["church"], night["city"]),
+            "description": "Night %s of Simbang Gabi, the %s-night Christmas novena of evening Masses shared by the parishes of the "
+                           "South San Mateo Deanery. Everyone is welcome."
+                           % (NUMBER_WORDS.get(n, str(n)), NUMBER_WORDS.get(total, str(total))),
+            "tone": "night", "season": sg.get("season"),
+            "href": "/events/#simbang-gabi",
+            "action": {"label": "See all %s nights" % NUMBER_WORDS.get(total, str(total)), "url": "/events/#simbang-gabi"},
+        })
+    return out
+
+
+def home_entries(events, events_doc, now):
+    """(dated, recurring) for the homepage: every dated event plus our Simbang Gabi nights, soonest first."""
+    shown = [ev for ev in events if ev.get("homepage", True)]
+    dated = [ev for ev in shown if not ev.get("recurrence")] + simbang_entries(events_doc.get("simbangGabi"), now)
+    dated.sort(key=lambda ev: next_session(ev, now)[0])
+    return dated, [ev for ev in shown if ev.get("recurrence")]
+
+
+def entry_href(ev):
+    return ev.get("href") or event_href(ev)
+
+
+# ----- homepage: Next Mass bar
+
+def render_massbar(site, events, events_doc, now):
+    p = site["parish"]
+    weekly = [{"d": m["weekday"], "h": m["hour"], "m": m["minute"], "day": m["day"], "time": m["time"],
+               "live": bool(m.get("livestream"))} for m in p["massTimes"] if "weekday" in m]
+    special = []
+    for ev in events:
+        if ev.get("mass") and not ev.get("recurrence"):
+            for s in ev["sessions"]:
+                if session_end(s) >= now:
+                    special.append({"s": s["start"], "e": session_end(s).isoformat(), "n": ev["title"]})
+    for night in (events_doc.get("simbangGabi") or {}).get("nights", []):
+        start = parse(night["start"])
+        if night.get("home") and start + SIMBANG_LENGTH >= now:
+            special.append({"s": night["start"], "e": (start + SIMBANG_LENGTH).isoformat(), "n": "Simbang Gabi"})
+    special.sort(key=lambda x: parse(x["s"]))
+    week = "".join('<li><span>%s</span><strong>%s</strong>%s</li>'
+                   % (e(m["day"][:3]), e(m["time"]), "<em>streamed live</em>" if m.get("livestream") else "")
+                   for m in p["massTimes"])
+    plain = " &middot; ".join("%s %s" % (e(m["day"]), e(m["time"])) for m in p["massTimes"])
+    return "\n".join([
+        '<div class="massbar" data-massbar data-length="%d" data-weekly="%s" data-special="%s" data-live-url="%s" data-latest-url="%s" data-channel="%s">'
+        % (p.get("massLengthMinutes", 60), e(json.dumps(weekly, separators=(",", ":"))),
+           e(json.dumps(special, separators=(",", ":"))), e(p["livestreamUrl"]), e(p["latestMassUrl"]), e(p["youtubeChannelId"])),
+        '  <div class="container massbar-inner">',
+        '    <div class="massbar-next">',
+        '      <span class="massbar-dot" aria-hidden="true"></span>',
+        '      <p class="massbar-text"><span class="massbar-label" data-mass-label>Mass this weekend</span>'
+        '<strong class="massbar-when" data-mass-when>%s</strong><span class="massbar-name" data-mass-name hidden></span></p>' % plain,
+        "    </div>",
+        '    <p class="massbar-count" data-mass-count hidden aria-hidden="true">'
+        '<span><b data-u="d">0</b><i>days</i></span><span><b data-u="h">00</b><i>hrs</i></span>'
+        '<span><b data-u="m">00</b><i>min</i></span><span><b data-u="s">00</b><i>sec</i></span></p>',
+        '    <ul class="massbar-week" aria-label="Weekend Mass times">%s</ul>' % week,
+        '    <div class="massbar-actions">',
+        '      <a class="massbar-watch" href="%s" target="_blank" rel="noopener" data-watch="latest">%s<span data-watch-label>Watch the latest Mass</span>'
+        '<span class="visually-hidden" data-watch-newtab> (opens YouTube in a new tab)</span></a>' % (e(p["latestMassUrl"]), PLAY),
+        '      <a class="massbar-link" href="%s" target="_blank" rel="noopener">Directions%s</a>' % (e(p["directionsUrl"]), NEW_TAB),
+        "    </div>",
+        "  </div>",
+        "</div>",
+    ])
+
+
+# ----- homepage: hero carousel of the closest upcoming events
+
+def render_stage(dated, year, now, site, massbar):
+    slides = []
+    for i, ev in enumerate(dated[:STAGE_CANDIDATES]):
         date_label, time_label, iso, _ = when(ev, year)
         first = i == 0
-        load = (lambda d: ' data-load style="--d:%dms"' % d) if first else (lambda d: "")
-        attrs = ' data-hero-motion="%s"' % ("pan" if first else "zoom")
-        cls = "hero-scene is-active" if first else "hero-scene"
-        hidden = "" if first else ' aria-hidden="true"'
-        if i >= HERO_LIMIT:
-            hidden += " hidden"
-        title_attr = ' data-split style="--d:320ms"' if first else ""
-        out.append("\n".join([
-            '<article class="%s" data-scene%s%s%s aria-labelledby="hero-event-%s">' % (cls, attrs, end_attr(ev), hidden, e(ev["id"])),
-            "  " + photo("hero-scene-media media-ph %s" % HERO_COLORS[i % len(HERO_COLORS)],
-                         "featured-event-%d" % (i + 1), "hero-%s" % ev["id"], "hero", eager=first),
-            '  <div class="hero-scene-shade"></div>',
-            '  <div class="container hero-scene-copy">',
-            '    <p class="overline"%s>%s</p>' % (load(200), e(ev["category"])),
-            '    <h2 class="display" id="hero-event-%s"%s>%s</h2>' % (e(ev["id"]), title_attr, e(ev["title"])),
-            '    <p class="hero-event-meta"%s><strong>%s</strong><span>%s</span><span>%s</span></p>'
-            % (load(760), time_html(date_label, iso), e(time_label), e(ev["location"])),
-            '    <p class="lede"%s>%s</p>' % (load(900), e(ev["description"])),
-            '    <div class="btn-row"%s><a class="btn btn-primary" href="%s">View Event<span class="visually-hidden">: %s</span></a></div>'
-            % (load(1050), e(event_href(ev)), e(ev["title"])),
+        bg = ""
+        if has_photo(ev):
+            bg = ('<img class="stage-bg-img" src="/%s/event-%s-960.webp" width="960" height="540" alt="" decoding="async"%s>'
+                  % (PHOTO_DIR, e(ev["id"]), ' fetchpriority="high"' if first else ' loading="lazy"'))
+        state = ' class="stage-slide is-active"' if first else ' class="stage-slide" aria-hidden="true"'
+        slides.append("\n".join([
+            '<article%s data-slide data-id="%s" data-tone="%s" data-tab="%s"%s%s%s aria-roledescription="slide" aria-labelledby="stage-%s">'
+            % (state, e(ev["id"]), tone_of(ev, now), e(short_when(ev)), end_attr(ev), sessions_attr(ev, now),
+               " hidden" if i >= STAGE_LIMIT else "", e(ev["id"])),
+            '  <div class="stage-bg" aria-hidden="true">%s</div>' % bg,
+            '  <div class="container stage-grid">',
+            '    <div class="stage-copy">',
+            '      <p class="stage-kicker"><span class="chip-rel" data-rel hidden></span><span class="stage-cat">%s</span></p>' % e(ev["category"]),
+            '      <h2 class="stage-title" id="stage-%s">%s</h2>' % (e(ev["id"]), e(ev["title"])),
+            '      <p class="stage-meta"><strong>%s</strong><span>%s</span><span>%s</span></p>'
+            % (time_html(date_label, iso), e(time_label), e(ev["location"])),
+            '      <p class="stage-desc">%s</p>' % e(ev["description"]),
+            '      <div class="btn-row"><a class="btn btn-primary" href="%s">Event details<span class="visually-hidden">: %s</span></a></div>'
+            % (e(entry_href(ev)), e(ev["title"])),
+            "    </div>",
+            '    <div class="stage-card" data-tilt>',
+            '      <div class="stage-card-inner">',
+            "        " + media(ev, "stage-media", eager=first),
+            "        " + date_tile(ev),
+            "      </div>",
+            "    </div>",
             "  </div>",
             "</article>",
         ]))
-    fallback_hidden = " hidden" if featured else ""
-    out.append("\n".join([
-        '<article class="hero-scene%s" data-scene-fallback%s aria-labelledby="hero-fallback-title">' % ("" if featured else " is-active", fallback_hidden),
-        "  " + photo("hero-scene-media media-ph ph-navy", "featured-event-fallback", "hero-weekend-mass", "hero",
-                     eager=not featured),
-        '  <div class="hero-scene-shade"></div>',
-        '  <div class="container hero-scene-copy">',
-        '    <p class="overline">Join us this weekend</p>',
-        '    <h2 class="display" id="hero-fallback-title">Mass at St. Matthias</h2>',
-        '    <p class="hero-event-meta"><strong>Saturday 5:00 p.m.</strong><span>Sunday 9:45 a.m.</span><span>St. Matthias Church</span></p>',
-        '    <div class="btn-row"><a class="btn btn-primary" href="/events/">See Upcoming Events</a></div>',
+    p = site["parish"]
+    times = "".join("<span>%s %s</span>" % (e(m["day"]), e(m["time"])) for m in p["massTimes"])
+    slides.append("\n".join([
+        '<article class="stage-slide%s" data-slide-fallback data-tone="navy"%s aria-labelledby="stage-fallback">'
+        % ("" if dated else " is-active", " hidden" if dated else ""),
+        '  <div class="stage-bg" aria-hidden="true"><img class="stage-bg-img" src="/%s/hero-weekend-mass-1200.webp" width="1200" height="670" alt="" decoding="async" loading="lazy"></div>' % PHOTO_DIR,
+        '  <div class="container stage-grid">',
+        '    <div class="stage-copy">',
+        '      <p class="stage-kicker"><span class="stage-cat">Join us this weekend</span></p>',
+        '      <h2 class="stage-title" id="stage-fallback">Mass at St. Matthias</h2>',
+        '      <p class="stage-meta"><strong>%s</strong><span>%s</span></p>' % (times, e("St. Matthias Church")),
+        '      <p class="stage-desc">New events are added regularly. Until then, come pray with us this weekend.</p>',
+        '      <div class="btn-row"><a class="btn btn-primary" href="/events/">See the calendar</a></div>',
+        "    </div>",
+        '    <div class="stage-card" data-tilt><div class="stage-card-inner">%s</div></div>' % ('<img class="stage-media media-ph" data-image-slot="featured-event-fallback" src="/%s/%s" width="1200" height="900" alt="" decoding="async" loading="lazy">' % (PHOTO_DIR, FALLBACK_PHOTO)),
         "  </div>",
         "</article>",
     ]))
-    return "\n".join(out), min(len(featured), HERO_LIMIT)
+    return "\n".join([
+        '<section class="stage on-dark" data-stage aria-roledescription="carousel" aria-label="Coming up next at St. Matthias">',
+        "  " + SKY,
+        massbar,
+        '  <div class="stage-slides" data-stage-slides>',
+        "\n".join(slides),
+        "  </div>",
+        '  <div class="container stage-chrome" data-stage-chrome hidden>',
+        '    <div class="stage-tabs" data-stage-tabs role="group" aria-label="Choose an event"></div>',
+        '    <div class="stage-ctrl">',
+        '      <button class="stage-btn" type="button" data-stage-prev aria-label="Previous event">%s</button>' % ARROW_L,
+        '      <button class="stage-btn" type="button" data-stage-pause aria-pressed="false" aria-label="Pause the slideshow">'
+        '<svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>'
+        '<svg class="ico-resume" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5z"/></svg></button>',
+        '      <button class="stage-btn" type="button" data-stage-next aria-label="Next event">%s</button>' % ARROW_R,
+        "    </div>",
+        "  </div>",
+        '  <p class="visually-hidden" data-stage-status aria-live="polite"></p>',
+        '  <a class="stage-scroll" href="#upcoming" aria-hidden="true" tabindex="-1"><span>Scroll</span></a>',
+        "</section>",
+    ])
 
 
-def render_upcoming(events, year):
-    rest = [ev for ev in events if not ev.get("featured")][:UPCOMING_CANDIDATES]
+# ----- homepage: the rest of the events, in date order
+
+def rail_card(ev, year, now, month):
+    date_label, time_label, iso, _ = when(ev, year)
+    return "\n".join([
+        '<li class="rail-card" data-id="%s" data-tone="%s" data-month="%s"%s%s>'
+        % (e(ev["id"]), tone_of(ev, now), e(month), end_attr(ev), sessions_attr(ev, now)),
+        '  <a class="rail-link" href="%s">' % e(entry_href(ev)),
+        '    <span class="rail-media-wrap">%s%s</span>' % (media(ev, "rail-media").replace("<div", "<span").replace("</div>", "</span>"),
+                                                         date_tile(ev).replace("<p", "<span").replace("</p>", "</span>")),
+        '    <span class="rail-body">',
+        '      <span class="rail-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">%s</span></span>' % e(ev["category"]),
+        '      <span class="rail-title" role="heading" aria-level="3">%s</span>' % e(ev["title"]),
+        '      <span class="rail-when">%s &middot; %s</span>' % (time_html(date_label, iso), e(time_label)),
+        '      <span class="rail-where">%s</span>' % e(ev["location"]),
+        "    </span>",
+        "  </a>",
+        "</li>",
+    ])
+
+
+def render_rail(dated, recurring, year, now):
+    cards = [rail_card(ev, year, now, MONTHS[next_session(ev, now)[0].month - 1]) for ev in dated]
+    cards += [rail_card(ev, year, now, "Every week and every month") for ev in recurring]
+    if not cards:
+        return ""
+    cards.append("\n".join([
+        '<li class="rail-card rail-more">',
+        '  <a class="rail-link" href="/events/"><span class="rail-more-inner"><span class="rail-more-mark" aria-hidden="true">%s</span>'
+        '<span class="rail-title">See the whole calendar</span><span class="rail-when">Every date, with details and directions.</span></span></a>' % ARROW_R,
+        "</li>",
+    ]))
+    return "\n".join([
+        '<section class="rail" id="upcoming" data-rail aria-labelledby="rail-title">',
+        '  <div class="rail-sticky">',
+        '    <div class="container rail-head">',
+        '      <div data-fx="rise">',
+        '        <p class="overline">After that</p>',
+        '        <h2 class="h-xl" id="rail-title">Everything ahead, <em>in order.</em></h2>',
+        "      </div>",
+        '      <div class="rail-tools">',
+        '        <a class="link-arrow" href="/events/">Open the full calendar</a>',
+        '        <button class="rail-btn" type="button" data-rail-prev aria-label="Earlier events">%s</button>' % ARROW_L,
+        '        <button class="rail-btn" type="button" data-rail-next aria-label="Later events">%s</button>' % ARROW_R,
+        "      </div>",
+        "    </div>",
+        '    <div class="rail-viewport" data-rail-viewport>',
+        '      <ol class="rail-track" data-rail-track data-sort-upcoming>',
+        "\n".join(cards),
+        "      </ol>",
+        "    </div>",
+        '    <div class="container"><div class="rail-progress" aria-hidden="true"><span data-rail-progress></span></div></div>',
+        "  </div>",
+        "</section>",
+    ])
+
+
+# ----- homepage and /events/: Simbang Gabi
+
+def lantern_string(sg):
+    lamps = "".join('<li class="%s" style="--i:%d">%s</li>' % ("is-ours" if n.get("highlight") else "", i, artwork.mini_parol())
+                    for i, n in enumerate(sg["nights"]))
+    return '<ol class="lanterns" aria-hidden="true">%s</ol>' % lamps
+
+
+def night_map(night):
+    return night.get("mapUrl") or "https://www.google.com/maps/search/?api=1&query=" + quote_plus(
+        "%s, %s, CA" % (night["church"], night["city"]))
+
+
+def simbang_photos(sg):
+    """Two overlapping photos, one per highlighted parish, for the homepage section."""
+    shots = []
+    for night in sg["nights"]:
+        if not night.get("highlight"):
+            continue
+        name = "event-simbang-gabi-%s-960.webp" % slug(re.sub(r"\s+Church$", "", night["church"]))
+        if (ROOT / PHOTO_DIR / name).exists():
+            shots.append('<img class="sgh-photo media-ph" data-image-slot="%s" src="/%s/%s" width="960" height="540" alt="" decoding="async" loading="lazy">'
+                         % (e(name[:-9]), PHOTO_DIR, name))
+    if not shots:
+        return ""
+    return '    <div class="sgh-photos" data-fx="zoom" aria-hidden="true">%s</div>' % "".join(shots[:2])
+
+
+def render_home_simbang(sg, now):
+    """The homepage shows only the highlighted nights: St. Matthias and St. Charles."""
+    if not sg:
+        return ""
+    total = NUMBER_WORDS.get(len(sg["nights"]), str(len(sg["nights"])))
     cards = []
-    for i, ev in enumerate(rest):
-        date_label, time_label, iso, _ = when(ev, year)
-        hidden = " hidden" if i >= UPCOMING_LIMIT else ""
+    for n, night in enumerate(sg["nights"], start=1):
+        start = parse(night["start"])
+        end = start + SIMBANG_LENGTH
+        if not night.get("highlight") or end < now:
+            continue
         cards.append("\n".join([
-            '<article class="ministry-card"%s%s>' % (end_attr(ev), hidden),
-            "  " + photo("card-media media-ph", "event-%s" % ev["id"], "event-%s" % ev["id"], "event"),
-            "  <div>",
-            "    <span>%s</span>" % e(ev["category"]),
-            '    <h3><a class="card-link" href="%s">%s</a></h3>' % (e(event_href(ev)), e(ev["title"])),
-            '    <p class="card-when">%s &middot; %s</p>' % (time_html(date_label, iso), e(time_label)),
-            '    <p class="card-desc">%s</p>' % e(ev["description"]),
-            "  </div>",
-            "</article>",
+            '<li class="sgh-night%s" data-event-end="%s" data-sessions="%s/%s">'
+            % (" is-home" if night.get("home") else "", e(end.isoformat()), e(night["start"]), e(end.isoformat())),
+            '  <p class="sg-tag">%s%s</p>' % (STAR, e(night["highlight"])),
+            '  <p class="sgh-date"><span>%s</span><time datetime="%s">%s %d</time></p>'
+            % (DAYS[start.weekday()], e(start.isoformat()), MONTHS[start.month - 1], start.day),
+            '  <p class="sgh-time">%s <span class="chip-rel" data-rel hidden></span></p>' % fmt_time(start),
+            '  <h3 class="sgh-church">%s</h3>' % e(night["church"]),
+            '  <p class="sgh-city">%s &middot; Night %d of %d</p>' % (e(night["city"]), n, len(sg["nights"])),
+            '  <a class="btn btn-ghost btn-sm" href="%s" target="_blank" rel="noopener">Get directions<span class="visually-hidden"> to %s, %s (opens in a new tab)</span></a>'
+            % (e(night_map(night)), e(night["church"]), e(night["city"])),
+            "</li>",
         ]))
-    count = min(len(rest), UPCOMING_LIMIT)
-    empty_hidden = "" if count == 0 else " hidden"
-    grid = '<div class="container ministry-grid" data-upcoming data-count="%d">\n%s\n</div>' % (count, "\n".join(cards))
-    empty = ('<p class="container upcoming-empty" data-upcoming-empty%s>New events are added regularly. '
-             '<a class="link" href="/events/">See all upcoming events</a> or call the parish office.</p>' % empty_hidden)
-    return grid + "\n" + empty
+    if not cards:
+        return ""
+    return "\n".join(p for p in [
+        '<section class="sgh on-dark" id="simbang-gabi" aria-labelledby="sgh-title" data-event-section>',
+        "  " + SKY,
+        "  " + lantern_string(sg),
+        '  <div class="container sgh-grid">',
+        '    <div class="sgh-intro" data-fx="rise">',
+        '      <p class="overline">%s</p>' % e(sg["overline"]),
+        '      <h2 class="sgh-title" id="sgh-title">Simbang Gabi, <em>close to home.</em></h2>',
+        '      <p class="copy">%s</p>' % e(sg["intro"]) if sg.get("intro") else "",
+        '      <div class="btn-row"><a class="btn btn-primary" href="/events/#simbang-gabi">See all %s nights</a></div>' % total,
+        '      <p class="sg-greeting" lang="fil">%s</p>' % e(sg["greeting"]) if sg.get("greeting") else "",
+        "    </div>",
+        simbang_photos(sg),
+        '    <ol class="sgh-nights" data-section-list data-fx-stagger>',
+        "\n".join(cards),
+        "    </ol>",
+        "  </div>",
+        "</section>",
+    ] if p)
 
 
-def render_events_page(events, year, parish):
-    dated = [ev for ev in events if not ev.get("recurrence")]
+def render_simbang_gabi(sg, now):
+    """The deanery's Simbang Gabi novena, with our own nights emphasized."""
+    tiles = []
+    for n, night in enumerate(sg["nights"], start=1):
+        start = parse(night["start"])
+        end = start + SIMBANG_LENGTH
+        if end < now:
+            continue
+        hl = night.get("highlight")
+        note = '<span class="sg-note">%s</span>' % e(night["note"]) if night.get("note") else ""
+        tiles.append("\n".join(p for p in [
+            '<li class="sg-night%s" data-event-end="%s" data-sessions="%s/%s">'
+            % (" is-highlight" if hl else "", e(end.isoformat()), e(night["start"]), e(end.isoformat())),
+            '  <p class="sg-when"><span class="sg-dow">%s</span> <time class="sg-date" datetime="%s">%s %d</time> <span class="sg-time">%s</span></p>'
+            % (DAYS_ABBR[start.weekday()], e(start.isoformat()), MONTHS_ABBR[start.month - 1], start.day, fmt_time(start)),
+            '  <div class="sg-place">',
+            '    <p class="sg-tag">%s%s</p>' % (STAR, e(hl)) if hl else "",
+            '    <h3 class="sg-church">%s</h3>' % e(night["church"]),
+            '    <p class="sg-city">%s%s</p>' % (e(night["city"]), note),
+            '    <a class="sg-map" href="%s" target="_blank" rel="noopener">Directions<span class="visually-hidden"> to %s, %s (opens in a new tab)</span></a>'
+            % (e(night_map(night)), e(night["church"]), e(night["city"])),
+            "  </div>",
+            '  <p class="sg-count">Night %d</p>' % n,
+            "</li>",
+        ] if p))
+    if not tiles:
+        return ""
+    foot = []
+    if sg.get("note"):
+        foot.append('<p class="sg-note-line">%s</p>' % e(sg["note"]))
+    if sg.get("greeting"):
+        foot.append('<p class="sg-greeting" lang="fil">%s</p>' % e(sg["greeting"]))
+    return "\n".join(p for p in [
+        '<section class="sg on-dark" id="simbang-gabi" aria-labelledby="simbang-gabi-title" data-event-section>',
+        "  " + SKY,
+        "  " + lantern_string(sg),
+        '  <div class="container">',
+        '    <div class="sg-head">',
+        '      <div data-fx="rise"><p class="overline">%s</p><h2 class="h-xl" id="simbang-gabi-title">%s</h2></div>' % (e(sg["overline"]), e(sg["title"])),
+        '      <p class="copy" data-fx="rise" style="--d:120ms">%s</p>' % e(sg["intro"]) if sg.get("intro") else "",
+        "    </div>",
+        '    <div class="sg-parol" data-parallax=".1" aria-hidden="true">%s</div>' % artwork.art("parol"),
+        '    <ol class="sg-grid" data-section-list data-fx-stagger>',
+        "\n".join(tiles),
+        "    </ol>",
+        '    <div class="sg-foot">%s</div>' % "".join(foot) if foot else "",
+        "  </div>",
+        "</section>",
+    ] if p)
+
+
+# ----- /events/: a season's timeline
+
+def advent_group(d):
+    """(key, label, dates) of the part of the season a date falls in."""
+    year = advent_year(d)
+    if d >= date(year, 12, 24):
+        return "christmas", "The Christmas Season", "From Christmas Eve"
+    sundays = advent_sundays(year)
+    week = max(0, min(3, (d - sundays[0]).days // 7))
+    a = sundays[week]
+    b = min(a + timedelta(days=6), date(year, 12, 23))
+    span = ("%s %d–%d" % (MONTHS[a.month - 1], a.day, b.day) if a.month == b.month
+            else "%s %d – %s %d" % (MONTHS[a.month - 1], a.day, MONTHS[b.month - 1], b.day))
+    return "advent-%d" % (week + 1), "%s Week of Advent" % ["First", "Second", "Third", "Fourth"][week], span
+
+
+def month_group(d):
+    return "%d-%02d" % (d.year, d.month), MONTHS[d.month - 1], str(d.year)
+
+
+def season_items(season, items, events_doc, now):
+    """A season's own events plus our Simbang Gabi nights, soonest first."""
+    sg = events_doc.get("simbangGabi") or {}
+    extra = simbang_entries(sg, now) if sg.get("season") == season["id"] else []
+    return sorted(items + extra, key=lambda ev: next_session(ev, now)[0])
+
+
+def render_day_ribbon(items, now):
+    days = {}
+    for ev in items:
+        for s in ev["sessions"]:
+            end = session_end(s)
+            if end < now:
+                continue
+            d = parse(s["start"])
+            slot = days.setdefault(d.date(), {"first": d, "end": end, "events": []})
+            slot["end"] = max(slot["end"], end)
+            if ev not in slot["events"]:
+                slot["events"].append(ev)
+    chips = []
+    for day in sorted(days):
+        slot = days[day]
+        d = slot["first"]
+        names = "; ".join(ev["title"] for ev in slot["events"])
+        chips.append(
+            '<li data-event-end="%s" data-day="%s"><a href="#%s" aria-label="%s, %s %d: %s">'
+            '<span>%s</span><strong>%d</strong><span>%s</span><i data-n="%d"></i></a></li>'
+            % (e(slot["end"].isoformat()), day.isoformat(), e(slot["events"][0]["id"]), DAYS[d.weekday()], MONTHS[d.month - 1], d.day, e(names),
+               DAYS_ABBR[d.weekday()], d.day, MONTHS_ABBR[d.month - 1], min(len(slot["events"]), 3)))
+    return "\n".join([
+        '  <nav class="dayribbon" data-dayribbon aria-label="Jump to a date">',
+        '    <div class="container dayribbon-inner"><span class="dayribbon-label" aria-hidden="true">Jump to</span><ol>%s</ol></div>' % "".join(chips),
+        "  </nav>",
+    ])
+
+
+def render_season(season, items, year, now, events_doc):
+    """A season as a day-by-day timeline: date on the spine, details on one side, picture on the other."""
+    items = season_items(season, items, events_doc, now)
+    grouper = advent_group if season.get("grouping") == "advent" else month_group
+    rows, last_group = [], None
+    for ev in items:
+        start = next_session(ev, now)[0]
+        key, label, span = grouper(start.date())
+        if key != last_group:
+            last_group = key
+            rows.append('<li class="tl-group" data-tl-group><p><strong>%s</strong><span>%s</span></p></li>' % (e(label), e(span)))
+        date_label, time_label, iso, _ = when(ev, year)
+        dates = ""
+        if ev.get("listDates"):
+            chips = []
+            for s in ev["sessions"]:
+                if session_end(s) < now:
+                    continue
+                d = parse(s["start"])
+                chips.append('<li data-event-end="%s"><time datetime="%s">%s, %s %d</time></li>'
+                             % (e(session_end(s).isoformat()), e(d.isoformat()), DAYS_ABBR[d.weekday()], MONTHS_ABBR[d.month - 1], d.day))
+            dates = '      <ul class="session-dates" aria-label="Dates">%s</ul>' % "".join(chips)
+            when_html = e(date_label)
+        else:
+            when_html = time_html(date_label, iso)
+        action = event_actions(ev)
+        rows.append("\n".join(p for p in [
+            '<li class="tl-item" id="%s" data-tone="%s" data-day="%s"%s%s>'
+            % (e(ev["id"]), tone_of(ev, now), start.date().isoformat(), end_attr(ev), sessions_attr(ev, now)),
+            '  <div class="tl-node">%s</div>' % date_tile(ev),
+            '  <article class="tl-card">',
+            '    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">%s</span></p>' % e(ev["category"]),
+            '    <h3>%s</h3>' % e(ev["title"]),
+            '    <p class="season-when">%s &middot; %s</p>' % (when_html, e(time_label)),
+            '    <p class="season-where">%s</p>' % e(ev["location"]),
+            dates,
+            '    <p class="season-desc">%s</p>' % e(ev["description"]) if ev.get("description") else "",
+            "    " + action if action else "",
+            "  </article>",
+            '  <div class="tl-media">%s</div>' % media(ev, "tl-pic"),
+            "</li>",
+        ] if p))
+    sid = e(season["id"])
+    return "\n".join(p for p in [
+        '<section class="tl-sec" id="%s" aria-labelledby="%s-title" data-event-section>' % (sid, sid),
+        '  <div class="container tl-head" data-fx="rise">',
+        '    <p class="overline">%s</p>' % e(season["overline"]),
+        '    <h2 class="h-xl" id="%s-title">The season, <em>day by day.</em></h2>' % sid,
+        '    <p class="copy">%s</p>' % e(season["intro"]) if season.get("intro") else "",
+        "  </div>",
+        render_day_ribbon(items, now),
+        '  <div class="container">',
+        '    <ol class="tl" data-section-list data-timeline>',
+        '      <li class="tl-fill" data-tl-group aria-hidden="true"><span data-tl-fill></span></li>',
+        "\n".join(rows),
+        "    </ol>",
+        "  </div>",
+        "</section>",
+    ] if p)
+
+
+def events_page_parts(events, events_doc):
+    seasons = [(s, [ev for ev in events if ev.get("season") == s["id"] and not ev.get("recurrence")])
+               for s in events_doc.get("seasons", [])]
+    seasons = [(s, items) for s, items in seasons if items]
+    season_ids = {s["id"] for s, _ in seasons}
+    dated = [ev for ev in events if not ev.get("recurrence") and ev.get("season") not in season_ids]
     recurring = [ev for ev in events if ev.get("recurrence")]
+    return seasons, dated, recurring
+
+
+def events_jump(events, events_doc, now):
+    seasons, dated, recurring = events_page_parts(events, events_doc)
+    links = [("#%s" % s["id"], s["overline"]) for s, _ in seasons]
+    if events_doc.get("simbangGabi") and render_simbang_gabi(events_doc["simbangGabi"], now):
+        links.append(("#simbang-gabi", "Simbang Gabi"))
+    if dated:
+        links.append(("#looking-ahead", "Looking ahead"))
+    if recurring:
+        links.append(("#regular-gatherings", "Regular gatherings"))
+    if not links:
+        return ""
+    return ('          <nav class="jump-links" aria-label="On this page" data-jump>\n%s\n          </nav>'
+            % "\n".join('            <a href="%s">%s</a>' % (e(h), e(t)) for h, t in links))
+
+
+def render_events_hero(events, events_doc, now, parish):
+    """While Advent and Christmas events remain, the page opens on the season: wreath, countdown, night sky.
+    The rest of the year it opens on the plain Events hero."""
+    seasons, _, _ = events_page_parts(events, events_doc)
+    jump = events_jump(events, events_doc, now)
+    advent = next((s for s, _ in seasons if s.get("grouping") == "advent"), None)
+    directions = ('<a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">Get directions%s</a>'
+                  % (e(parish["directionsUrl"]), NEW_TAB))
+    if not advent:
+        return "\n".join(p for p in [
+            '    <section class="page-hero" aria-labelledby="page-title">',
+            '      <div class="container page-hero-grid">',
+            '        <div class="page-hero-copy">',
+            '          <p class="overline">Events</p>',
+            '          <h1 id="page-title">Come for an event. <em>Leave knowing someone.</em></h1>',
+            '          <p class="lede">Upcoming Masses, holy days, and parish gatherings at St. Matthias, plus the regular gatherings that happen every week and every month.</p>',
+            '          <div class="btn-row">%s</div>' % directions,
+            jump,
+            "        </div>",
+            '        <img class="page-hero-media media-ph ph-moss" data-image-slot="events-hero" src="/%s/events-hero-960.webp" width="960" height="1200" alt="" decoding="async" fetchpriority="high">' % PHOTO_DIR,
+            "      </div>",
+            "    </section>",
+        ] if p)
+    local = now.astimezone(timezone(timedelta(hours=-8)))
+    year = advent_year(local.date())
+    sundays = advent_sundays(year)
+    eve = datetime(year, 12, 24, 16, 0, tzinfo=timezone(timedelta(hours=-8)))
+    if now >= eve:
+        lit, caption = 5, "The Christmas Season"
+    else:
+        lit = sum(1 for s in sundays if s <= local.date())
+        caption = "%s Week of Advent" % ["Before the First", "First", "Second", "Third", "Fourth"][lit] if lit else "Advent is coming"
+    # A photo for the season's header, if one has been made: web/events-<season id>-hero-1200.webp
+    hero_file = "%s/events-%s-hero-1200.webp" % (PHOTO_DIR, advent["id"])
+    hero_photo = ""
+    if (ROOT / hero_file).exists():
+        hero_photo = ('          <img class="adv-photo media-ph" data-image-slot="events-%s-hero" src="/%s" width="1200" height="900" '
+                      'alt="" decoding="async" fetchpriority="high">' % (e(advent["id"]), hero_file))
+    words = advent["title"].split(" ")
+    half = max(1, len(words) // 2)
+    title = "%s <em>%s</em>" % (e(" ".join(words[:half])), e(" ".join(words[half:])))
+    return "\n".join(p for p in [
+        '    <section class="adv-hero on-dark" aria-labelledby="page-title">',
+        "      " + SKY,
+        '      <div class="container adv-hero-grid">',
+        '        <div class="adv-hero-copy">',
+        '          <p class="overline" data-fx="rise">Events &middot; %s %d</p>' % (e(advent["overline"]), year),
+        '          <h1 id="page-title" data-fx="rise" style="--d:90ms">%s</h1>' % title,
+        '          <p class="lede" data-fx="rise" style="--d:180ms">%s</p>' % e(advent.get("intro", "")),
+        '          <p class="adv-count" data-fx="rise" style="--d:270ms" data-countdown="%d-12-25T00:00:00-08:00">'
+        '<span class="adv-count-static">Christmas Day is %s, December 25.</span></p>' % (year, DAYS[date(year, 12, 25).weekday()]),
+        '          <div class="btn-row" data-fx="rise" style="--d:340ms"><a class="btn btn-primary" href="#%s">See the schedule</a>%s</div>' % (e(advent["id"]), directions),
+        jump,
+        "        </div>",
+        '        <div class="adv-visual%s" data-fx="zoom" style="--d:200ms">' % (" has-photo" if hero_photo else ""),
+        hero_photo,
+        '          <figure class="wreath" data-wreath data-sundays="%s" data-christmas="%s">'
+        % (",".join(s.isoformat() for s in sundays), eve.isoformat()),
+        "            " + artwork.wreath(lit),
+        '            <figcaption><strong data-wreath-caption>%s</strong><span data-wreath-sub>%s</span></figcaption>'
+        % (e(caption), "The light grows each Sunday until Christmas." if lit < 5 else "Every candle is lit."),
+        "          </figure>",
+        "        </div>",
+        "      </div>",
+        "    </section>",
+    ] if p)
+
+
+def render_events_page(events, events_doc, year, parish, now):
+    seasons, dated, recurring = events_page_parts(events, events_doc)
 
     def item(ev):
         date_label, time_label, iso, _ = when(ev, year)
-        action = ""
-        if ev.get("action"):
-            a = ev["action"]
-            action = '<p class="event-action">%s</p>' % ext_link(a["label"], a["url"], cls="link-arrow")
-        if ev.get("registration"):
-            r = ev["registration"]
-            action += '<p class="event-action">%s</p>' % ext_link(r["label"], r["url"], cls="link-arrow")
+        action = event_actions(ev)
         return "\n".join([
             '<article class="event-item" id="%s"%s>' % (e(ev["id"]), end_attr(ev)),
             "  " + photo("event-item-media media-ph", "event-%s" % ev["id"], "event-%s" % ev["id"], "event"),
@@ -491,19 +1100,27 @@ def render_events_page(events, year, parish):
             "</article>",
         ])
 
-    parts = ['<section class="section" aria-labelledby="coming-up-title">', '<div class="container">',
-             '<div class="section-head"><p class="overline">Coming up</p><h2 class="h-xl" id="coming-up-title">Mark your calendar.</h2></div>',
-             '<div class="event-list" data-event-list>']
+    parts = [render_season(s, items, year, now, events_doc) for s, items in seasons]
+    if events_doc.get("simbangGabi"):
+        parts.append(render_simbang_gabi(events_doc["simbangGabi"], now))
+    others = any(parts)
+    # "Looking ahead" holds every other dated event. With none, it stays hidden while the
+    # sections above have dates, and shows the empty message once they have all passed.
+    parts += ['<section class="section" id="looking-ahead" aria-labelledby="coming-up-title" data-event-section data-events-fallback%s>'
+              % (" hidden" if (not dated and others) else ""),
+              '<div class="container">',
+              '<div class="section-head" data-fx="rise"><p class="overline">Looking ahead</p><h2 class="h-xl" id="coming-up-title">Mark your calendar.</h2></div>',
+              '<div class="event-list" data-section-list data-fx-stagger>']
     parts += [item(ev) for ev in dated]
     parts.append("</div>")
     parts.append('<p class="event-empty" data-events-empty%s>New events are being scheduled. Call the parish office at '
                  '<a href="%s">%s</a> or check back soon.</p>'
-                 % (" hidden" if dated else "", e(parish["phoneHref"]), e(parish["phone"])))
+                 % (" hidden" if (dated or others) else "", e(parish["phoneHref"]), e(parish["phone"])))
     parts += ["</div>", "</section>"]
     if recurring:
-        parts += ['<section class="section section-alt" aria-labelledby="regular-title">', '<div class="container">',
-                  '<div class="section-head"><p class="overline">Every week and every month</p><h2 class="h-xl" id="regular-title">Regular gatherings.</h2></div>',
-                  '<div class="event-list">']
+        parts += ['<section class="section section-alt" id="regular-gatherings" aria-labelledby="regular-title">', '<div class="container">',
+                  '<div class="section-head" data-fx="rise"><p class="overline">Every week and every month</p><h2 class="h-xl" id="regular-title">Regular gatherings.</h2></div>',
+                  '<div class="event-list" data-fx-stagger>']
         parts += [item(ev) for ev in recurring]
         parts += ["</div>", "</div>", "</section>"]
     return "\n".join(p for p in parts if p != "")
@@ -692,7 +1309,7 @@ def render_support_options(giving, parish):
     return "\n".join(out)
 
 
-NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
+NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
                 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 
 
@@ -733,18 +1350,21 @@ def main():
     site, events_doc, giving = load("site.json"), load("events.json"), load("giving.json")
     events = upcoming(events_doc["events"], now)
 
-    hero_html, hero_count = render_hero(events, year)
+    dated, recurring = home_entries(events, events_doc, now)
     shared = {
         "footer": render_footer(site, year),
     }
     regions_by_page = {
         "index.html": {
-            "home-hero": hero_html,
-            "home-hero-count": '<span data-scene-total>%02d</span>' % max(hero_count, 1),
-            "home-upcoming": render_upcoming(events, year),
+            "home-hero": render_stage(dated, year, now, site, render_massbar(site, events, events_doc, now)),
+            "home-rail": render_rail(dated, recurring, year, now),
+            "home-simbang": render_home_simbang(events_doc.get("simbangGabi"), now),
             "home-giving": render_home_giving(giving),
         },
-        "events/index.html": {"events-list": render_events_page(events, year, site["parish"])},
+        "events/index.html": {
+            "events-hero": render_events_hero(events, events_doc, now, site["parish"]),
+            "events-list": render_events_page(events, events_doc, year, site["parish"], now),
+        },
         "support-us/index.html": {
             "support-jump": render_support_jump(giving),
             "support-options": render_support_options(giving, site["parish"]),
@@ -775,8 +1395,11 @@ def main():
         print("All pages are up to date.")
         return 0
     print("Updated: " + (", ".join(stale) if stale else "nothing (already current)"))
-    print("Published events: %d (hero %d). Active giving options: %d."
-          % (len(events), hero_count, len(active_giving(giving))))
+    if MISSING_PHOTOS:
+        print("No photo yet (showing the weekend Mass photo): " + ", ".join(MISSING_PHOTOS)
+              + ". Add %s/event-<id>-960.webp for each." % PHOTO_DIR)
+    print("Published events: %d (hero carousel %d). Active giving options: %d."
+          % (len(events), min(len(dated), STAGE_LIMIT), len(active_giving(giving))))
     return 0
 
 

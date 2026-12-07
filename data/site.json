@@ -1,5 +1,5 @@
 {
-  "_readme": "Shared parish facts and navigation. Edit, then run: python3 scripts/build.py. Only verified facts belong here; unconfirmed items go in docs/needs-parish-confirmation.md. A null value is never shown publicly.",
+  "_readme": "Shared parish facts and navigation. In massTimes, weekday is 0 for Sunday through 6 for Saturday, hour is 0-23 Pacific time, and livestream: true marks the Mass that is streamed (the homepage Next Mass bar shows Live now during it). Edit, then run: python3 scripts/build.py. Only verified facts belong here; unconfirmed items go in docs/needs-parish-confirmation.md. A null value is never shown publicly.",
   "parish": {
     "name": "St. Matthias Catholic Church",
     "shortName": "St. Matthias Parish",
@@ -14,11 +14,14 @@
     "email": "info@stmatthiasparish.org",
     "officeHours": null,
     "massTimes": [
-      { "day": "Saturday", "time": "5:00 p.m." },
-      { "day": "Sunday", "time": "9:45 a.m." }
+      { "day": "Saturday", "time": "5:00 p.m.", "weekday": 6, "hour": 17, "minute": 0 },
+      { "day": "Sunday", "time": "9:45 a.m.", "weekday": 0, "hour": 9, "minute": 45, "livestream": true }
     ],
+    "massLengthMinutes": 60,
     "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=1685+Cordilleras+Road,+Redwood+City,+CA+94062",
     "livestreamUrl": "https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/live",
+    "latestMassUrl": "https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA/streams",
+    "youtubeChannelId": "UCRRy371aMVoldjaDoj8droA",
     "registrationUrl": "https://stmatthias.flocknote.com/",
     "preschoolUrl": "https://stmatthiaspreschool.org/"
   },

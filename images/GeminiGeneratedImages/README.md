@@ -154,3 +154,36 @@ swapped the people. `support-mass-stipend` was left as it is, at the parish's re
 | `images/generated/ministry-care-final.webp` | 1000079758, 1000079757 | ChatGPT, 2026-12-06 |
 | `images/generated/ministry-parish-support-final.webp` | 1000079747, 1000079935, 1000079925, the pair in 1000079754 | Gemini |
 | `images/generated/about-church-exterior-welcome-final.webp` | Deacon Rich Foley, Fr. Roy, Fr. Al at the doors; the arriving families are small, distant figures, mostly seen from behind | Gemini |
+
+### Added 2026-12-06 (late): photos for the events that showed drawings
+
+The redesigned homepage and Events page drew a line-art icon for any event without a photo. The parish does not
+want icons standing in for photos, so these eleven were generated from scratch (portrait references plus, for
+scenes inside St. Matthias, `images/church-interior.jpg`). `scripts/build.py` no longer draws anything in a photo
+slot; an event with no photo borrows the weekend Mass photo and is named when the build finishes.
+
+Made with ChatGPT (Latest, effort High). The parish asked for "Gemini Nova or ChatGPT 6.1 Sol"; neither is offered
+in its accounts, so Gemini 4 Neon and ChatGPT Latest were given the same prompt. ChatGPT kept the likenesses, made
+the couple younger and slimmer as asked and blurred the bystanders; Gemini drew the church more faithfully but
+ignored the younger/slimmer request and left invented strangers sharp.
+
+Rules for this set: nobody appears twice in it; seniors are shown about 15 years younger and heavier people
+slimmer, still recognizable; nobody else is in focus.
+
+| Slot | Portraits used | Scene |
+|---|---|---|
+| `event-advent-evening-of-reflection` | 1000079750, 1000079932 | praying and reading in a pew, Advent candle in front |
+| `event-taize-sung-rosary` | Melanie Dresbach, 1000080363, 1000079924 | rosary by candlelight |
+| `event-leave-the-light-on` | 1000079926 | waiting in a pew outside the reconciliation room |
+| `event-ocia-rite-of-acceptance` | 1000080357 (candidate), 1000080358 (sponsor; second pass made him younger) | signing the forehead with the cross |
+| `event-reconciliation-fr-al` | Fr. Al, 1000079936 (seen from behind) | face-to-face confession |
+| `event-christmas-day-mass` | Warnock, Pat & Liz (1000080390) | sharing a hymnal by the crèche |
+| `event-holy-family` | Kaz, Joseph & Kathleen (1000080389) | at the nativity in the church |
+| `event-epiphany` | 1000079756, 1000079759 (not a couple) | setting the Magi into the nativity |
+| `event-simbang-gabi-st-charles` | 1000079757, 1000079758 (not a couple) | carrying lit parols to church at dusk |
+| `event-simbang-gabi-st-matthias` | Fr. Roy, 1000080359, 1000080355 (not a couple) | bibingka and salabat at the reception |
+| `events-advent-christmas-hero` (4:3, Events page header) | Dwyer, Loren & Evie (1000080388) | lighting the second Advent candle; a second pass swapped a snuffer for a taper |
+
+Web files: `web/event-<id>-960.webp` (960×540) and `web/events-advent-christmas-hero-1200.webp` (1200×900).
+Originals: `Parishioner-Likeness/<slot>.jpg` (1672×941, or 1448×1086 for the header).
+

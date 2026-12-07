@@ -1,6 +1,6 @@
 # Needs Parish Confirmation
 
-Updated: 2026-11-05 (events refreshed)
+Updated: 2026-12-06 (Advent and Christmas schedule and Simbang Gabi added to events)
 Who should answer: the parish office, Fr. Roy Remo, or the staff member named for each area.
 This file is private working documentation. `.vercelignore` keeps `docs/` off the published site.
 
@@ -59,6 +59,29 @@ Source: the parish's public Google Calendar feed ("ST. M FACILITIES CALENDAR," t
 | Welcome Weekend (recurring) | "Second full weekend of each month," after both weekend Masses | From the parish homepage. **The calendar is inconsistent for November 2026:** one Welcome Weekend series excludes Nov 14, a duplicate series includes it, and Donut Sunday is excluded on Nov 8. The site shows only the recurrence, no specific date. Confirm the November and December dates. |
 | Rosary for Peace (recurring) | Thursdays, 10:00 a.m., in the church | From the calendar and the Prayer and Worship page. |
 
+**Added 2026-12-06 from the parish's Advent and Christmas flyer** (11x17, Nov 30). Bethlehem Angels (Dec 13, 9:45 Mass) is left off: cancelled, per Tim Valderrama. The First Sunday of Advent had already passed.
+
+| Event | Date and time | Confirm |
+|---|---|---|
+| Advent Evening of Reflection and Reconciliation | Mon Dec 7, 7:00 p.m., St. Charles, San Carlos | As printed. |
+| Taizé Sung Rosary | Tue Dec 8, 11:00 a.m. | The flyer gives no place (Melanie's Nov 4 proposal said 10:00 a.m. in the hall), so the site says only "St. Matthias Parish." Confirm church or Fr. Lacey Hall. |
+| Leave the Light On | Wednesdays of Advent (Dec 9, 16, 23), 5:30–6:00 p.m., St. Charles | **Dec 16 is also the Simbang Gabi Mass at St. Charles at 5:00 p.m.** Confirm confession still follows that night. |
+| Rite of Acceptance (OCIA) | Sun Dec 13, at the 9:45 a.m. Mass | Location inferred (St. Matthias Church). |
+| Sacrament of Reconciliation with Fr. Al | Sat Dec 19, 4:00–4:30 p.m. | Location inferred. |
+| Christmas Day Mass | Fri Dec 25, 10:00 a.m. | Location inferred. Answers the earlier question about a Christmas Day Mass. |
+| Feast of the Holy Family; Epiphany of the Lord | Dec 26–27; Jan 2–3, 2027 | The flyer gives no times, so the site says "At the weekend Masses." |
+| Simbang Gabi (South San Mateo Deanery) | Nine nights, Dec 15–23 | From the deanery flyer. St. Charles (Wed Dec 16, 5:00 p.m.) and St. Matthias (Thu Dec 17, 7:00 p.m.) are emphasized and tagged "Our sister parish" and "Our parish." Confirm the "sister parish" wording. Directions links are Google Maps searches by church name and city, except St. Matthias (street address). |
+
+### Homepage Mass bar and video player (added 2026-12-06)
+
+| Item | What the site assumes | Confirm |
+|---|---|---|
+| Which Masses are livestreamed | Only the Sunday 9:45 a.m. Mass. The bar says "Live now" and offers "Watch live" from five minutes before it until 60 minutes after it starts. | Are Christmas, Simbang Gabi, or holy-day Masses streamed too? If so, they can be marked. Is 60 minutes the right length? |
+| "Watch the latest Mass" | Plays the newest video on the parish YouTube channel's Live tab (checked 2026-12-06: it played "9:45 AM Mass - December 6th, 2026"). | If anything other than Mass is ever streamed on the channel, it would show up here. |
+| Simbang Gabi on the homepage | Shows the St. Charles night (Dec 16, 5:00 p.m.) and the St. Matthias night (Dec 17, 7:00 p.m.) only, at the parish's request. St. Charles information is otherwise not on the site. | Confirm both times. |
+| Privacy Policy | A paragraph was added about the on-page YouTube player, and the "Last updated" date changed to December 6, 2026. | Approve the wording with the rest of the policy (A5). |
+| Date tiles for recurring gatherings | Welcome Weekend reads "Monthly · 2nd · weekend"; Rosary for Peace reads "Every · Thu · 10 a.m." | Wording only. |
+
 ### Not published (need details or are not public)
 
 - **Holy Week and Easter 2027:** the calendar shows Palm Sunday (Mar 21, 9:45 a.m.), Holy Thursday (Mar 25, 7:00 p.m.), Stations of the Cross (Good Friday, Mar 26, 6:00 p.m.), and **two conflicting Easter Sunday entries** (an 8:00 a.m. "Sunday Mass" and a 10:30 a.m. "Easter Sunday Mass" carrying a Google Meet link). No Easter Vigil entry. Confirm the full Holy Week schedule.
@@ -66,8 +89,8 @@ Source: the parish's public Google Calendar feed ("ST. M FACILITIES CALENDAR," t
 - **Costigan/Kerns Concert,** Feb 21, 2027 (no time or description).
 - **Preschool Christmas Show,** Wed Dec 2, 7:00 p.m., in the church. Public, or for preschool families?
 - **Giving Tree** (unwrapped toys for St. Francis Center): dates pending from St. Francis Center. St. Francis's own Tess' Toy Drive is Dec 18–19, with drop-off Dec 11–17, 9:00 a.m.–1:30 p.m., at 151 Buckingham Ave. Publish the Giving Tree once the parish sets its dates.
-- **Advent Taizé prayer,** proposed by Melanie Dresbach for Tue Dec 8 and Tue Dec 15 at 10:00 a.m. in the hall (email Nov 4). Not yet confirmed.
-- **"Sunday Mass, Bethlehem AD Angels,"** Dec 13. Meaning unclear.
+- **Advent Taizé prayer,** proposed by Melanie Dresbach for Tue Dec 8 and Tue Dec 15 at 10:00 a.m. in the hall (email Nov 4). The Advent flyer confirms only Dec 8, at 11:00 a.m. (published above); Dec 15 is not on it.
+- **"Sunday Mass, Bethlehem AD Angels,"** Dec 13. Cancelled (Tim Valderrama, 2026-12-06); not published.
 - **Training for Eucharistic Ministers and Readers,** Sat Nov 14, 10:00 a.m.–noon (internal ministry training).
 - Excluded by policy (administrative or internal): special collections (Campaign for Human Development Nov 14, St. Vincent de Paul Nov 28, Retirement for Religious Dec 12, Building Fund Dec 19), "Parish Office Closed," staff, council, and committee meetings, funerals, baptisms, and preschool closures.
 
