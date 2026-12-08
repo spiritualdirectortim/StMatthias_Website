@@ -31,11 +31,7 @@
     "ein": null,
     "nonprofitStatus": null
   },
-  "social": [
-    { "label": "Facebook", "url": "https://www.facebook.com/StMatthiasCatholicChurch" },
-    { "label": "YouTube", "url": "https://www.youtube.com/channel/UCRRy371aMVoldjaDoj8droA" },
-    { "label": "Youth ministry on Instagram", "url": "https://www.instagram.com/st_matthias_youth/" }
-  ],
+  "social": [],
   "nav": [
     {
       "id": "about-us",

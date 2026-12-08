@@ -337,6 +337,14 @@ def ext_link(label, href, cls=None):
     return '<a%s href="%s">%s</a>' % (c, e(href), e(label))
 
 
+def footer_name(name):
+    """The parish name in the footer: "St. Matthias" over "Catholic Church"."""
+    first, sep, rest = name.partition(" Catholic ")
+    if not sep:
+        return e(name)
+    return '<span>%s</span> <span>Catholic %s</span>' % (e(first), e(rest))
+
+
 def render_footer(site, year):
     p = site["parish"]
     legal = site.get("legal", {})
@@ -360,19 +368,19 @@ def render_footer(site, year):
     identity_html = ('<p class="footer-legal">%s</p>' % " &middot; ".join(identity)) if identity else \
         "<!-- Legal identity: set legalName, nonprofitStatus, and ein in data/site.json once confirmed. -->"
 
-    return "\n".join([
+    return "\n".join(line for line in [
         '<footer class="site-footer on-dark">',
         '  <div class="container">',
         '    <div class="footer-grid">',
         '      <div class="footer-brand">',
         '        <img class="footer-badge" src="%s-256.webp" srcset="%s-256.webp 1x, %s-512.webp 2x" width="256" height="256" alt="St. Matthias Parish logo" loading="lazy">' % (LOGO, LOGO, LOGO),
-        "        <div>",
+        '        <div class="footer-brand-name">',
         '          <h2>Contact</h2>',
-        "          <strong>%s</strong>" % e(p["name"]),
-        "          <address>%s<br>%s, %s %s<br>" % (e(p["street"]), e(p["city"]), e(p["region"]), e(p["postalCode"])),
-        '            <a href="%s">%s</a><br>' % (e(p["phoneHref"]), e(p["phone"])),
-        '            <a href="mailto:%s">%s</a>%s</address>' % (e(p["email"]), e(p["email"]), hours),
+        "          <strong>%s</strong>" % footer_name(p["name"]),
         "        </div>",
+        "        <address>%s<br>%s, %s %s<br>" % (e(p["street"]), e(p["city"]), e(p["region"]), e(p["postalCode"])),
+        '          <a href="%s">%s</a><br>' % (e(p["phoneHref"]), e(p["phone"])),
+        '          <a href="mailto:%s">%s</a>%s</address>' % (e(p["email"]), e(p["email"]), hours),
         "      </div>",
         "      <div>",
         "        <h2>Mass</h2>",
@@ -396,11 +404,11 @@ def render_footer(site, year):
         "        <p>&copy; %d %s &middot; %s</p>" % (year, e(p["shortName"]), e(p["archdiocese"])),
         "        " + identity_html,
         "      </div>",
-        '      <p class="footer-social">%s</p>' % social,
+        ('      <p class="footer-social">%s</p>' % social) if social else None,
         "    </div>",
         "  </div>",
         "</footer>",
-    ])
+    ] if line is not None)
 
 
 # ---------------------------------------------------------------- events

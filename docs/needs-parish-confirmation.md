@@ -114,7 +114,7 @@ Source: the parish's public Google Calendar feed ("ST. M FACILITIES CALENDAR," t
 - **Registration destination:** the site uses Flocknote (https://stmatthias.flocknote.com/), the registration link already used by the concept site. The current parish site also has a PDS "Household Registration Form" at `/parish-registration/`, and its homepage presents Flocknote as the newsletter. Which is the official way to register? If both, which should the button use?
 - **Parking and accessibility:** nothing is published anywhere. Add to the New Here? FAQ once confirmed (where to park, step-free entrance, accessible restroom, hearing assistance, seating).
 - Mailing address: Vanco lists ZIP+4 94062-3209. Use it anywhere?
-- Social channels kept: Facebook, YouTube, and the youth ministry Instagram. Removed: Pinterest (smff2013) and @Pontifex. Is there a parish-wide Instagram?
+- Social channels: none linked. Facebook, YouTube, and the youth ministry Instagram were removed from the footer, the Faith Formation youth section, the homepage structured data, and the Privacy Policy on 2026-12-07 at the parish's request (Pinterest smff2013 and @Pontifex were removed earlier). The YouTube channel is still used for the Mass livestream and video player.
 
 ---
 

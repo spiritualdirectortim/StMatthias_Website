@@ -43,7 +43,7 @@ Desktop (1200 px and wider): logo (Home) · About Us ▾ · Sacraments ▾ · Fa
 5. **Join us this Sunday** shows Saturday 5:00 p.m. and Sunday 9:45 a.m., the address with directions, Watch Mass Online, Register with the Parish, and a "New here?" link to `/about-us/#faq`. On screens 768 px and wider the five mission photos fly down from the mission section and land in a row above the heading (`.sunday-photos`). Its row of five photos lifts off as you scroll and flies into the side margins of the mission section below (reordered 2026-12-07).
 6. **A life shared in Christ** shows the parish mission statement (word-by-word light-up kept; photos stay in the side margins), supporting copy, and links to About Us, Sacraments, and Faith Formation.
 7. **Support St. Matthias** ("Help our parish worship, form, serve, and welcome.") is the giving carousel from `data/giving.json`, unchanged.
-8. **Footer** has four groups: Contact, Mass, Explore, and Take Action. Below them: copyright, an empty legal-identity slot (filled from `data/site.json → legal`), and verified social links.
+8. **Footer** has four groups: Contact, Mass, Explore, and Take Action. The Contact group shows the logo beside "St. Matthias" over "Catholic Church", with the bottom of the logo's steps on the line of "Catholic Church" (the same on every page). Below the groups: copyright and an empty legal-identity slot (filled from `data/site.json → legal`). No social links (Facebook, YouTube, and the youth ministry Instagram were removed 2026-12-07); `data/site.json → social` is empty, and adding entries there brings the row back.
 
 Removed in this reorder: the Support St. Matthias card that sat in the old hero, and the five-card "Upcoming at St. Matthias" grid (the rail replaces it).
 
