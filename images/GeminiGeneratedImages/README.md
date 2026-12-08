@@ -138,7 +138,7 @@ swapped the people. `support-mass-stipend` was left as it is, at the parish's re
 | `event-mary-mother-of-god` | Allen, Bob & Lynda (1000080385), as grandparents with the newborn | ChatGPT, 2026-12-06 |
 | `event-ash-wednesday` | 1000079930 | Gemini |
 | `support-regular-collection` | 1000080334 (the usher, shown about 20 years younger and slimmer, at the parish's request), the Schorr family, Bill, Mary and Tim (1000079965), in the pew; a new scene, set in a church modeled on St. Matthias | ChatGPT, GPT-6 Pro (for a more natural, less AI look), 2026-12-06; the usher's big grin was then softened to a slight smile with GPT-6.2 |
-| `support-roofing-fund` | 1000079752, 1000079755 | Gemini |
+| `support-roofing-fund` | the two young men in 1000079755 on the roof; 20261207_160538 holding the ladder (he replaced the mother from 1000079752 on 2026-12-08, at the parish's request) | Gemini; the ladder figure recast with ChatGPT (GPT-6), 2026-12-08, with a second "one change only" pass to turn his face toward the camera and match his round face |
 | `support-annual-appeal` | 1000079928 (the father with the newborn; earlier 1000080360, then 1000079931, before the parish chose 1000079928) | ChatGPT, 2026-12-06 |
 | `support-building-fund` | 1000079747, 1000079748, 1000079759 | Gemini |
 | `support-st-vincent-de-paul` | 1000079751, 1000079925, 1000080334 (at the door) | ChatGPT, 2026-12-06 |
