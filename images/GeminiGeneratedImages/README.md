@@ -160,7 +160,7 @@ swapped the people. `support-mass-stipend` was left as it is, at the parish's re
 | `sacrament-eucharist` | Boram, Dan & Ann (1000080386), as grandparents | ChatGPT, 2026-12-06 |
 | `sacrament-confirmation` | Brady (school portrait) with his father Colton | Gemini |
 | `sacrament-marriage` | Tim & Shine Valderrama | ChatGPT; faces redone for accuracy 2026-12-07 (GPT-6 Pro, two passes; the frame is now a little tighter on the couple) |
-| `sacrament-anointing` | 1000079929, Fr. Al, 1000079939 (the patient) | ChatGPT, 2026-12-06 |
+| `sacrament-anointing` | 1000079929 (beside the bed), Fr. Al; the patient is a fictional young Black woman in her late 20s, not from `Portraits/` (on 2026-12-08 the parish asked for her in place of 1000079939) | ChatGPT, 2026-12-06; patient replaced with ChatGPT (GPT-6), 2026-12-08 |
 | `sacrament-holy-orders` | Fr. Roy (`FrRoy-headshot-1-150x150.jpg`) shaking Tim's hand, with Shine beside Tim, outside St. Matthias after Mass (`sacrament-holy-orders.png`) | ChatGPT, GPT-6 Pro, 2026-12-07. Made from scratch at the parish's request after head-size edits went too far each way. The church behind them is the real St. Matthias exterior, from `images/references/st-matthias-street-view.jpg` (the earlier version showed an invented gothic stone church) |
 | `events-weekend-mass` | 1000079754, 1000079758, 1000079925, 1000079927, 1000079939 | ChatGPT |
 | `formation-children-families` | 1000079747, 1000079759, 1000079938, Kaz, Joseph & Kathleen (1000080389) reading the picture book, shown about 15 years younger | ChatGPT, 2026-12-06; later that day 1000079747's eyes were fixed and 1000079938 got her missing leg back (GPT-6 Pro); on 2026-12-07 the Kazes replaced the Rolandellis, who withdrew (GPT-6.2, High) |
