@@ -143,37 +143,37 @@
       "permanent": true
     },
     {
-      "source": "/our-parish/:path*",
+      "source": "/our-parish/(.*)",
       "destination": "/about-us/",
       "permanent": true
     },
     {
-      "source": "/calendar/:path*",
+      "source": "/calendar/(.*)",
       "destination": "/events/",
       "permanent": true
     },
     {
-      "source": "/about-the-preschool/:path*",
+      "source": "/about-the-preschool/(.*)",
       "destination": "https://stmatthiaspreschool.org/",
       "permanent": true
     },
     {
-      "source": "/sacraments/:path+",
+      "source": "/sacraments/(.+)",
       "destination": "/sacraments/",
       "permanent": true
     },
     {
-      "source": "/faith-formation/:path+",
+      "source": "/faith-formation/(.+)",
       "destination": "/faith-formation/",
       "permanent": true
     },
     {
-      "source": "/ministries/:path+",
+      "source": "/ministries/(.+)",
       "destination": "/ministries/",
       "permanent": true
     },
     {
-      "source": "/support-us/:path+",
+      "source": "/support-us/(.+)",
       "destination": "/support-us/",
       "permanent": true
     }
