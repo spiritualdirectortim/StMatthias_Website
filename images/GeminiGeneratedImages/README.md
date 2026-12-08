@@ -165,7 +165,7 @@ swapped the people. `support-mass-stipend` was left as it is, at the parish's re
 | `events-weekend-mass` | 1000079754, 1000079758, 1000079925, 1000079927, 1000079939 | ChatGPT |
 | `formation-children-families` | 1000079747, 1000079759, 1000079938, Kaz, Joseph & Kathleen (1000080389) reading the picture book, shown about 15 years younger | ChatGPT, 2026-12-06; later that day 1000079747's eyes were fixed and 1000079938 got her missing leg back (GPT-6 Pro); on 2026-12-07 the Kazes replaced the Rolandellis, who withdrew (GPT-6.2, High) |
 | `formation-youth` | 1000079747, 1000079755, 1000079925, 1000079935, Brady | ChatGPT; 1000079925's eyes fixed 2026-12-06 |
-| `formation-adults` | 1000079926, 1000079932, Warnock, Pat & Liz (1000080390), 1000080362, 1000080391 | ChatGPT, 2026-12-06 |
+| `formation-adults` | 1000079926; second from left, a parishioner from a photo the parish supplied on 2026-12-08 (blonde, patterned fleece; not yet in `Portraits/`), shown about 15 years younger, in place of 1000079932; Warnock, Pat & Liz (1000080390), 1000080362, 1000080391 | ChatGPT, 2026-12-06; second-from-left woman replaced with ChatGPT (GPT-6), 2026-12-08 |
 | `formation-becoming-catholic` | 1000079937, Jeri | ChatGPT |
 | `ministry-welcome` | 1000079748, 1000079927 (greeter), Allen, Bob & Lynda (1000080385) | ChatGPT, 2026-12-06 |
 | `ministry-service` | 1000079751, 1000079930 | ChatGPT |
