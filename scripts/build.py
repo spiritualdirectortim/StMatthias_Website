@@ -10,6 +10,7 @@ Sources (edit these, never the generated HTML):
     data/site.json     parish facts, navigation, footer
     data/events.json   every event on the site
     data/giving.json   every giving option on the site
+    data/image-alt.json   alt text for every photo
 
 Usage:
     python3 scripts/build.py           rewrite the pages
@@ -43,6 +44,7 @@ PAGES = {
     "events/index.html": "events",
     "support-us/index.html": "support-us",
     "privacy/index.html": None,
+    "404.html": None,   # shown for any address that does not exist; kept out of search results
 }
 
 CHEVRON = (
@@ -63,11 +65,20 @@ def e(text):
 # A slot with no matching file keeps its solid-colour placeholder.
 PHOTO_DIR = "images/GeminiGeneratedImages/web"
 FALLBACK_PHOTO = "events-weekend-mass-1200.webp"   # stands in for an event that has no photo yet
+FALLBACK_NAME = "events-weekend-mass"
 PHOTO_SIZES = {          # file widths available per kind, and their height at the largest width
     "hero": ([1200, 2400], 1340),
     "event": ([960], 540),
     "giving": ([800], 600),
 }
+
+
+ALT = {}   # photo name (file name without its width) -> alt text, from data/image-alt.json
+
+
+def alt(name):
+    """The alt text for a photo, ready for an attribute ("" if none has been written yet)."""
+    return e(ALT.get(name, ""))
 
 
 def photo(cls, slot, name, kind, sizes="100vw", eager=False):
@@ -80,8 +91,8 @@ def photo(cls, slot, name, kind, sizes="100vw", eager=False):
     if len(files) > 1:
         srcset = ' srcset="%s" sizes="%s"' % (", ".join("/%s %dw" % (f, w) for w, f in files), sizes)
     loading = ' fetchpriority="high"' if eager else ' loading="lazy"'
-    return ('<img class="%s" data-image-slot="%s" src="/%s"%s width="%d" height="%d" alt="" decoding="async"%s>'
-            % (cls, e(slot), files[-1][1], srcset, files[-1][0], height, loading))
+    return ('<img class="%s" data-image-slot="%s" src="/%s"%s width="%d" height="%d" alt="%s" decoding="async"%s>'
+            % (cls, e(slot), files[-1][1], srcset, files[-1][0], height, alt(name), loading))
 
 
 def load(name):
@@ -500,8 +511,8 @@ def media(ev, cls, eager=False):
         return photo(cls + " media-ph", "event-%s" % ev["id"], "event-%s" % ev["id"], "event", eager=eager)
     if ev["id"] not in MISSING_PHOTOS:
         MISSING_PHOTOS.append(ev["id"])
-    return ('<img class="%s media-ph" data-image-slot="event-%s" src="/%s/%s" width="1200" height="900" alt="" decoding="async"%s>'
-            % (cls, e(ev["id"]), PHOTO_DIR, FALLBACK_PHOTO, ' fetchpriority="high"' if eager else ' loading="lazy"'))
+    return ('<img class="%s media-ph" data-image-slot="event-%s" src="/%s/%s" width="1200" height="900" alt="%s" decoding="async"%s>'
+            % (cls, e(ev["id"]), PHOTO_DIR, FALLBACK_PHOTO, alt(FALLBACK_NAME), ' fetchpriority="high"' if eager else ' loading="lazy"'))
 
 
 def date_badge(ev):
@@ -688,7 +699,7 @@ def render_stage(dated, year, now, site, massbar):
         '      <p class="stage-desc">New events are added regularly. Until then, come pray with us this weekend.</p>',
         '      <div class="btn-row"><a class="btn btn-primary" href="/events/">See the calendar</a></div>',
         "    </div>",
-        '    <div class="stage-card" data-tilt><div class="stage-card-inner">%s</div></div>' % ('<img class="stage-media media-ph" data-image-slot="featured-event-fallback" src="/%s/%s" width="1200" height="900" alt="" decoding="async" loading="lazy">' % (PHOTO_DIR, FALLBACK_PHOTO)),
+        '    <div class="stage-card" data-tilt><div class="stage-card-inner">%s</div></div>' % ('<img class="stage-media media-ph" data-image-slot="featured-event-fallback" src="/%s/%s" width="1200" height="900" alt="%s" decoding="async" loading="lazy">' % (PHOTO_DIR, FALLBACK_PHOTO, alt(FALLBACK_NAME))),
         "  </div>",
         "</article>",
     ]))
@@ -796,8 +807,8 @@ def simbang_photos(sg):
             continue
         name = "event-simbang-gabi-%s-960.webp" % slug(re.sub(r"\s+Church$", "", night["church"]))
         if (ROOT / PHOTO_DIR / name).exists():
-            shots.append('<img class="sgh-photo media-ph" data-image-slot="%s" src="/%s/%s" width="960" height="540" alt="" decoding="async" loading="lazy">'
-                         % (e(name[:-9]), PHOTO_DIR, name))
+            shots.append('<img class="sgh-photo media-ph" data-image-slot="%s" src="/%s/%s" width="960" height="540" alt="%s" decoding="async" loading="lazy">'
+                         % (e(name[:-9]), PHOTO_DIR, name, alt(name[:-9])))
     if not shots:
         return ""
     return '    <div class="sgh-photos" data-fx="zoom" aria-hidden="true">%s</div>' % "".join(shots[:2])
@@ -1064,7 +1075,7 @@ def render_events_hero(events, events_doc, now, parish):
             '          <div class="btn-row">%s</div>' % directions,
             jump,
             "        </div>",
-            '        <img class="page-hero-media media-ph ph-moss" data-image-slot="events-hero" src="/%s/events-hero-960.webp" width="960" height="1200" alt="" decoding="async" fetchpriority="high">' % PHOTO_DIR,
+            '        <img class="page-hero-media media-ph ph-moss" data-image-slot="events-hero" src="/%s/events-hero-960.webp" width="960" height="1200" alt="%s" decoding="async" fetchpriority="high">' % (PHOTO_DIR, alt("events-hero")),
             "      </div>",
             "    </section>",
         ] if p)
@@ -1082,7 +1093,7 @@ def render_events_hero(events, events_doc, now, parish):
     hero_photo = ""
     if (ROOT / hero_file).exists():
         hero_photo = ('          <img class="adv-photo media-ph" data-image-slot="events-%s-hero" src="/%s" width="1200" height="900" '
-                      'alt="" decoding="async" fetchpriority="high">' % (e(advent["id"]), hero_file))
+                      'alt="%s" decoding="async" fetchpriority="high">' % (e(advent["id"]), hero_file, alt("events-%s-hero" % advent["id"])))
     words = advent["title"].split(" ")
     half = max(1, len(words) // 2)
     title = "%s <em>%s</em>" % (e(" ".join(words[:half])), e(" ".join(words[half:])))
@@ -1362,6 +1373,128 @@ def render_legal(site):
     return "\n".join(rows)
 
 
+# ---------------------------------------------------------------- structured data (schema.org)
+
+def jsonld(data):
+    """One <script type="application/ld+json"> block for the page head."""
+    text = json.dumps(data, indent=2, ensure_ascii=False).replace("</", "<\\/")
+    return '<script type="application/ld+json">\n%s\n</script>' % text
+
+
+def site_url(site, path="/"):
+    return site["seo"]["siteUrl"] + path
+
+
+def postal_address(p):
+    return {"@type": "PostalAddress", "streetAddress": p["street"], "addressLocality": p["city"],
+            "addressRegion": p["region"], "postalCode": p["postalCode"], "addressCountry": "US"}
+
+
+def church_schema(site):
+    """The parish itself: who we are, where, how to reach us, and when Mass is."""
+    p, seo = site["parish"], site["seo"]
+    digits = re.sub(r"\D", "", p["phoneHref"])
+    masses = " and ".join("%s %s" % (m["day"], m["time"]) for m in p["massTimes"])
+    node = {
+        "@type": "CatholicChurch",
+        "@id": site_url(site, "/#church"),
+        "name": p["name"],
+        "alternateName": p["shortName"],
+        "description": "%s Weekend Mass: %s" % (seo["description"], masses if masses.endswith(".") else masses + "."),
+        "url": site_url(site),
+        "telephone": "+%s-%s-%s-%s" % (digits[:-10], digits[-10:-7], digits[-7:-4], digits[-4:]),
+        "email": p["email"],
+        "address": postal_address(p),
+        "geo": {"@type": "GeoCoordinates", "latitude": seo["latitude"], "longitude": seo["longitude"]},
+        "hasMap": p["directionsUrl"],
+        "image": site_url(site, seo["image"]),
+        "logo": site_url(site, seo["logo"]),
+        "areaServed": seo["areaServed"],
+        "parentOrganization": {"@type": "Organization", "name": p["archdiocese"]},
+    }
+    if p.get("youtubeChannelId"):
+        node["sameAs"] = ["https://www.youtube.com/channel/%s" % p["youtubeChannelId"]]
+    return node
+
+
+def breadcrumb_schema(site, label, path):
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": site_url(site)},
+            {"@type": "ListItem", "position": 2, "name": label, "item": site_url(site, path)},
+        ],
+    }
+
+
+def event_place(ev, site):
+    """Where an event is. Anything at the church or Fr. Lacey Hall gets the parish address;
+    another place is written 'Name, town' (or 'Name, street, town') in events.json."""
+    p, loc = site["parish"], ev["location"]
+    if "Matthias" in loc or "Lacey" in loc:
+        return {"@type": "Place", "name": loc, "address": postal_address(p)}
+    name, _, rest = loc.partition(",")
+    place = {"@type": "Place", "name": name.strip()}
+    if rest.strip():
+        place["address"] = "%s, %s" % (rest.strip(), p["region"])
+    return place
+
+
+def events_schema(events, events_doc, site, now):
+    """One Event per date still to come, for every dated event and our Simbang Gabi nights."""
+    church = {"@type": "CatholicChurch", "@id": site_url(site, "/#church"), "name": site["parish"]["name"],
+              "url": site_url(site)}
+    dated = [ev for ev in events if not ev.get("recurrence")] + simbang_entries(events_doc.get("simbangGabi"), now)
+    out = []
+    for ev in dated:
+        for s in ev["sessions"]:
+            if session_until(s) <= now:
+                continue
+            node = {
+                "@type": "Event",
+                "name": ev["title"],
+                "description": ev["description"],
+                "startDate": s["start"],
+                "endDate": session_end(s).isoformat(),
+                "eventStatus": "https://schema.org/EventScheduled",
+                "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+                "location": event_place(ev, site),
+                "organizer": church,
+                "url": site_url(site, entry_href(ev)),
+            }
+            if (ROOT / PHOTO_DIR / ("event-%s-960.webp" % ev["id"])).exists():
+                node["image"] = site_url(site, "/%s/event-%s-960.webp" % (PHOTO_DIR, ev["id"]))
+            out.append(node)
+    out.sort(key=lambda n: n["startDate"])
+    return out
+
+
+PAGE_PATHS = {rel: "/" + rel[:-len("index.html")] for rel in PAGES if rel.endswith("index.html")}
+
+
+def page_label(site, rel):
+    for item in site["nav"]:
+        if item["href"] == PAGE_PATHS[rel]:
+            return item["label"]
+    for item in site["footer"]["takeAction"]:
+        if item["href"] == PAGE_PATHS[rel]:
+            return item["label"]
+    raise SystemExit("%s: no navigation or footer label for its breadcrumb" % rel)
+
+
+def render_schema(site, rel, events, events_doc, now):
+    if rel == "index.html":
+        graph = [church_schema(site),
+                 {"@type": "WebSite", "@id": site_url(site, "/#website"), "url": site_url(site),
+                  "name": site["parish"]["name"], "alternateName": site["parish"]["shortName"],
+                  "publisher": {"@id": site_url(site, "/#church")}}]
+    else:
+        graph = [breadcrumb_schema(site, page_label(site, rel), PAGE_PATHS[rel])]
+        if rel == "events/index.html":
+            graph += events_schema(events, events_doc, site, now)
+    return jsonld({"@context": "https://schema.org", "@graph": graph})
+
+
 # ---------------------------------------------------------------- main
 
 def replace_region(text, name, content, path):
@@ -1383,6 +1516,7 @@ def main():
     year = now.astimezone(timezone(timedelta(hours=-8))).year
 
     site, events_doc, giving = load("site.json"), load("events.json"), load("giving.json")
+    ALT.update(load("image-alt.json")["alt"])
     events = upcoming(events_doc["events"], now)
 
     dated, recurring = home_entries(events, events_doc, now)
@@ -1414,6 +1548,8 @@ def main():
             raise SystemExit("missing page: %s" % rel)
         original = path.read_text(encoding="utf-8")
         text = replace_region(original, "header", render_header(site, giving, current), rel)
+        if rel in PAGE_PATHS:
+            text = replace_region(text, "schema", render_schema(site, rel, events, events_doc, now), rel)
         for name, content in shared.items():
             text = replace_region(text, name, content, rel)
         for name, content in regions_by_page.get(rel, {}).items():

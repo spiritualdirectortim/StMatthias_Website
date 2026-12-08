@@ -1,7 +1,7 @@
 # St. Matthias Parish Website: Architecture and Maintenance
 
 Updated: 2026-11-04
-Status: development preview at https://stmatthiaswebsite.vercel.app/ (not the parish domain; not deployed from this revision).
+Status: live at https://www.stmatthiasparish.org/ (Vercel). https://stmatthiaswebsite.vercel.app/ serves the same files and is marked noindex in `vercel.json`.
 Replaces the September 2026 homepage concept notes (see git history for `docs/homepage-redesign.md`).
 Open questions and unconfirmed facts: `docs/needs-parish-confirmation.md`.
 
@@ -116,7 +116,7 @@ Then open http://localhost:8787/. Every route is a folder with an `index.html`, 
 - The video player is a native `<dialog>`: focus is trapped, Escape closes it, focus returns to the button, and closing it stops the video.
 - External links open in a new tab with `rel="noopener"` and a visually hidden "(opens in a new tab)".
 - `prefers-reduced-motion` keeps the existing static fallbacks. Under it the carousel does not advance, the rail does not pin, the stars and candles hold still, and nothing is hidden waiting for a scroll. Nothing is hidden without JavaScript either: reveal styles apply only after `js/season.js` adds `fx-on` to `<html>`.
-- No framework and no new dependencies. Fonts load from Google Fonts. No analytics, cookies, ads, or affiliate links. The Mass video loads from `youtube-nocookie.com` only when a visitor opens the player.
+- No framework and no new dependencies. Fonts are served from the site itself (`fonts/`, declared in `css/tokens.css`). No analytics, cookies, ads, or affiliate links. The Mass video loads from `youtube-nocookie.com` only when a visitor opens the player.
 - `[hidden]` is forced to `display: none` so data-driven cards held in reserve stay hidden.
 
 ## 8. Content decisions
@@ -151,3 +151,18 @@ Reviewed against https://support.google.com/nonprofits/answer/1657899.
 - Scripts: `js/nav.js` (header, dropdowns, drawer), `js/motion.js` (existing motion, adapted), `js/events.js` (expiry of past events)
 - Data and tooling: `data/*.json`, `scripts/build.py`
 - Deployment: `.vercelignore` keeps `docs/`, `data/`, `scripts/`, `.claude/`, and `videos/` off the public site
+
+---
+
+## Search engines (added 2026-12-08)
+
+| Piece | Where | Notes |
+|---|---|---|
+| Redirects from the old WordPress addresses, trailing-slash rule, caching, noindex on the `vercel.app` address | `vercel.json` | Old sections (`/our-parish/…`, `/calendar/…`, old sub-pages of `/sacraments/` and so on) go to the page that now covers them. Old weekly posts and bulletins have no equivalent and return the 404 page. |
+| `robots.txt`, `sitemap.xml` | site root | Add a `<url>` line to the sitemap when a page is added. |
+| Canonical address, sharing (Open Graph) tags, title, description | each page's `<head>`, written by hand | Titles stay under 60 characters and descriptions under 155. Sharing images are `images/share/<page>-1200x630.jpg`. The Events title and sharing image are seasonal: change them when Advent and Christmas end. |
+| Structured data (schema.org) | `<!-- build:schema -->` in each page's `<head>`, written by `scripts/build.py` | Homepage: the parish (from `data/site.json`, `parish` and `seo`). Events page: one Event per upcoming date (from `data/events.json`). Other pages: breadcrumb. |
+| Alt text | `data/image-alt.json` for photos the build places; the `alt` attribute for photos written in the page | See that file's `_readme`. Background copies of a photo keep `alt=""` on purpose. |
+| Fonts | `fonts/`, declared at the top of `css/tokens.css` | The same files Google Fonts served, so nothing loads from Google. |
+| Not-found page | `404.html` | Built like the other pages (header and footer), `noindex`. |
+

@@ -25,6 +25,16 @@
     "registrationUrl": "https://stmatthias.flocknote.com/",
     "preschoolUrl": "https://stmatthiaspreschool.org/"
   },
+  "seo": {
+    "_readme": "For search engines: the structured data (schema.org) in each page, built by scripts/build.py. siteUrl is the one public address of the site, with no trailing slash. latitude and longitude are the church on the map.",
+    "siteUrl": "https://www.stmatthiasparish.org",
+    "description": "A Roman Catholic community in the Archdiocese of San Francisco striving to respond to the call of Jesus through worship and sacraments, faith formation, service, and social opportunities.",
+    "latitude": 37.4745,
+    "longitude": -122.2607,
+    "areaServed": ["Emerald Hills", "Redwood City", "San Mateo County"],
+    "image": "/images/share/about-us-1200x630.jpg",
+    "logo": "/images/logo/st-matthias-logo-512.png"
+  },
   "legal": {
     "_readme": "Fill in only with values confirmed by the parish office or the Archdiocese. Leave null to hide.",
     "legalName": null,

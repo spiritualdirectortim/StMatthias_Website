@@ -1,0 +1,234 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:section/index.html",
+      "destination": "/:section/",
+      "permanent": true
+    },
+    {
+      "source": "/overview",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/overview/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/shaping-our-future",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/shaping-our-future/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/parish-registration",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/parish-registration/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/our-parish-300x228",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/our-parish-300x228/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/sacraments-front",
+      "destination": "/sacraments/",
+      "permanent": true
+    },
+    {
+      "source": "/sacraments-front/",
+      "destination": "/sacraments/",
+      "permanent": true
+    },
+    {
+      "source": "/sacraments-image",
+      "destination": "/sacraments/",
+      "permanent": true
+    },
+    {
+      "source": "/sacraments-image/",
+      "destination": "/sacraments/",
+      "permanent": true
+    },
+    {
+      "source": "/faith-formation-3",
+      "destination": "/faith-formation/",
+      "permanent": true
+    },
+    {
+      "source": "/faith-formation-3/",
+      "destination": "/faith-formation/",
+      "permanent": true
+    },
+    {
+      "source": "/faith-formation-front",
+      "destination": "/faith-formation/",
+      "permanent": true
+    },
+    {
+      "source": "/faith-formation-front/",
+      "destination": "/faith-formation/",
+      "permanent": true
+    },
+    {
+      "source": "/ministries-front-page",
+      "destination": "/ministries/",
+      "permanent": true
+    },
+    {
+      "source": "/ministries-front-page/",
+      "destination": "/ministries/",
+      "permanent": true
+    },
+    {
+      "source": "/online-donations",
+      "destination": "/support-us/",
+      "permanent": true
+    },
+    {
+      "source": "/online-donations/",
+      "destination": "/support-us/",
+      "permanent": true
+    },
+    {
+      "source": "/parish-calendar",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/parish-calendar/",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/holy-week-schedule",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/holy-week-schedule/",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/preschool-payment-portal",
+      "destination": "https://stmatthiaspreschool.org/",
+      "permanent": true
+    },
+    {
+      "source": "/preschool-payment-portal/",
+      "destination": "https://stmatthiaspreschool.org/",
+      "permanent": true
+    },
+    {
+      "source": "/our-parish/:path*",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/calendar/:path*",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/about-the-preschool/:path*",
+      "destination": "https://stmatthiaspreschool.org/",
+      "permanent": true
+    },
+    {
+      "source": "/sacraments/:path+",
+      "destination": "/sacraments/",
+      "permanent": true
+    },
+    {
+      "source": "/faith-formation/:path+",
+      "destination": "/faith-formation/",
+      "permanent": true
+    },
+    {
+      "source": "/ministries/:path+",
+      "destination": "/ministries/",
+      "permanent": true
+    },
+    {
+      "source": "/support-us/:path+",
+      "destination": "/support-us/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "stmatthiaswebsite.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
+}

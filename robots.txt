@@ -1,0 +1,5 @@
+# St. Matthias Catholic Church, Redwood City
+User-agent: *
+Allow: /
+
+Sitemap: https://www.stmatthiasparish.org/sitemap.xml
