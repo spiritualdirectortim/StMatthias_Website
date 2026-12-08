@@ -206,6 +206,21 @@ address { font-style: normal; }
 .brand-tag { font-size: .54rem; font-weight: 700; line-height: 1; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; color: var(--brand-tag, currentColor); opacity: .9; }
 @media (max-width: 380px) { .brand-tag { display: none; } }
 
+/* Join Us: sits 22px right of the logo lockup; moves into the drawer on narrow phones */
+.header-start { display: flex; flex: none; align-items: center; gap: 22px; }
+.header-join { flex: none; }
+@media (min-width: 1200px) and (max-width: 1279px) {
+  .header-inner { gap: 1rem; }
+  .nav-link { padding-inline: .4rem; }
+  .nav-link::after { left: .4rem; right: .4rem; }
+  .sub-toggle { width: 1.45rem; }
+}
+.drawer-join { display: none; align-self: flex-start; margin-top: var(--s-lg); }
+@media (max-width: 479px) {
+  .header-join { display: none; }
+  .drawer-join { display: inline-flex; }
+}
+
 .nav-primary { display: none; }
 .nav-list { display: flex; align-items: center; gap: .1rem; }
 .nav-item { position: relative; display: flex; align-items: center; }
@@ -294,7 +309,8 @@ html:not(.nav-js) .nav-item.has-sub:focus-within > .subnav {
 .drawer.is-open .drawer-scrim { opacity: 1; }
 .drawer.is-open .drawer-panel { transform: none; }
 .drawer-top { display: flex; align-items: center; justify-content: space-between; min-height: calc(var(--header-h) - 1rem); }
-.drawer-title { font-family: var(--font-display); font-size: var(--headline-sm); color: var(--navy); text-decoration: none; }
+.drawer-title { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-size: var(--headline-sm); color: var(--navy); text-decoration: none; }
+.drawer-title img { width: 2.5rem; height: 2.5rem; }
 .drawer-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--r); }
 .drawer-nav { margin-top: var(--s-md); }
 .drawer-nav > ul > li { border-top: 1px solid var(--warm-border); opacity: 0; transform: translateX(14px); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); transition-delay: calc(120ms + var(--i, 0) * 40ms); }
@@ -808,7 +824,7 @@ html[data-direction="hub"] .overline::before { width: .5rem; height: .5rem; bord
   will-change: transform;
 }
 /* The photos sit in the side margins, clear of the centered text column (25vw-75vw)
-   and below the header. js/motion.js flightStartRects() mirrors these positions. */
+   and below the header. js/motion.js missionPhotoRects() mirrors these positions. */
 .mi-1 { left: 4vw; top: 13vh; --tilt: -5deg; }
 .mi-5 { left: 5.5vw; top: 43vh; --tilt: 3deg; }
 .mi-3 { left: 3vw; top: 73vh; --tilt: -3deg; }
@@ -946,6 +962,14 @@ html[data-direction="hub"] .overline::before { width: .5rem; height: .5rem; bord
 .events-intro .overline { justify-content: center; margin-bottom: .65rem; }
 .events-intro h2 { max-width: 18em; margin-inline: auto; }
 .events-intro .btn { margin-top: 1rem; }
+/* Support St. Matthias scrolls straight through to the footer: no pinning, no scroll-linked
+   fade. The cards sit at the top, the heading under them, and ~95px (on a 1030px-tall window)
+   separates the heading from the footer. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .events-scroll { height: auto; }
+  .events-scroll .events-sticky { position: relative; height: auto; padding-top: calc(var(--header-h) + min(52vh, 32rem)); padding-bottom: clamp(2.5rem, 9.2vh, 6rem); }
+  .events-scroll .events-intro { position: relative; top: auto; left: auto; margin-inline: auto; opacity: 1; transform: none; }
+}
 .event-stack {
   position: absolute;
   top: calc(var(--header-h) + .8rem);

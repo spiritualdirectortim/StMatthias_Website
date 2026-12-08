@@ -160,11 +160,18 @@ def when(event, year):
     return date_label, time_label, first[0].isoformat(), end.isoformat()
 
 
-def event_end(event):
+def stays_until(start, end):
+    """When a past event comes off the site: midnight at the end of the day it is on (Pacific),
+    or when it ends if that is later (a Mass that runs past midnight)."""
+    midnight = datetime(start.year, start.month, start.day, tzinfo=start.tzinfo) + timedelta(days=1)
+    return max(end, midnight)
+
+
+def event_until(event):
+    """When the whole event comes off the site (None for weekly and monthly gatherings)."""
     if event.get("recurrence"):
         return None
-    last = event["sessions"][-1]
-    return parse(last["end"]) if last.get("end") else parse(last["start"]) + timedelta(hours=1)
+    return max(session_until(s) for s in event["sessions"])
 
 
 def event_start(event):
@@ -172,13 +179,13 @@ def event_start(event):
 
 
 def upcoming(events, now):
-    """Published events that have not ended, recurring first, then by date."""
+    """Published events still on the site (until midnight after their last date), recurring first, then by date."""
     out = []
     for ev in events:
         if ev.get("status") != "verified":
             raise SystemExit("events.json: '%s' is not verified; only verified events are published." % ev.get("id"))
-        end = event_end(ev)
-        if end is not None and end < now:
+        until = event_until(ev)
+        if until is not None and until <= now:
             continue
         out.append(ev)
     recurring = [ev for ev in out if ev.get("recurrence")]
@@ -186,9 +193,10 @@ def upcoming(events, now):
     return recurring + dated
 
 
-def end_attr(ev):
-    end = event_end(ev)
-    return ' data-event-end="%s"' % e(end.isoformat()) if end else ""
+def expires_attr(ev):
+    """When js/events.js takes the event off the page: midnight after its last date."""
+    until = event_until(ev)
+    return ' data-expires="%s"' % e(until.isoformat()) if until else ""
 
 
 def event_href(ev):
@@ -276,11 +284,15 @@ def render_header(site, giving, current):
     return "\n".join([
         '<header class="site-header">',
         '  <div class="container header-inner">',
+        '    <div class="header-start">',
         '    <a class="brand" href="/" aria-label="%s home" data-load style="--d:0ms">' % e(p["shortName"]),
         '      <img class="brand-mark" src="%s-128.webp" srcset="%s-128.webp 1x, %s-256.webp 2x" width="128" height="128" alt="">' % (LOGO, LOGO, LOGO),
         '      <span class="brand-text"><span class="brand-name">%s</span><span class="brand-tag">%s</span></span>'
         % (e(p["shortName"]), e(p["tagline"])),
         "    </a>",
+        '    <a class="btn btn-primary btn-sm header-join" href="%s" target="_blank" rel="noopener" data-load style="--d:60ms">Join Us%s</a>'
+        % (e(p["registrationUrl"]), NEW_TAB),
+        "    </div>",
         '    <nav class="nav-primary" aria-label="Primary" data-load style="--d:120ms">',
         '      <ul class="nav-list">',
         "\n".join("        " + li for li in items),
@@ -306,7 +318,8 @@ def render_header(site, giving, current):
         "\n".join("        " + li for li in drawer_items),
         "      </ul>",
         "    </nav>",
-        '    <div class="drawer-meta">',
+        '    <a class="btn btn-primary drawer-join" href="%s" target="_blank" rel="noopener">Join Us%s</a>' % (e(p["registrationUrl"]), NEW_TAB),
+    '    <div class="drawer-meta">',
         "      <strong>Mass this weekend</strong>",
         '      <div class="pills">%s</div>' % pills,
         '      <address>%s<br>%s, %s %s<br><a href="%s">%s</a></address>'
@@ -393,8 +406,7 @@ def render_footer(site, year):
 # ---------------------------------------------------------------- events
 
 STAGE_LIMIT = 5          # slides shown in the homepage hero carousel
-STAGE_CANDIDATES = 9     # slides rendered so expired ones can be replaced at runtime
-SIMBANG_LENGTH = timedelta(minutes=90)   # a night disappears this long after its Mass starts
+SIMBANG_LENGTH = timedelta(minutes=90)   # how long a night's Mass runs (Next Mass bar, "Happening now")
 LOGO = "/images/logo/st-matthias-logo"
 
 STAR = ('<svg class="sg-star" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">'
@@ -415,20 +427,27 @@ def session_end(s):
     return parse(s["end"]) if s.get("end") else parse(s["start"]) + timedelta(hours=1)
 
 
+def session_until(s):
+    return stays_until(parse(s["start"]), session_end(s))
+
+
 def next_session(ev, now):
-    """(start, end) of the first session that has not ended (the last one if all have)."""
-    pairs = [(parse(s["start"]), session_end(s)) for s in ev["sessions"]]
-    for start, end in pairs:
-        if end >= now:
+    """(start, end) of the first session still on the site, so one that ended earlier today still
+    counts until midnight (the last session if none is)."""
+    pairs = [(parse(s["start"]), session_end(s), session_until(s)) for s in ev["sessions"]]
+    for start, end, until in pairs:
+        if until > now:
             return start, end
-    return pairs[-1]
+    return pairs[-1][:2]
 
 
 def sessions_attr(ev, now):
-    """Remaining sessions for js/events.js: sorts the homepage and writes "Today", "Tomorrow"."""
+    """Remaining sessions for js/events.js as start/end/until (until = midnight after that date):
+    sorts the homepage and writes "Today", "Tomorrow"."""
     if ev.get("recurrence"):
         return ""
-    pairs = ["%s/%s" % (s["start"], session_end(s).isoformat()) for s in ev["sessions"] if session_end(s) >= now]
+    pairs = ["%s/%s/%s" % (s["start"], session_end(s).isoformat(), session_until(s).isoformat())
+             for s in ev["sessions"] if session_until(s) > now]
     return ' data-sessions="%s"' % e(" ".join(pairs))
 
 
@@ -532,7 +551,7 @@ def simbang_entries(sg, now):
             continue
         start = parse(night["start"])
         end = start + SIMBANG_LENGTH
-        if end < now:
+        if stays_until(start, end) <= now:
             continue
         short = re.sub(r"\s+Church$", "", night["church"])
         out.append({
@@ -611,8 +630,11 @@ def render_massbar(site, events, events_doc, now):
 # ----- homepage: hero carousel of the closest upcoming events
 
 def render_stage(dated, year, now, site, massbar):
+    # Every upcoming event gets a slide; all but the first STAGE_LIMIT start hidden. When one
+    # of the five ends, js/events.js removes it and the next one moves up, so the hero stays
+    # full between builds instead of running out.
     slides = []
-    for i, ev in enumerate(dated[:STAGE_CANDIDATES]):
+    for i, ev in enumerate(dated):
         date_label, time_label, iso, _ = when(ev, year)
         first = i == 0
         bg = ""
@@ -622,7 +644,7 @@ def render_stage(dated, year, now, site, massbar):
         state = ' class="stage-slide is-active"' if first else ' class="stage-slide" aria-hidden="true"'
         slides.append("\n".join([
             '<article%s data-slide data-id="%s" data-tone="%s" data-tab="%s"%s%s%s aria-roledescription="slide" aria-labelledby="stage-%s">'
-            % (state, e(ev["id"]), tone_of(ev, now), e(short_when(ev)), end_attr(ev), sessions_attr(ev, now),
+            % (state, e(ev["id"]), tone_of(ev, now), e(short_when(ev)), expires_attr(ev), sessions_attr(ev, now),
                " hidden" if i >= STAGE_LIMIT else "", e(ev["id"])),
             '  <div class="stage-bg" aria-hidden="true">%s</div>' % bg,
             '  <div class="container stage-grid">',
@@ -691,7 +713,7 @@ def rail_card(ev, year, now, month):
     date_label, time_label, iso, _ = when(ev, year)
     return "\n".join([
         '<li class="rail-card" data-id="%s" data-tone="%s" data-month="%s"%s%s>'
-        % (e(ev["id"]), tone_of(ev, now), e(month), end_attr(ev), sessions_attr(ev, now)),
+        % (e(ev["id"]), tone_of(ev, now), e(month), expires_attr(ev), sessions_attr(ev, now)),
         '  <a class="rail-link" href="%s">' % e(entry_href(ev)),
         '    <span class="rail-media-wrap">%s%s</span>' % (media(ev, "rail-media").replace("<div", "<span").replace("</div>", "</span>"),
                                                          date_tile(ev).replace("<p", "<span").replace("</p>", "</span>")),
@@ -728,6 +750,9 @@ def render_rail(dated, recurring, year, now):
         '      <div class="rail-tools">',
         '        <a class="link-arrow" href="/events/">Open the full calendar</a>',
         '        <button class="rail-btn" type="button" data-rail-prev aria-label="Earlier events">%s</button>' % ARROW_L,
+        '        <button class="rail-btn" type="button" data-rail-pause aria-pressed="false" aria-label="Pause the moving events">'
+        '<svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6v12M15 6v12"/></svg>'
+        '<svg class="ico-resume" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 5.5v13l10-6.5z"/></svg></button>',
         '        <button class="rail-btn" type="button" data-rail-next aria-label="Later events">%s</button>' % ARROW_R,
         "      </div>",
         "    </div>",
@@ -779,11 +804,12 @@ def render_home_simbang(sg, now):
     for n, night in enumerate(sg["nights"], start=1):
         start = parse(night["start"])
         end = start + SIMBANG_LENGTH
-        if not night.get("highlight") or end < now:
+        until = stays_until(start, end)
+        if not night.get("highlight") or until <= now:
             continue
         cards.append("\n".join([
-            '<li class="sgh-night%s" data-event-end="%s" data-sessions="%s/%s">'
-            % (" is-home" if night.get("home") else "", e(end.isoformat()), e(night["start"]), e(end.isoformat())),
+            '<li class="sgh-night%s" data-expires="%s" data-sessions="%s/%s/%s">'
+            % (" is-home" if night.get("home") else "", e(until.isoformat()), e(night["start"]), e(end.isoformat()), e(until.isoformat())),
             '  <p class="sg-tag">%s%s</p>' % (STAR, e(night["highlight"])),
             '  <p class="sgh-date"><span>%s</span><time datetime="%s">%s %d</time></p>'
             % (DAYS[start.weekday()], e(start.isoformat()), MONTHS[start.month - 1], start.day),
@@ -823,13 +849,14 @@ def render_simbang_gabi(sg, now):
     for n, night in enumerate(sg["nights"], start=1):
         start = parse(night["start"])
         end = start + SIMBANG_LENGTH
-        if end < now:
+        until = stays_until(start, end)
+        if until <= now:
             continue
         hl = night.get("highlight")
         note = '<span class="sg-note">%s</span>' % e(night["note"]) if night.get("note") else ""
         tiles.append("\n".join(p for p in [
-            '<li class="sg-night%s" data-event-end="%s" data-sessions="%s/%s">'
-            % (" is-highlight" if hl else "", e(end.isoformat()), e(night["start"]), e(end.isoformat())),
+            '<li class="sg-night%s" data-expires="%s" data-sessions="%s/%s/%s">'
+            % (" is-highlight" if hl else "", e(until.isoformat()), e(night["start"]), e(end.isoformat()), e(until.isoformat())),
             '  <p class="sg-when"><span class="sg-dow">%s</span> <time class="sg-date" datetime="%s">%s %d</time> <span class="sg-time">%s</span></p>'
             % (DAYS_ABBR[start.weekday()], e(start.isoformat()), MONTHS_ABBR[start.month - 1], start.day, fmt_time(start)),
             '  <div class="sg-place">',
@@ -899,8 +926,8 @@ def render_day_ribbon(items, now):
     days = {}
     for ev in items:
         for s in ev["sessions"]:
-            end = session_end(s)
-            if end < now:
+            end = session_until(s)
+            if end <= now:
                 continue
             d = parse(s["start"])
             slot = days.setdefault(d.date(), {"first": d, "end": end, "events": []})
@@ -913,7 +940,7 @@ def render_day_ribbon(items, now):
         d = slot["first"]
         names = "; ".join(ev["title"] for ev in slot["events"])
         chips.append(
-            '<li data-event-end="%s" data-day="%s"><a href="#%s" aria-label="%s, %s %d: %s">'
+            '<li data-expires="%s" data-day="%s"><a href="#%s" aria-label="%s, %s %d: %s">'
             '<span>%s</span><strong>%d</strong><span>%s</span><i data-n="%d"></i></a></li>'
             % (e(slot["end"].isoformat()), day.isoformat(), e(slot["events"][0]["id"]), DAYS[d.weekday()], MONTHS[d.month - 1], d.day, e(names),
                DAYS_ABBR[d.weekday()], d.day, MONTHS_ABBR[d.month - 1], min(len(slot["events"]), 3)))
@@ -940,11 +967,11 @@ def render_season(season, items, year, now, events_doc):
         if ev.get("listDates"):
             chips = []
             for s in ev["sessions"]:
-                if session_end(s) < now:
+                if session_until(s) <= now:
                     continue
                 d = parse(s["start"])
-                chips.append('<li data-event-end="%s"><time datetime="%s">%s, %s %d</time></li>'
-                             % (e(session_end(s).isoformat()), e(d.isoformat()), DAYS_ABBR[d.weekday()], MONTHS_ABBR[d.month - 1], d.day))
+                chips.append('<li data-expires="%s"><time datetime="%s">%s, %s %d</time></li>'
+                             % (e(session_until(s).isoformat()), e(d.isoformat()), DAYS_ABBR[d.weekday()], MONTHS_ABBR[d.month - 1], d.day))
             dates = '      <ul class="session-dates" aria-label="Dates">%s</ul>' % "".join(chips)
             when_html = e(date_label)
         else:
@@ -952,7 +979,7 @@ def render_season(season, items, year, now, events_doc):
         action = event_actions(ev)
         rows.append("\n".join(p for p in [
             '<li class="tl-item" id="%s" data-tone="%s" data-day="%s"%s%s>'
-            % (e(ev["id"]), tone_of(ev, now), start.date().isoformat(), end_attr(ev), sessions_attr(ev, now)),
+            % (e(ev["id"]), tone_of(ev, now), start.date().isoformat(), expires_attr(ev), sessions_attr(ev, now)),
             '  <div class="tl-node">%s</div>' % date_tile(ev),
             '  <article class="tl-card">',
             '    <p class="tl-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">%s</span></p>' % e(ev["category"]),
@@ -1085,7 +1112,7 @@ def render_events_page(events, events_doc, year, parish, now):
         date_label, time_label, iso, _ = when(ev, year)
         action = event_actions(ev)
         return "\n".join([
-            '<article class="event-item" id="%s"%s>' % (e(ev["id"]), end_attr(ev)),
+            '<article class="event-item" id="%s"%s>' % (e(ev["id"]), expires_attr(ev)),
             "  " + photo("event-item-media media-ph", "event-%s" % ev["id"], "event-%s" % ev["id"], "event"),
             '  <div class="event-item-body">',
             '    <p class="eyebrow">%s</p>' % e(ev["category"]),

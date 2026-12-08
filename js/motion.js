@@ -84,7 +84,8 @@
   var sundaySection = document.querySelector(".sunday");
   var flightLayer = document.querySelector("[data-ministry-flight]");
   var flightImages = flightLayer ? Array.prototype.slice.call(flightLayer.querySelectorAll("[data-flight-image]")) : [];
-  // The mission photos land in a row above "Join us Sunday" (see .sunday-photos in css/season.css).
+  // The photo row above "Join us this Sunday" (see .sunday-photos in css/season.css) lifts off and
+  // flies down into the side margins of the mission section that follows.
   var flightTargets = Array.prototype.slice.call(document.querySelectorAll("[data-flight-targets] img"));
   var flightTilts = [-4, 2.5, -1, 3, -3];
   var ticking = false;
@@ -109,7 +110,7 @@
     return amount * amount * (3 - 2 * amount);
   }
 
-  function flightStartRects(viewportWidth, viewportHeight) {
+  function missionPhotoRects(viewportWidth, viewportHeight) {
     // Mirrors the .mi-* positions in css/site.css (photos in the side margins).
     var width = Math.min(240, Math.max(120, viewportWidth * .14));
     var height = width * .75;
@@ -131,60 +132,61 @@
     }
 
     var scrollY = window.scrollY || window.pageYOffset;
-    var missionRect = missionSection.getBoundingClientRect();
-    var missionTop = scrollY + missionRect.top;
-    var missionTravel = Math.max(1, missionRect.height - viewportHeight);
+    var missionTop = scrollY + missionSection.getBoundingClientRect().top;
     var rowTop = scrollY + flightTargets[0].parentNode.getBoundingClientRect().top;
-    // The flight starts when the mission stage lets go and ends as the photo row settles
-    // about a third of the way down the screen.
-    var motionStart = missionTop + missionTravel;
-    var motionEnd = Math.max(motionStart + viewportHeight * .4, rowTop - viewportHeight * .3);
+    // The flight starts as the Sunday photo row rises past a third of the way up the screen
+    // and ends as the mission section reaches the top, where its photos sit in the margins.
+    var motionEnd = missionTop;
+    var motionStart = Math.min(rowTop - viewportHeight * .3, motionEnd - viewportHeight * .4);
     var raw = clamp01((scrollY - motionStart) / (motionEnd - motionStart));
     var isInJourney = scrollY >= motionStart && scrollY < motionEnd;
-    var starts = flightStartRects(viewportWidth, viewportHeight);
-    var crossfade = ease((raw - .94) / .06);
+    var ends = missionPhotoRects(viewportWidth, viewportHeight);
 
     flightLayer.style.visibility = isInJourney ? "visible" : "hidden";
+    // The mission photos appear only once the flying copies have landed on their spots.
     missionImages.forEach(function (image) {
       image.style.visibility = isInJourney ? "hidden" : "visible";
     });
 
     flightImages.forEach(function (image, index) {
-      var targetEl = flightTargets[index];
-      if (!targetEl) {
+      var rowEl = flightTargets[index];
+      if (!rowEl) {
         image.style.display = "none";
         return;
       }
       image.style.display = "";
-      var start = starts[index];
-      // The landing photo is tilted, so take its size from layout and its centre from the box.
-      var box = targetEl.getBoundingClientRect();
-      var width = targetEl.offsetWidth;
-      var height = targetEl.offsetHeight;
-      var target = {
+      // The row photo is tilted, so take its size from layout and its centre from the box.
+      // Each photo lifts off where the row sat on screen when the flight began, then glides,
+      // rather than being dragged up off the screen with the row as the page scrolls.
+      var box = rowEl.getBoundingClientRect();
+      var width = rowEl.offsetWidth;
+      var height = rowEl.offsetHeight;
+      var from = {
         x: box.left + box.width / 2 - width / 2,
-        y: box.top + box.height / 2 - height / 2,
+        y: box.top + box.height / 2 - height / 2 + Math.max(0, scrollY - motionStart),
         w: width,
         h: height,
         r: flightTilts[index] || 0
       };
+      var to = ends[index];
       // Photos leave one after another and swell a little mid-flight, as if lifted off the page.
       var amount = ease((raw - index * .035) / (1 - 4 * .035));
       var lift = 1 + .1 * Math.sin(Math.PI * amount);
-      var w = lerp(start.w, target.w, amount) * lift;
-      var h = lerp(start.h, target.h, amount) * lift;
-      var x = lerp(start.x + start.w / 2, target.x + target.w / 2, amount) - w / 2;
-      var y = lerp(start.y + start.h / 2, target.y + target.h / 2, amount) - h / 2;
+      var w = lerp(from.w, to.w, amount) * lift;
+      var h = lerp(from.h, to.h, amount) * lift;
+      var x = lerp(from.x + from.w / 2, to.x + to.w / 2, amount) - w / 2;
+      var y = lerp(from.y + from.h / 2, to.y + to.h / 2, amount) - h / 2;
 
       image.style.left = x + "px";
       image.style.top = y + "px";
       image.style.width = w + "px";
       image.style.height = h + "px";
-      image.style.opacity = String(1 - crossfade);
+      image.style.opacity = "1";
       image.style.filter = "none";
-      image.style.transform = "rotate(" + lerp(start.r, target.r, amount) + "deg)";
-      image.style.borderRadius = lerp(24, 20, raw) + "px";
-      targetEl.style.opacity = isInJourney ? String(crossfade) : (scrollY < motionStart ? "0" : "1");
+      image.style.transform = "rotate(" + lerp(from.r, to.r, amount) + "deg)";
+      image.style.borderRadius = lerp(20, 24, raw) + "px";
+      // The row shows its own photos until they lift off, and stays empty once they have flown.
+      rowEl.style.opacity = scrollY < motionStart ? "1" : "0";
     });
   }
 

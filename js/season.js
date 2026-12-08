@@ -328,7 +328,7 @@
   function initStage() {
     var stage = $("[data-stage]");
     if (!stage) return;
-    var slides = $$("[data-slide]", stage).filter(function (s) { return !s.hidden; });
+    var slides = [], tabs = [];
     var chrome = $("[data-stage-chrome]", stage), tabsBox = $("[data-stage-tabs]", stage);
     var status = $("[data-stage-status]", stage), pauseBtn = $("[data-stage-pause]", stage);
     var index = 0, userPaused = false, hovering = false, focused = false, onScreen = true, leaveTimer = 0;
@@ -360,10 +360,9 @@
       });
     }
 
-    if (slides.length < 2 || !chrome || !tabsBox) return;
-    chrome.hidden = false;
+    if (!chrome || !tabsBox) return;
 
-    var tabs = slides.map(function (slide, i) {
+    function makeTab(slide, i) {
       var title = $(".stage-title", slide);
       var name = title ? title.textContent : "Event";
       var b = document.createElement("button");
@@ -376,7 +375,23 @@
       b.addEventListener("click", function () { go(i, true); });
       tabsBox.appendChild(b);
       return b;
-    });
+    }
+
+    // js/events.js decides which five events are on stage. When one ends while the page is
+    // open, it is gone and the next event has moved up: rebuild the tabs to match.
+    function rebuild() {
+      var next = $$("[data-slide]", stage).filter(function (s) { return !s.hidden; });
+      if (next.length === slides.length && next.every(function (s, i) { return s === slides[i]; })) return false;
+      var showing = slides[index], keep = showing ? next.indexOf(showing) : -1;
+      slides = next;
+      tabsBox.textContent = "";
+      tabs = slides.map(makeTab);
+      chrome.hidden = slides.length < 2;
+      if (!slides.length) return true;
+      // Stay on the event being read; if it just ended, show the one that took its place.
+      index = keep >= 0 ? keep : Math.min(index, slides.length - 1);
+      return true;
+    }
 
     function syncPause() {
       var paused = userPaused || hovering || focused || !onScreen || document.hidden || reduce.matches;
@@ -384,6 +399,7 @@
     }
 
     function go(to, byUser) {
+      if (!slides.length) return;
       var prev = index;
       index = (to + slides.length) % slides.length;
       var forward = byUser ? (to >= prev) : true;
@@ -466,84 +482,134 @@
     }, { passive: true });
 
     stage.setAttribute("data-dir", "next");
+    rebuild();
     go(0, false);
     syncPause();
+    document.addEventListener("sm:events", function (e) {
+      if (e.detail && e.detail.changed && rebuild()) go(index, false);
+    });
   }
 
   // ---------------------------------------------------------------- event rail
+  // The cards drift sideways on their own in a seamless loop (a second, hidden copy of the
+  // cards follows the first). It never takes over the page: vertical wheel and swipe pass
+  // straight through. It pauses on hover, focus, touch, drag and the pause button, while off
+  // screen or in a background tab, and holds still under prefers-reduced-motion.
   function initRail() {
     var sec = $("[data-rail]");
     if (!sec) return;
     var viewport = $("[data-rail-viewport]", sec), track = $("[data-rail-track]", sec), bar = $("[data-rail-progress]", sec);
-    var prev = $("[data-rail-prev]", sec), next = $("[data-rail-next]", sec);
+    var prev = $("[data-rail-prev]", sec), next = $("[data-rail-next]", sec), pauseBtn = $("[data-rail-pause]", sec);
     if (!viewport || !track) return;
-    var pinned = false, extra = 0, progress = 0;
+    var SPEED = 36;      // px per second
+    var IDLE = 4000;     // ms to wait after someone moves the rail themselves
+    var originals = [], loopW = 0, extra = 0, pos = 0, looping = false;
+    var hovering = false, focused = false, held = false, userPaused = false, onScreen = true;
+    var idleUntil = 0, last = 0, raf = 0;
 
-    function secTop() { return sec.getBoundingClientRect().top + window.scrollY; }
-    function paint(p) {
-      progress = clamp(p, 0, 1);
-      if (bar) bar.style.transform = "scaleX(" + Math.max(.08, progress).toFixed(4) + ")";
-      if (prev) prev.disabled = progress <= .001;
-      if (next) next.disabled = progress >= .999;
+    function now() { return window.performance ? performance.now() : Date.now(); }
+    function wrap(x) { return looping && loopW ? ((x % loopW) + loopW) % loopW : clamp(x, 0, extra); }
+    function apply() { viewport.scrollLeft = pos; }
+    function paint() {
+      var p = looping ? pos / loopW : (extra ? pos / extra : 0);
+      p = clamp(p, 0, 1);
+      if (bar) bar.style.transform = "scaleX(" + Math.max(.08, p).toFixed(4) + ")";
+      if (prev) prev.disabled = !looping && p <= .001;
+      if (next) next.disabled = !looping && p >= .999;
+    }
+    function rest() { idleUntil = now() + IDLE; }
+
+    function addCopy() {
+      originals.forEach(function (card) {
+        var c = card.cloneNode(true);
+        c.classList.add("rail-clone", "is-in");
+        c.setAttribute("aria-hidden", "true");
+        $$("[id]", c).forEach(function (el) { el.removeAttribute("id"); });
+        $$("a, button", c).forEach(function (el) { el.setAttribute("tabindex", "-1"); });
+        track.appendChild(c);
+      });
     }
     function measure() {
-      // Desktop with room to spare: pin the section and let vertical scroll carry the cards sideways.
-      var canPin = wide.matches && !reduce.matches && window.innerHeight >= 640;
-      sec.classList.remove("is-pinned");
-      sec.style.height = "";
-      track.style.transform = "";
+      var ratio = looping && loopW ? pos / loopW : 0;
+      $$(".rail-clone", track).forEach(function (c) { track.removeChild(c); });
+      // Cards for events the hero is showing are hidden by js/events.js; leave them out.
+      originals = $$(".rail-card", track).filter(function (c) { return !c.hidden; });
       extra = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      pinned = canPin && extra > 240;
-      sec.classList.toggle("is-pinned", pinned);
-      if (pinned) {
-        extra = Math.max(0, track.scrollWidth - viewport.clientWidth);
-        sec.style.height = (window.innerHeight + extra) + "px";
-      }
-      update();
-    }
-    function update() {
-      if (pinned) {
-        var p = extra ? clamp(-sec.getBoundingClientRect().top / extra, 0, 1) : 0;
-        track.style.transform = "translate3d(" + (-p * extra).toFixed(1) + "px,0,0)";
-        paint(p);
+      looping = originals.length > 1 && extra > 40;
+      if (looping) {
+        addCopy();
+        loopW = $(".rail-clone", track).offsetLeft - originals[0].offsetLeft;
+        // Short rails need more copies so the loop never runs out of cards on screen.
+        for (var guard = 0; guard < 6 && track.scrollWidth - viewport.clientWidth < loopW + viewport.clientWidth; guard++) addCopy();
+        pos = wrap(ratio * loopW);
       } else {
-        paint(extra ? viewport.scrollLeft / extra : 0);
+        pos = clamp(viewport.scrollLeft, 0, extra);
       }
+      sec.classList.toggle("is-looping", looping);
+      apply();
+      paint();
+      kick();
     }
-    function moveTo(offset, smooth) {
-      offset = clamp(offset, 0, extra);
-      var behavior = smooth && !reduce.matches ? "smooth" : "instant";
-      if (pinned) window.scrollTo({ top: secTop() + offset, behavior: behavior });
-      else viewport.scrollTo({ left: offset, behavior: behavior });
+
+    function running() {
+      return looping && !userPaused && !reduce.matches && onScreen && !hovering && !focused && !held && !document.hidden;
     }
+    function tick(t) {
+      raf = 0;
+      if (!running()) { last = 0; return; }
+      if (last && t > idleUntil) {
+        pos = wrap(pos + SPEED * Math.min(t - last, 64) / 1000);
+        apply();
+        paint();
+      }
+      last = t;
+      raf = window.requestAnimationFrame(tick);
+    }
+    function kick() { if (!raf && running()) raf = window.requestAnimationFrame(tick); }
+
+    // Someone scrolled the rail (swipe, trackpad, keyboard focus, the arrow buttons).
+    viewport.addEventListener("scroll", function () {
+      if (Math.abs(viewport.scrollLeft - pos) <= 1.5) return;
+      pos = viewport.scrollLeft;
+      if (looping && pos >= loopW) { pos -= loopW; apply(); }
+      rest();
+      paint();
+    }, { passive: true });
+
     function step(dir) {
-      var card = $(".rail-card", track);
-      var size = card ? card.getBoundingClientRect().width + 20 : 300;
-      moveTo(progress * extra + dir * size * (wide.matches ? 2 : 1), true);
+      var card = $(".rail-card:not([hidden])", track);
+      var size = (card ? card.getBoundingClientRect().width + 20 : 300) * (wide.matches ? 2 : 1);
+      var target = pos + dir * size;
+      if (looping && target < 0) { pos += loopW; apply(); target += loopW; }
+      if (!looping) target = clamp(target, 0, extra);
+      rest();
+      viewport.scrollTo({ left: target, behavior: reduce.matches ? "instant" : "smooth" });
     }
     if (prev) prev.addEventListener("click", function () { step(-1); });
     if (next) next.addEventListener("click", function () { step(1); });
-    viewport.addEventListener("scroll", function () { if (!pinned) update(); }, { passive: true });
-    tasks.push(function () { if (pinned) update(); });
-
-    // Keyboard: bring a focused card on screen while the rail is pinned.
-    track.addEventListener("focusin", function (e) {
-      if (!pinned) return;
-      var card = e.target.closest(".rail-card");
-      if (!card || !e.target.matches(":focus-visible")) return;
-      moveTo(card.offsetLeft - (viewport.clientWidth - card.offsetWidth) / 2, false);
+    if (pauseBtn) pauseBtn.addEventListener("click", function () {
+      userPaused = !userPaused;
+      pauseBtn.setAttribute("aria-pressed", userPaused ? "true" : "false");
+      kick();
     });
-    // Sideways trackpad swipes move the pinned rail too.
-    viewport.addEventListener("wheel", function (e) {
-      if (!pinned || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      window.scrollBy(0, e.deltaX);
-    }, { passive: false });
+
+    // Hold still while someone is pointing at, touching or tabbing through the cards.
+    viewport.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; } });
+    viewport.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovering = false; kick(); } });
+    viewport.addEventListener("touchstart", function () { held = true; }, { passive: true });
+    function letGo() { if (held) { held = false; rest(); kick(); } }
+    viewport.addEventListener("touchend", letGo, { passive: true });
+    viewport.addEventListener("touchcancel", letGo, { passive: true });
+    sec.addEventListener("focusin", function () { focused = true; });
+    sec.addEventListener("focusout", function (e) {
+      if (!sec.contains(e.relatedTarget)) { focused = false; kick(); }
+    });
+
     // Drag with a mouse.
     var drag = null;
     viewport.addEventListener("pointerdown", function (e) {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
-      drag = { x: e.clientX, from: progress * extra, moved: false };
+      drag = { x: e.clientX, from: pos, moved: false };
     });
     window.addEventListener("pointermove", function (e) {
       if (!drag) return;
@@ -551,12 +617,15 @@
       if (!drag.moved && Math.abs(dx) < 6) return;
       drag.moved = true;
       viewport.classList.add("is-dragging");
-      moveTo(drag.from - dx, false);
+      pos = wrap(drag.from - dx);
+      apply();
+      paint();
     });
     function endDrag() {
       if (!drag) return;
       var moved = drag.moved;
       drag = null;
+      rest();
       if (moved) window.setTimeout(function () { viewport.classList.remove("is-dragging"); }, 0);
     }
     window.addEventListener("pointerup", endDrag);
@@ -566,10 +635,26 @@
       if (viewport.classList.contains("is-dragging")) { e.preventDefault(); e.stopPropagation(); }
     }, true);
 
-    window.addEventListener("resize", measure);
-    window.addEventListener("load", measure);
-    if (wide.addEventListener) wide.addEventListener("change", measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    // Only move while the section is on screen and the tab is in front.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[entries.length - 1].isIntersecting;
+        kick();
+      }).observe(sec);
+    }
+    document.addEventListener("visibilitychange", kick);
+    if (reduce.addEventListener) reduce.addEventListener("change", kick);
+
+    var pending = false;
+    function remeasure() {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () { pending = false; measure(); });
+    }
+    window.addEventListener("resize", remeasure);
+    window.addEventListener("load", remeasure);
+    document.addEventListener("sm:events", function (e) { if (e.detail && e.detail.changed) remeasure(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
     measure();
   }
 
@@ -646,6 +731,14 @@
     var ribbon = $("[data-dayribbon]"), list = ribbon && $("ol", ribbon);
     var chips = ribbon ? $$("li[data-day]", ribbon) : [];
     var activeDay = null;
+    // An event that ends while the page is open is taken out by js/events.js.
+    document.addEventListener("sm:events", function (e) {
+      if (!e.detail || !e.detail.changed) return;
+      items = $$(".tl-item", tl);
+      chips = ribbon ? $$("li[data-day]", ribbon) : [];
+      activeDay = null;
+      requestFrame();
+    });
 
     function mark(day) {
       if (day === activeDay) return;
@@ -660,6 +753,7 @@
       });
     }
     tasks.push(function (vh) {
+      if (!tl.isConnected) return;
       var rect = tl.getBoundingClientRect();
       if (rect.bottom < -200 || rect.top > vh + 200) return;
       var line = vh * .55;
@@ -694,6 +788,7 @@
   $$("[data-sky]").forEach(initSky);
   paintRelative();
   window.setInterval(paintRelative, 60000);
+  document.addEventListener("sm:events", paintRelative);
   initMassbar();
   initWatch();
   initStage();

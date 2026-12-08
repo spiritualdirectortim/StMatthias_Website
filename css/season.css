@@ -28,8 +28,6 @@
 @media (hover: hover) and (pointer: fine) { .brand:hover .brand-mark { transform: rotate(-4deg) scale(1.06); } }
 @media (min-width: 1024px) { .brand-mark { width: 3.5rem; height: 3.5rem; } }
 .footer-badge { width: 6.5rem; height: 6.5rem; padding: 0; border-radius: 0; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .4)); }
-.drawer-title { display: inline-flex; align-items: center; gap: .6rem; }
-.drawer-title img { width: 2.5rem; height: 2.5rem; }
 
 /* ===== Shared pieces ===== */
 .sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
@@ -279,6 +277,9 @@
   .stage-tab-bar { margin-bottom: .55rem; }
   .stage-tab-date { display: block; font-size: var(--label-sm); font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); opacity: .85; }
   .stage-tab-title { display: block; overflow: hidden; font-size: var(--body-md); font-weight: 600; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+  /* Hug the content instead of filling the screen: ~66px above and below on a 1030px-tall window */
+  .stage { min-height: 0; }
+  .stage-grid { padding-block: clamp(1.5rem, 6.4vh, 5rem); }
 }
 @media (min-width: 900px) and (max-height: 760px) {
   .stage-title { font-size: clamp(2.2rem, 3.9vw, 3.6rem); }
@@ -303,9 +304,9 @@
 }
 .rail-btn:hover { background: var(--navy); color: var(--stone-parchment); transform: scale(1.06); }
 .rail-btn[disabled] { opacity: .3; pointer-events: none; }
-.rail-viewport { margin-top: var(--s-md); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--rail-pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail-viewport { margin-top: var(--s-md); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .rail-viewport::-webkit-scrollbar { display: none; }
-.rail-viewport.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.rail-viewport.is-dragging { cursor: grabbing; }
 .rail-viewport.is-dragging .rail-link { pointer-events: none; }
 .rail-track { position: relative; display: flex; gap: 1.25rem; width: max-content; padding: 4.4rem var(--rail-pad) 1.75rem; will-change: transform; }
 .rail-track::before { content: ""; position: absolute; left: 0; right: 0; top: 3.1rem; height: 1px; background: var(--outline-variant); }
@@ -351,11 +352,12 @@ img.rail-media { display: block; }
 }
 @media (min-width: 768px) { .rail-card { width: clamp(16.5rem, 24vw, 19rem); } }
 /* Desktop: the section pins and the page's own scroll carries the cards sideways (js/season.js). */
-.rail.is-pinned { padding-block: 0; }
-.rail.is-pinned .rail-sticky { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; padding-top: var(--header-h); }
-.rail.is-pinned .rail-viewport { overflow: visible; cursor: grab; }
-.rail.is-pinned .rail-viewport.is-dragging { cursor: grabbing; }
-.rail.is-pinned .rail-progress { margin-top: .75rem; }
+.rail-btn .ico-resume { display: none; fill: currentColor; stroke: none; }
+.rail-btn[aria-pressed="true"] .ico-pause { display: none; }
+.rail-btn[aria-pressed="true"] .ico-resume { display: block; }
+.rail:not(.is-looping) [data-rail-pause] { display: none; }
+/* Same trim as the stage above: ~66px above and below on a 1030px-tall window */
+@media (min-width: 900px) { .rail { padding-block: clamp(1.5rem, 6.4vh, 5rem); } }
 
 /* ===== Simbang Gabi lantern string (homepage and /events/) ===== */
 .lanterns { position: absolute; top: 0; left: 0; right: 0; z-index: 1; display: flex; justify-content: space-between; padding-inline: 5%; pointer-events: none; }
@@ -378,7 +380,12 @@ img.rail-media { display: block; }
 .sgh {
   position: relative; isolation: isolate; overflow: clip;
   padding-block: calc(var(--section-pad) + 3.5rem) var(--section-pad);
-  background: radial-gradient(60% 50% at 78% 30%, rgba(20, 64, 88, .9), transparent 70%), linear-gradient(180deg, #0A1524 0%, #0E2233 55%, var(--navy-deep) 100%);
+  /* Advent-violet night, so it reads as its own band against the navy mission section below */
+  background:
+    radial-gradient(55% 45% at 78% 30%, rgba(120, 72, 170, .55), transparent 70%),
+    radial-gradient(40% 35% at 12% 85%, rgba(215, 154, 43, .12), transparent 70%),
+    linear-gradient(180deg, #170F2E 0%, #24163F 55%, #2C1A4A 100%);
+  border-bottom: 1px solid rgba(242, 200, 121, .35);
   color: var(--stone-parchment); scroll-margin-top: var(--header-h);
 }
 .sgh .overline { color: var(--gold); }
@@ -422,7 +429,7 @@ img.rail-media { display: block; }
   .sgh-nights { grid-column: 2; }
 }
 
-/* ===== Mission photos land above "Join us this Sunday" (js/motion.js) ===== */
+/* ===== Photo row above "Join us this Sunday"; it flies into the mission margins (js/motion.js) ===== */
 .sunday-photos { display: none; }
 @media (min-width: 768px) {
   .sunday { align-content: center; padding-top: clamp(3rem, 8vh, 6rem); }
