@@ -705,12 +705,31 @@
     if (!wreath) return;
     var sundays = (wreath.getAttribute("data-sundays") || "").split(",");
     var christmas = Date.parse(wreath.getAttribute("data-christmas"));
-    var t = nowFn(), p = pacific(t);
+    var t = nowFn();
+    // Each Sunday's candle is lit at the Saturday 5 p.m. vigil Mass, so the week turns over then:
+    // seven hours after Saturday 5 p.m. Pacific is Sunday midnight.
+    var p = pacific(t + 7 * 36e5);
     var today = p.y + "-" + pad(p.mo) + "-" + pad(p.d);
     var lit = t >= christmas ? 5 : sundays.filter(function (s) { return s && s <= today; }).length;
     var caption = $("[data-wreath-caption]", wreath), sub = $("[data-wreath-sub]", wreath);
     if (caption) caption.textContent = lit >= 5 ? "The Christmas Season" : lit ? ["First", "Second", "Third", "Fourth"][lit - 1] + " Week of Advent" : "Advent is coming";
     if (sub) sub.textContent = lit >= 5 ? "Every candle is lit." : lit ? ["One candle", "Two candles", "Three candles", "Four candles"][lit - 1] + " lit. The light grows each Sunday until Christmas." : "The first candle is lit on the First Sunday of Advent.";
+    // The header photo follows the wreath: each stage shows the latest photo made for it.
+    var photo = $("[data-wreath-photos]");
+    if (photo) {
+      var photos = null;
+      try { photos = JSON.parse(photo.getAttribute("data-wreath-photos")); } catch (err) { photos = null; }
+      if (photos) {
+        var stages = Object.keys(photos).map(Number).sort(function (a, b) { return a - b; });
+        var pick = stages[0];
+        stages.forEach(function (s) { if (s <= lit) pick = s; });
+        var chosen = photos[pick];
+        if (chosen && photo.getAttribute("src") !== chosen.src) {
+          photo.setAttribute("src", chosen.src);
+          photo.setAttribute("alt", chosen.alt || "");
+        }
+      }
+    }
     var candles = $$("[data-candle]", wreath);
     var animate = !reduce.matches;
     candles.forEach(function (c) {

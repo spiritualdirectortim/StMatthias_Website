@@ -202,7 +202,10 @@ slimmer, still recognizable; nobody else is in focus.
 | `event-simbang-gabi-st-charles` | 1000079757, 1000079758 (not a couple) | carrying lit parols to church at dusk |
 | `event-simbang-gabi-st-matthias` | Fr. Roy, 1000080359, 1000080355 (not a couple) | bibingka and salabat at the reception |
 | `events-advent-christmas-hero` (4:3, Events page header) | Dwyer, Loren & Evie (1000080388) | lighting the second Advent candle; a second pass swapped a snuffer for a taper |
+| `events-advent-christmas-hero-week3` (from the Third Sunday of Advent) | Warnock, Pat & Liz (1000080390), shown about 15 years younger | lighting the pink candle; ChatGPT, 2026-12-10 |
+| `events-advent-christmas-hero-week4` (from the Fourth Sunday of Advent) | Tim & Shine Valderrama | Shine lights the last purple candle; ChatGPT, 2026-12-10 |
+| `events-advent-christmas-hero-christmas` (from 4 p.m. Christmas Eve) | Allen, Bob & Lynda (1000080385), shown about 15 years younger | lighting the white Christ candle; ChatGPT, 2026-12-10 |
 
-Web files: `web/event-<id>-960.webp` (960×540) and `web/events-advent-christmas-hero-1200.webp` (1200×900).
+Web files: `web/event-<id>-960.webp` (960×540) and `web/events-advent-christmas-hero[-week3|-week4|-christmas]-1200.webp` (1200×900). The Events page swaps the header photo on each Sunday so the candles match the wreath.
 Originals: `Parishioner-Likeness/<slot>.jpg` (1672×941, or 1448×1086 for the header).
 

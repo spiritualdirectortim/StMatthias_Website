@@ -1086,14 +1086,28 @@ def render_events_hero(events, events_doc, now, parish):
     if now >= eve:
         lit, caption = 5, "The Christmas Season"
     else:
-        lit = sum(1 for s in sundays if s <= local.date())
+        # Each Sunday's candle is lit at the Saturday 5 p.m. vigil Mass (js/season.js does the same).
+        vigil = (local + timedelta(hours=7)).date()
+        lit = sum(1 for s in sundays if s <= vigil)
         caption = "%s Week of Advent" % ["Before the First", "First", "Second", "Third", "Fourth"][lit] if lit else "Advent is coming"
-    # A photo for the season's header, if one has been made: web/events-<season id>-hero-1200.webp
-    hero_file = "%s/events-%s-hero-1200.webp" % (PHOTO_DIR, advent["id"])
+    # A photo for the season's header, if one has been made: web/events-<season id>-hero-1200.webp.
+    # Later weeks can have their own photo, so the candles in the picture match the wreath:
+    # events-<id>-hero-week3, -week4 and -christmas. Each stage uses the latest photo made so far,
+    # and js/season.js swaps it on the day, so the page needs no rebuild when a Sunday comes.
+    base = "events-%s-hero" % advent["id"]
+    stages = {}
+    for stage, suffix in [(0, ""), (3, "-week3"), (4, "-week4"), (5, "-christmas")]:
+        name = base + suffix
+        f = "%s/%s-1200.webp" % (PHOTO_DIR, name)
+        if (ROOT / f).exists():
+            stages[stage] = {"src": "/" + f, "alt": ALT.get(name, "")}
     hero_photo = ""
-    if (ROOT / hero_file).exists():
-        hero_photo = ('          <img class="adv-photo media-ph" data-image-slot="events-%s-hero" src="/%s" width="1200" height="900" '
-                      'alt="%s" decoding="async" fetchpriority="high">' % (e(advent["id"]), hero_file, alt("events-%s-hero" % advent["id"])))
+    if stages:
+        pick = stages[max(s for s in stages if s <= lit or s == min(stages))]
+        hero_photo = ('          <img class="adv-photo media-ph" data-image-slot="%s" src="%s" width="1200" height="900" '
+                      'alt="%s" decoding="async" fetchpriority="high"%s>'
+                      % (base, e(pick["src"]), e(pick["alt"]),
+                         ' data-wreath-photos="%s"' % e(json.dumps(stages, separators=(",", ":"))) if len(stages) > 1 else ""))
     words = advent["title"].split(" ")
     half = max(1, len(words) // 2)
     title = "%s <em>%s</em>" % (e(" ".join(words[:half])), e(" ".join(words[half:])))
