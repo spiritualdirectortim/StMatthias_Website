@@ -11,7 +11,8 @@
     "'mass': true marks an event whose sessions are Masses. The homepage 'Next Mass' bar counts down to these as well as the weekend Masses in data/site.json.",
     "'homepage': false keeps an event off the homepage entirely.",
     "Optional display overrides: 'dateLabel' and 'timeLabel' replace the generated date or time text; 'dateBadge' [top, middle, bottom] replaces the date tile; 'listDates': true lists each remaining session date, and each date disappears after it ends.",
-    "'simbangGabi' is the deanery's nine-night Simbang Gabi schedule, shown in its own section on /events/. A night with 'highlight' (a short tag) is emphasized there, and is also shown on the homepage (its own Simbang Gabi section, the hero, and the rail). Each night disappears after it ends. 'home': true marks the night at our own church, which also joins the Next Mass bar. 'season' places the highlighted nights in that season's timeline."
+    "'simbangGabi' is the deanery's nine-night Simbang Gabi schedule, shown in its own section on /events/. A night with 'highlight' (a short tag) is emphasized there, and is also shown on the homepage (its own Simbang Gabi section, the hero, and the rail). Each night disappears after it ends. 'home': true marks the night at our own church, which also joins the Next Mass bar. 'season' places the highlighted nights in that season's timeline.",
+    "'announcements' mirrors the notices in the current weekend bulletin (not Melanie's Music Corner, and not the second collection), in the bulletin's order. Each is written like an event. The homepage 'From the bulletin' section shows the first three and links to the /events/ 'Parish announcements' section, which shows them all with their full text; none of them go in the hero carousel or the rail. On /events/ every announcement sits in the timeline of the season it names in 'season' (or under Looking ahead once that season is over). A collection or drive that runs for days uses one session from its first day to its last: it reads 'Happening now' and stays at the top of the current week. Replace the list when the next bulletin is final, then rebuild. Photos: event-<id>-960.webp, like events."
   ],
   "seasons": [
     {
@@ -421,6 +422,56 @@
       "location": "St. Matthias Church",
       "description": "The Magi find the newborn King, and Christ is revealed to all the nations.",
       "source": "St. Matthias Advent and Christmas schedule flyer (11x17), 2026-11-30; weekend Mass times assumed for hiding only, not shown"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "mlk-day-of-service",
+      "title": "MLK Day of Service",
+      "category": "Peninsula Multifaith Coalition",
+      "status": "verified",
+      "season": "advent-christmas",
+      "tone": "navy",
+      "timeLabel": "Welcome bags and hygiene kits due Monday, January 4",
+      "sessions": [
+        {
+          "start": "2027-01-18T09:00:00-08:00",
+          "end": "2027-01-18T17:00:00-08:00"
+        }
+      ],
+      "location": "With the Peninsula Multifaith Coalition",
+      "summary": "Registration is open for the MLK Jr. Multifaith Day of Service. You can also donate care bags, hygiene kits, or new teddy bears.",
+      "description": "Registration is open for the MLK Jr. Multifaith Day of Service. You can also help by donating care bags (beverages, nonperishable breakfast and lunch foods, snacks), welcome bags and hygiene kits (cleaning supplies and hygiene products, due Monday, January 4), or teddy bears (new, 12–18 inches tall, huggable, no clothes or accessories).",
+      "action": {
+        "label": "Register or sign up to donate",
+        "url": "https://peninsulamultifaith.org/",
+        "external": true
+      },
+      "source": "Bulletin, December 19–20, 2026, page 2. No start time printed: the session hours are for hiding only, not shown"
+    },
+    {
+      "id": "christmas-cards-for-jails",
+      "title": "Share Christmas Love & Hope",
+      "category": "Restorative Justice Program",
+      "status": "verified",
+      "season": "advent-christmas",
+      "dateLabel": "Now through December 31",
+      "timeLabel": "Basket at the back of the church",
+      "dateBadge": [
+        "Through",
+        "31",
+        "Dec"
+      ],
+      "sessions": [
+        {
+          "start": "2026-12-12T17:00:00-08:00",
+          "end": "2026-12-31T23:59:00-08:00"
+        }
+      ],
+      "location": "St. Matthias Church",
+      "summary": "Donate new, unused Christmas cards with envelopes for those in local jails. Leave them in the basket at the back of the church. No glitter, please.",
+      "description": "The Archdiocese of San Francisco’s Restorative Justice program will deliver Christmas cards, with a personal message from its volunteers, to those in local jails over the holidays. Please donate new, unused Christmas cards with envelopes, and leave them in the basket at the back of the church through the end of December. We can’t accept cards with glitter. Thank you!",
+      "source": "Bulletin, December 12–13 and December 19–20, 2026, page 2"
     }
   ],
   "simbangGabi": {

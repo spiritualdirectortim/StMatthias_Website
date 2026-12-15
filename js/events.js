@@ -113,6 +113,22 @@
       if (rail && setHidden(rail, !shown.length)) changed = true;
     });
 
+    // Homepage announcements: the first three are shown; when one ends the next moves up, and
+    // the "more on the Events page" line counts whatever is still waiting.
+    all("[data-announce-limit]").forEach(function (list) {
+      var limit = parseInt(list.getAttribute("data-announce-limit"), 10) || 3;
+      var cards = all(":scope > li", list);
+      cards.forEach(function (card, i) { if (setHidden(card, i >= limit)) changed = true; });
+      var extra = Math.max(0, cards.length - limit);
+      var section = list.closest("section");
+      var more = section && section.querySelector("[data-announce-more]");
+      if (more) {
+        if (setHidden(more, !extra)) changed = true;
+        var label = more.querySelector("[data-announce-count]");
+        if (label) label.textContent = extra + (extra === 1 ? " more announcement" : " more announcements");
+      }
+    });
+
     // Events page timeline: drop a week's heading once nothing is left under it.
     all("[data-timeline]").forEach(function (timeline) {
       all(".tl-group", timeline).forEach(function (heading) {

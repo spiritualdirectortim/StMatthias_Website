@@ -460,6 +460,31 @@ def next_session(ev, now):
     return pairs[-1][:2]
 
 
+def timeline_start(ev, now):
+    """Where an entry sits in a timeline: its next date, or today for a drive or collection that is
+    already under way (one long session), so it stays with the current week until it ends."""
+    start, end = next_session(ev, now)
+    if start < now < end and end - start > timedelta(days=1):
+        return now.astimezone(start.tzinfo)
+    return start
+
+
+ANNOUNCE_LIMIT = 3       # announcements shown on the homepage; the rest are on /events/
+
+
+def announcements(events_doc, now):
+    """The bulletin's announcements still current, in the bulletin's order (data/events.json)."""
+    out = []
+    for a in events_doc.get("announcements", []):
+        if a.get("status") != "verified":
+            raise SystemExit("events.json: announcement '%s' is not verified; only verified ones are published." % a.get("id"))
+        if not a.get("sessions"):
+            raise SystemExit("events.json: announcement '%s' needs 'sessions' (its date, or first and last day)." % a.get("id"))
+        if event_until(a) > now:
+            out.append(a)
+    return out
+
+
 def sessions_attr(ev, now):
     """Remaining sessions for js/events.js as start/end/until (until = midnight after that date):
     sorts the homepage and writes "Today", "Tomorrow"."""
@@ -786,6 +811,82 @@ def render_rail(dated, recurring, year, now):
     ])
 
 
+# ----- homepage: announcements from the bulletin
+
+def ann_card(a, year, now, hidden=False, on_events_page=False):
+    """One announcement card. The homepage shows the short summary and links to the announcement's
+    place in the /events/ timeline; the /events/ section shows the full text and links down to it."""
+    date_label, time_label, iso, _ = when(a, year)
+    href = "#%s" % a["id"] if on_events_page else event_href(a)
+    action = ""
+    if a.get("action"):
+        action = ext_link(a["action"]["label"], a["action"]["url"], cls="link-arrow")
+    details = "See it in the schedule" if on_events_page else "Details"
+    text = a["description"] if on_events_page else (a.get("summary") or a["description"])
+    return "\n".join([
+        '<li class="ann-card" data-id="%s"%s%s%s>'
+        % (e(a["id"]), expires_attr(a), sessions_attr(a, now), " hidden" if hidden else ""),
+        '  <a class="ann-media" href="%s" tabindex="-1" aria-hidden="true">%s%s</a>'
+        % (e(href), media(a, "ann-pic"), date_tile(a).replace("<p", "<span").replace("</p>", "</span>")),
+        '  <div class="ann-body">',
+        '    <p class="ann-kicker"><span class="chip-rel" data-rel hidden></span><span class="eyebrow">%s</span></p>' % e(a["category"]),
+        '    <h3 class="ann-title"><a href="%s">%s</a></h3>' % (e(href), e(a["title"])),
+        '    <p class="ann-when">%s &middot; %s</p>' % (time_html(date_label, iso), e(time_label)),
+        '    <p class="ann-desc">%s</p>' % e(text),
+        '    <p class="ann-actions"><a class="link-arrow" href="%s">%s<span class="visually-hidden">: %s</span></a>%s</p>'
+        % (e(href), details, e(a["title"]), action),
+        "  </div>",
+        "</li>",
+    ])
+
+
+def render_events_announcements(events_doc, year, now):
+    """Every current announcement from the bulletin, at the top of /events/. Each one also keeps
+    its place in the season's timeline (or Looking ahead), which the cards link down to."""
+    items = announcements(events_doc, now)
+    if not items:
+        return ""
+    return "\n".join([
+        '<section class="ann ann-events" id="announcements" aria-labelledby="ann-title" data-event-section>',
+        '  <div class="container">',
+        '    <div class="ann-head" data-fx="rise">',
+        '      <p class="overline">From the bulletin</p>',
+        '      <h2 class="h-xl" id="ann-title">Parish <em>announcements.</em></h2>',
+        "    </div>",
+        '    <ol class="ann-list" data-section-list data-fx-stagger>',
+        "\n".join(ann_card(a, year, now, on_events_page=True) for a in items),
+        "    </ol>",
+        "  </div>",
+        "</section>",
+    ])
+
+
+def render_home_announcements(events_doc, events, year, now):
+    """The first three announcements from the current bulletin. Every current one is written into
+    the page and all but three start hidden, so when one ends js/events.js moves the next one up."""
+    items = announcements(events_doc, now)
+    if not items:
+        return ""
+    cards = [ann_card(a, year, now, hidden=i >= ANNOUNCE_LIMIT) for i, a in enumerate(items)]
+    extra = max(0, len(items) - ANNOUNCE_LIMIT)
+    more_href = "/events/#announcements"
+    return "\n".join([
+        '<section class="ann" id="announcements" aria-labelledby="ann-title" data-event-section>',
+        '  <div class="container">',
+        '    <div class="ann-head" data-fx="rise">',
+        '      <p class="overline">From the bulletin</p>',
+        '      <h2 class="h-xl" id="ann-title">Parish <em>announcements.</em></h2>',
+        "    </div>",
+        '    <ol class="ann-list" data-section-list data-announce-limit="%d" data-fx-stagger>' % ANNOUNCE_LIMIT,
+        "\n".join(cards),
+        "    </ol>",
+        '    <p class="ann-more" data-announce-more%s><a class="btn btn-secondary" href="%s"><span data-announce-count>%d more %s</span> on the Events page</a></p>'
+        % ("" if extra else " hidden", e(more_href), extra, "announcement" if extra == 1 else "announcements"),
+        "  </div>",
+        "</section>",
+    ])
+
+
 # ----- homepage and /events/: Simbang Gabi
 
 def lantern_string(sg):
@@ -919,6 +1020,8 @@ def render_simbang_gabi(sg, now):
 def advent_group(d):
     """(key, label, dates) of the part of the season a date falls in."""
     year = advent_year(d)
+    if d > date(year + 1, 1, 13):   # past the Baptism of the Lord (January 13 at the latest)
+        return "after", "In the New Year", "After the Christmas season"
     if d >= date(year, 12, 24):
         return "christmas", "The Christmas Season", "From Christmas Eve"
     sundays = advent_sundays(year)
@@ -935,10 +1038,12 @@ def month_group(d):
 
 
 def season_items(season, items, events_doc, now):
-    """A season's own events plus our Simbang Gabi nights, soonest first."""
+    """A season's own events, our Simbang Gabi nights, and the bulletin announcements that name
+    this season, soonest first."""
     sg = events_doc.get("simbangGabi") or {}
     extra = simbang_entries(sg, now) if sg.get("season") == season["id"] else []
-    return sorted(items + extra, key=lambda ev: next_session(ev, now)[0])
+    extra += [a for a in announcements(events_doc, now) if a.get("season") == season["id"]]
+    return sorted(items + extra, key=lambda ev: timeline_start(ev, now))
 
 
 def render_day_ribbon(items, now):
@@ -946,8 +1051,8 @@ def render_day_ribbon(items, now):
     for ev in items:
         for s in ev["sessions"]:
             end = session_until(s)
-            if end <= now:
-                continue
+            if end <= now or session_end(s) - parse(s["start"]) > timedelta(days=1):
+                continue   # past, or a drive that runs for days: it has no one day to jump to
             d = parse(s["start"])
             slot = days.setdefault(d.date(), {"first": d, "end": end, "events": []})
             slot["end"] = max(slot["end"], end)
@@ -976,7 +1081,7 @@ def render_season(season, items, year, now, events_doc):
     grouper = advent_group if season.get("grouping") == "advent" else month_group
     rows, last_group = [], None
     for ev in items:
-        start = next_session(ev, now)[0]
+        start = timeline_start(ev, now)
         key, label, span = grouper(start.date())
         if key != last_group:
             last_group = key
@@ -1031,19 +1136,23 @@ def render_season(season, items, year, now, events_doc):
     ] if p)
 
 
-def events_page_parts(events, events_doc):
+def events_page_parts(events, events_doc, now):
     seasons = [(s, [ev for ev in events if ev.get("season") == s["id"] and not ev.get("recurrence")])
                for s in events_doc.get("seasons", [])]
     seasons = [(s, items) for s, items in seasons if items]
     season_ids = {s["id"] for s, _ in seasons}
     dated = [ev for ev in events if not ev.get("recurrence") and ev.get("season") not in season_ids]
+    # A bulletin announcement sits in its season's timeline; with no timeline, it goes under Looking ahead.
+    dated += [a for a in announcements(events_doc, now) if a.get("season") not in season_ids]
+    dated.sort(key=lambda ev: timeline_start(ev, now))
     recurring = [ev for ev in events if ev.get("recurrence")]
     return seasons, dated, recurring
 
 
 def events_jump(events, events_doc, now):
-    seasons, dated, recurring = events_page_parts(events, events_doc)
-    links = [("#%s" % s["id"], s["overline"]) for s, _ in seasons]
+    seasons, dated, recurring = events_page_parts(events, events_doc, now)
+    links = [("#announcements", "Announcements")] if announcements(events_doc, now) else []
+    links += [("#%s" % s["id"], s["overline"]) for s, _ in seasons]
     if events_doc.get("simbangGabi") and render_simbang_gabi(events_doc["simbangGabi"], now):
         links.append(("#simbang-gabi", "Simbang Gabi"))
     if dated:
@@ -1059,7 +1168,7 @@ def events_jump(events, events_doc, now):
 def render_events_hero(events, events_doc, now, parish):
     """While Advent and Christmas events remain, the page opens on the season: wreath, countdown, night sky.
     The rest of the year it opens on the plain Events hero."""
-    seasons, _, _ = events_page_parts(events, events_doc)
+    seasons, _, _ = events_page_parts(events, events_doc, now)
     jump = events_jump(events, events_doc, now)
     advent = next((s for s, _ in seasons if s.get("grouping") == "advent"), None)
     directions = ('<a class="btn btn-ghost" href="%s" target="_blank" rel="noopener">Get directions%s</a>'
@@ -1139,7 +1248,7 @@ def render_events_hero(events, events_doc, now, parish):
 
 
 def render_events_page(events, events_doc, year, parish, now):
-    seasons, dated, recurring = events_page_parts(events, events_doc)
+    seasons, dated, recurring = events_page_parts(events, events_doc, now)
 
     def item(ev):
         date_label, time_label, iso, _ = when(ev, year)
@@ -1160,7 +1269,8 @@ def render_events_page(events, events_doc, year, parish, now):
             "</article>",
         ])
 
-    parts = [render_season(s, items, year, now, events_doc) for s, items in seasons]
+    parts = [render_events_announcements(events_doc, year, now)]
+    parts += [render_season(s, items, year, now, events_doc) for s, items in seasons]
     if events_doc.get("simbangGabi"):
         parts.append(render_simbang_gabi(events_doc["simbangGabi"], now))
     others = any(parts)
@@ -1541,6 +1651,7 @@ def main():
         "index.html": {
             "home-hero": render_stage(dated, year, now, site, render_massbar(site, events, events_doc, now)),
             "home-rail": render_rail(dated, recurring, year, now),
+            "home-announcements": render_home_announcements(events_doc, events, year, now),
             "home-simbang": render_home_simbang(events_doc.get("simbangGabi"), now),
             "home-giving": render_home_giving(giving),
         },

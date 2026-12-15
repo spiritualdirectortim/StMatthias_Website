@@ -375,6 +375,36 @@ img.rail-media { display: block; }
 .lanterns .is-ours .a-glowfill { fill: rgba(255, 220, 140, .55); }
 @keyframes lamp { from { filter: drop-shadow(0 0 6px rgba(255, 220, 140, .6)); } to { filter: drop-shadow(0 0 16px rgba(255, 220, 140, 1)); } }
 
+/* ===== Homepage: announcements from the bulletin (the first three) ===== */
+.ann { padding-block: var(--section-pad); background: var(--stone-linen); scroll-margin-top: var(--header-h); }
+.ann-head h2 { color: var(--navy); }
+.ann-head h2 em { font-style: italic; font-weight: 400; color: var(--terracotta-deep); }
+/* Up to three across; one or two cards sit centered in the row instead of hugging the left edge. */
+.ann-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin: var(--s-xl) 0 0; padding: 0; list-style: none; }
+.ann-list > .ann-card { flex: 1 1 0; min-width: min(100%, 19rem); max-width: calc((100% - 2.5rem) / 3); }
+@media (max-width: 40rem) { .ann-list > .ann-card { flex-basis: 100%; max-width: none; } }   /* phones: full column width */
+.ann-card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--stone-parchment); border: 1px solid var(--warm-border); border-radius: 1.25rem; box-shadow: var(--shadow-float);
+  transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.ann-media { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--surface-high); }
+.ann-pic { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ann-media .date-tile { position: absolute; left: 1.1rem; bottom: -1.25rem; }
+.ann-body { display: flex; flex: 1; flex-direction: column; padding: 2.1rem 1.4rem 1.5rem; }
+.ann-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem; }
+.ann-title { margin-top: .55rem; font-size: var(--headline-md); line-height: 1.2; color: var(--navy); }
+.ann-title a { color: inherit; text-decoration: none; }
+.ann-title a::after { content: ""; position: absolute; inset: 0; }   /* the whole card opens the announcement */
+.ann-title a:focus-visible { outline: none; }
+.ann-card:has(.ann-title a:focus-visible) { outline: 3px solid var(--terracotta); outline-offset: 3px; }
+.ann-when { margin-top: .5rem; font-size: var(--body-md); font-weight: 600; color: var(--terracotta-deep); }
+.ann-desc { margin-top: .7rem; color: var(--on-surface-variant); }
+.ann-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; margin-top: auto; padding-top: 1.2rem; }
+.ann-actions .link-arrow { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.ann-more { margin-top: var(--s-lg); }
+@media (hover: hover) and (pointer: fine) { .ann-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); } }
+
 /* ===== Homepage: Simbang Gabi at St. Matthias and St. Charles ===== */
 .sgh {
   position: relative; isolation: isolate; overflow: clip;
