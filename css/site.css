@@ -1227,6 +1227,8 @@ img.page-hero-media, img.give-hero-media, img.section-media,
 img.event-item-media, img.give-feature-media, img.give-card-media { width: 100%; height: auto; }
 /* Portrait hero photos crop to 16:9 on phones; faces sit in the upper third, so crop from there. */
 img.page-hero-media, img.give-hero-media { object-position: 50% 30%; }
+/* Keep the crucifix and the faces inside the wide Support Us card crop. */
+img[data-image-slot="support-christmas-collection"] { object-position: 50% 20%; }
 /* Per-photo crops where the faces sit high in the frame and a centred crop cuts off heads. */
 img[data-image-slot="event-rosary-for-peace"] { object-position: 50% 0%; }
 img[data-image-slot="support-mass-stipend"] { object-position: 50% 10%; }
@@ -1674,6 +1676,11 @@ img.person-photo { height: auto; }
 @media (hover: hover) and (pointer: fine) {
   .give-feature:hover, .give-card:hover { border-color: var(--outline-variant); box-shadow: var(--shadow-float); }
 }
+/* The whole card is the link: its give button stretches over the card and opens Vanco in a new tab.
+   No lift on the button itself, because a transform would shrink the stretched area to the button. */
+.give-feature, .give-card { position: relative; }
+.give-card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.give-card-link:hover { transform: none; }
 /* Arriving from the Support Us menu: mark the gift that was chosen. */
 .give-feature:target, .give-card:target { border-color: var(--terracotta); box-shadow: 0 0 0 2px var(--terracotta), var(--shadow-lift); }
 

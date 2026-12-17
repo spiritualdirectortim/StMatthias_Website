@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "The one source for every giving option: the homepage 'Support St. Matthias' cards and the /support-us/ page. The Support Us menu lists every active option, linked to its Vanco page.",
+    "The one source for every giving option: the homepage 'Support St. Matthias' cards and the /support-us/ page. The Support Us menu lists every active option, linked to its Vanco page. On the Support Us page every card opens its Vanco page in a new tab.",
     "Only options with 'active': true are published. Regular Collection is always first.",
     "Every 'url' must be a working HTTPS page on the parish's secure giving provider. Never add totals, goals, or deadlines unless the parish confirms them.",
     "After editing, run: python3 scripts/build.py",
@@ -47,13 +47,32 @@
       "source": "Vanco giving page, checked 2026-11-04"
     },
     {
+      "id": "christmas-collection",
+      "name": "Christmas Collection",
+      "label": "Christmas offering",
+      "active": true,
+      "primary": false,
+      "featured": true,
+      "kind": "seasonal",
+      "imageSlot": "support-christmas-collection",
+      "summary": "At Christmas we give to the people we love. This year, include your parish.",
+      "details": [
+        "At Christmas we give to the people we love. The Christmas Collection is a simple way to include your parish on that list.",
+        "Give what feels right. An email receipt is sent for each gift."
+      ],
+      "actionLabel": "Give to the Christmas Collection",
+      "url": "https://secure.myvanco.com/L-ZAJ1/campaign/C-13RZM",
+      "source": "Vanco giving page (titled “Christmas Offering”), checked 2026-12-17"
+    },
+    {
       "id": "roofing-fund",
       "name": "St. Matthias Roofing Fund",
       "label": "Active parish campaign",
       "active": true,
       "primary": false,
-      "featured": true,
+      "featured": false,
       "kind": "campaign",
+      "group": "parish",
       "imageSlot": "support-roofing-fund",
       "summary": "Helps prepare for replacing the church roof, one of the largest maintenance projects for any parish.",
       "details": [

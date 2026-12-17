@@ -1366,9 +1366,16 @@ def render_home_giving(giving):
     ])
 
 
-def give_link(opt, cls):
-    """A giving button. Opens the Vanco page in the same tab so the site never vanishes
-    behind a new tab; Back returns to the parish site."""
+VANCO_TAB = ' target="_blank" rel="noopener"'
+VANCO_TAB_NOTE = '<span class="visually-hidden"> (opens Vanco in a new tab)</span>'
+
+
+def give_link(opt, cls, new_tab=False):
+    """A giving button. On the homepage it opens the Vanco page in the same tab. On the
+    Support Us page (new_tab=True) it opens Vanco in a new tab, so the page stays open
+    behind it, and its card's CSS stretches the link over the whole card."""
+    if new_tab:
+        return '<a class="%s" href="%s"%s>%s%s</a>' % (cls, e(opt["url"]), VANCO_TAB, e(opt["actionLabel"]), VANCO_TAB_NOTE)
     return '<a class="%s" href="%s">%s</a>' % (cls, e(opt["url"]), e(opt["actionLabel"]))
 
 
@@ -1422,7 +1429,7 @@ def render_support_options(giving, parish):
             '          <p class="eyebrow">%s</p>' % e(opt["label"]),
             '          <h3 id="%s-title">%s</h3>' % (e(opt["id"]), e(opt["name"])),
             details,
-            '          <div class="btn-row">%s</div>' % give_link(opt, "btn btn-primary"),
+            '          <div class="btn-row">%s</div>' % give_link(opt, "btn btn-primary give-card-link", new_tab=True),
             "        </div>",
             "      </article>",
         ]
@@ -1460,7 +1467,7 @@ def render_support_options(giving, parish):
                     '            <p class="eyebrow">%s</p>' % e(opt["label"]),
                     "            <h4>%s</h4>" % e(opt["name"]),
                     "            <p>%s</p>" % e(opt["summary"]),
-                    "            %s" % give_link(opt, "btn btn-secondary btn-sm"),
+                    "            %s" % give_link(opt, "btn btn-secondary btn-sm give-card-link", new_tab=True),
                     "          </div>",
                     "        </li>",
                 ]
@@ -1468,11 +1475,11 @@ def render_support_options(giving, parish):
             out += ["      </ul>", "    </div>"]
         home = giving["provider"].get("homeUrl")
         if home:
-            # Same tab, like give_link: Back returns to the parish site.
+            # A new tab, like the cards above.
             out += [
                 '    <div class="give-all">',
                 "      <p>Looking for something else, like a gift of stock or crypto, or a preschool payment? Every St. Matthias giving option is on one %s page.</p>" % provider,
-                '      <a class="btn btn-secondary" href="%s">See all giving options</a>' % e(home),
+                '      <a class="btn btn-secondary" href="%s"%s>See all giving options%s</a>' % (e(home), VANCO_TAB, VANCO_TAB_NOTE),
                 "    </div>",
             ]
         out += ["  </div>", "</section>"]
